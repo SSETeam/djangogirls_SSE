@@ -1,0 +1,25 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dockitex-revision-history}[2026/11/29 Revision History Table Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{dockitex-revision-history}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\newenvironment{revisionhistory}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \tabularx{\textwidth}{c c X c}
+    \toprule
+    \rowcolor{lightbg}
+    \textbf{\color{secondarycolor}Data} &
+    \textbf{\color{secondarycolor}Versione} &
+    \textbf{\color{secondarycolor}Descrizione} &
+    \textbf{\color{secondarycolor}Autore} \\
+    \midrule
+}{%
+    \crcr\bottomrule
+    \endtabularx
+    \par\vspace{12pt}
+}

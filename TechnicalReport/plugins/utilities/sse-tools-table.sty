@@ -1,0 +1,97 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sse-tools-table}[2026/12/02 Tool Suite Table Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{sse-tools-table}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+
+%---------------------------------------------------------------
+% Larghezze colonne (frazioni di \textwidth, modificabili)
+%---------------------------------------------------------------
+\newlength{\ts@toolwidth}
+\newlength{\ts@descwidth}
+\newlength{\ts@appwidth}
+
+\newcommand{\ts@setwidths}{%
+    \setlength{\ts@toolwidth}{0.15\textwidth}%
+    \setlength{\ts@descwidth}{0.4\textwidth}%
+    \setlength{\ts@appwidth}{\dimexpr\textwidth-\ts@toolwidth-\ts@descwidth-6\tabcolsep\relax}%
+}
+
+%---------------------------------------------------------------
+% Intestazione
+%---------------------------------------------------------------
+\newcommand{\toolsuite@head}{%
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}Tool} &
+    \textbf{\color{secondarycolor}Descrizione} &
+    \textbf{\color{secondarycolor}Applicazione nel contesto} \\
+}
+
+\newcommand{\toolsuite@head@cont}{%
+    \toolsuite@head
+    \midrule
+}
+
+%---------------------------------------------------------------
+% Riga della tabella: \toolrow{Tool}{Descrizione}{Applicazione}
+%---------------------------------------------------------------
+\newcommand{\toolrow}[3]{%
+    \midrule
+    #1 & #2 & #3 \\
+}
+
+%---------------------------------------------------------------
+% Ambiente multi-pagina (consigliato per contenuti lunghi)
+%---------------------------------------------------------------
+\newenvironment{toolsuite}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \ts@setwidths
+    \longtable{>{\bfseries\raggedright\arraybackslash}p{\ts@toolwidth}
+               >{\raggedright\arraybackslash}p{\ts@descwidth}
+               >{\raggedright\arraybackslash}p{\ts@appwidth}}
+    \toolsuite@head
+    \endfirsthead
+    \toolsuite@head@cont
+    \endhead
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+    \crcr
+    \endlongtable
+    \par\vspace{12pt}
+}
+
+%---------------------------------------------------------------
+% Variante a pagina singola (identica struttura del revision-history)
+%---------------------------------------------------------------
+\newenvironment{toolsuitepage}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \ts@setwidths
+    \tabularx{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{\ts@toolwidth}
+                          >{\raggedright\arraybackslash}X
+                          >{\raggedright\arraybackslash}X}
+    \toolsuite@head
+}{%
+    \crcr\bottomrule
+    \endtabularx
+    \par\vspace{12pt}
+}

@@ -1,0 +1,140 @@
+\section{Analisi sociale}
+        In questa sezione si riportano e commentano i risultati prodotti da \textit{csDetector} sull'analisi di \textit{public}. Ogni affermazione è collegata ai dati esatti presenti nel file di output, con citazioni complete di percorso del file numero di riga, nome del campo e valore osservato. Tutti i percorsi sono relativi alla cartella del progetto csDetector\_djangogirls/:
+        \begin{itemize}
+            \item \textbf{csDetector\_result.json}: Esito finale dell'analisi: elenco degli smell rilevati e data di inizio;
+            \item \textbf{output\_default/DjangoGirls/djangogirls/results/results\_0.csv}: metriche aggregate del repository (190 righe, formato [Campo,Valore]);
+            \item \textbf{output\_default/DjangoGirls/djangogirls/results/metrics/*.csv}: dettaglio delle metriche per autore, PR, issue, comunità, tag, release e fusi orari.
+        \end{itemize}
+
+        \subsection{Panoramica del repository}
+            \textbf{output\_default/DjangoGirls/djangogirls/results/results\_0.csv}:
+            \begin{itemize}
+                \item Il repository contiene 3006 commit distribuiti su 4559 giorni di attività (circa 12.5 anni);
+                \item Il primo commit risale al 2014-06-03, mentre l'ultime al 2026-11-26;
+                \item Gli autori sono 120, di cui 29 sposnorizzati (24.17\%);
+                \item Sono rappresentati 16 fusi orari. Nel dettaglio: l'offset-3600 conta 48 autori e 1226 commit, l'offset-7200 conta 34 autori e 1102 commit, mentre l'offset 0 conta 37 autori e 493 commit;
+                \item La media dei giorni di attività per autore è 274,375 con deviazione standard pari a 563,795: questo valore di dispersione così alto indica una forte asimmetria tra pochi autori molto longevi e molti occasionali;
+                \item La media dei commit per autore è 25,05 con deviazione standard 76,34;
+                \item Il sentimento medio dei messaggi di commit è leggermente negativo: -0,0878, con 144 messaggi positivi e 382 negativi su 3006.
+                \item Ci sono 11 tag e 10 release. Il tag refs/tags/1.1.1 del 2023-02-25 copre 2320 commit, mentre gli altri tag coprono da 0 a 34 commit ciascuno;
+                \item La sola release "Fix French translation typos" del 2023-10-02, presenta 104 autori e 2414 commit; le altre 9 release hanno 0 autori e 0 commit.
+                \item Il repository conta 799 pull request (PR) con 1267 commenti e 382 issue con 751 commenti;
+            \end{itemize}
+
+            \subsection{Ranking degli smells rilevati}
+                Sia $S$ l'insieme degli smells rilevati nel periodo [2014,01,06, 2026-11-16] dall'esecuzione di \textbf{csDetector} sul repository \textit{DjangoGirls/djangogirls}. Il ranking risultante è il seguente:
+                \includegraphics[width=\textwidth]{graphs/cs-ranking.png}
+
+                \paragraph{1. Truck Factor $TF$:} per la misurazione è stato scelto il valore \textit{BusFactorNumber=0.9890710382513661, results\_0.csv, riga 188}. Essendo già in [0,1] e crescendo con il rischio di Truck Factor, non ha subito trasformazioni:
+                \[
+                \textit{iscore}(TF) = \textit{BusFactorNumber} = 0.9890710382513661
+                \]
+                Questo valore segnala come la conoscenza del progetto dipenda da pochissime persone: una sola persona basterebbe a compromettere la continuità della conoscenza. Altri valori rilevanti sono:
+                \begin{itemize}
+                    \item $NumberActiveExperiencedDevs = 0$ (riga 187) e $ExperiencedTFC = 91.05123087159015$ (riga 190): il carico ricade su un nucleo minuscolo di autori "esperti";
+                    \item $NumberReleaseAuthors = 1$ (\textit{results\_0.csv}, riga 57) in \textit{output\_default/DjangoGirls/djangogirls/results/metrics/releases\_0.csv}: solo una delle 10 release ha autori registrati (riga 11), confermando che le release dipendono da una sola figura.
+                \end{itemize}
+
+                \paragraph{2. Radio Silence $RS$:} come metrica di valutazione si è scelta la \textit{scarsità di interazione} calcolata sulla base della densità media delle tre reti di interazione (PR, issue, combinata), con i seguenti valori estratti da \textit{results\_0.csv}:
+                \begin{itemize}
+                    \item $PRs\_Density\ (\Delta PR) = 0.04341736694677871$ (riga 64);
+                    \item $Issues\_Density\ (\Delta I) = 0.037209302325581395$ (riga 115);
+                    \item $issuesAndPrsCentrality\_Density\ (\Delta C) = 0.03164594967873657$ (riga 166).
+                \end{itemize}
+                La formula applicata è stata:
+                \[
+                \textit{iscore}(RS) = 1 - \frac{\Delta PR + \Delta I + \Delta C}{3} = 0.9625757936829678
+                \]
+                Questo valore evidenzia una scarsa interazione complessiva nei canali di collaborazione e discussione del repository.
+
+                \paragraph{3. Organizational Silo $OS$:} per la misurazione è stata scelta la \textit{frammentazione della rete di commit} tramite la trasformazione decrescente $T(x) = 1 - x$ applicata a \textit{commitCentrality\_Density = 0.1296918767507003} (\textit{results\_0.csv}, riga 35), poiché una densità bassa corrisponde a una maggiore frammentazione. La formula applicata è stata:
+                \[
+                \textit{iscore}(OS) = 1 - 0.1296918767507003 = 0.8703081232492997
+                \]
+                Altri valori rilevanti sono:
+                \begin{itemize}
+                    \item $commitCentrality\_Community\ Count = 3$ (\textit{results\_0.csv}, riga 36), con dettaglio in \textit{output\_default/DjangoGirls/djangogirls/results/metrics/commitCentrality\_community\_0.csv} che mostra 3 comunità di dimensioni rispettivamente pari a 50 autori e 1705 item (riga 2), 42 autori e 992 item (riga 3) e 28 autori e 309 item (riga 4);
+                    \item la frammentazione è riscontrabile anche nelle altre reti, con 6 comunità nelle PR (\textit{results\_0.csv}, riga 65), 12 nelle issue (riga 116) e 11 nella rete combinata issue+PR (riga 167).
+                \end{itemize}
+
+                \paragraph{4. Sharing Villainy $SV$:} come metrica di valutazione è stata scelta la \textit{centralità massima nella rete combinata di issue e pull request}, estratta da \textit{output\_default/DjangoGirls/djangogirls/results/metrics/issuesAndPRsCentrality\_centrality\_0.csv, riga 6} per l'autore \textit{aniav}, pari a $0.4835164835164836$. Essendo già normalizzata in [0,1] e misurando la concentrazione della condivisione sul nodo più centrale, non ha subito trasformazioni:
+                \[
+                \textit{iscore}(SV) = 0.4835164835164836
+                \]
+                Altri valori rilevanti sono:
+                \begin{itemize}
+                    \item le centralità massime nelle singole reti di interazione risultano anch'esse concentrate su pochi autori, come \textit{aniav} ($0.4621848739495798$, riga 6), \textit{olasitarska} ($0.4117647058823529$, riga 12) e \textit{amakarudze} ($0.31932773109243695$, riga 11) in \textit{PRs\_centrality\_0.csv}, e \textit{aniav} ($0.4418604651162791$, riga 3), \textit{amakarudze} ($0.31007751937984496$, riga 9) e \textit{olasitarska} ($0.2868217054263566$, riga 2) in \textit{Issues\_centrality\_0.csv};
+                    \item \textit{commitCentrality\_TFC} $= 27.877578176979373$ (\textit{results\_0.csv}, riga 38) e \textit{ExperiencedTFC} $= 91.05123087159015$ (riga 190) a fronte di $NumberActiveExperiencedDevs = 0$ (riga 187).
+                \end{itemize}
+
+                \paragraph{5. Prima Donna $PD$:} per la misurazione è stata scelta la \textit{quota di commit concentrata nei primi $k=3$ autori} rispetto al totale dei commit $C=3006$ (\textit{results\_0.csv}, riga 1, \textit{CommitCount}), con i seguenti valori estratti da \textit{output\_default/DjangoGirls/djangogirls/results/metrics/commitsPerAuthor\_0.csv}:
+                \begin{itemize}
+                    \item \textit{ola@sitarska.com}: 565 commit (riga 37);
+                    \item \textit{amakarudze@gmail.com}: 484 commit (riga 2);
+                    \item \textit{anna.warzecha@gmail.com}: 273 commit (riga 27).
+                \end{itemize}
+                La formula applicata è stata:
+                \[
+                \textit{iscore}(PD) = \frac{565 + 484 + 273}{3006} = \frac{1322}{3006} = 0.4397870924817033
+                \]
+
+                Altri valori rilevanti sono:
+                \begin{itemize}
+                    \item $commitCentrality\_NumberHighCentralityAuthors = 2$ (riga 39) e $commitCentrality\_PercentageHighCentralityAuthors = 0.016666666666666666$ (riga 40) in \textit{results\_0.csv}, con \textit{ola@sitarska.com} ($0.6638655462184874$, riga 2) e \textit{anna.warzecha@gmail.com} ($0.5966386554621849$, riga 62) in \textit{commitCentrality\_centrality\_0.csv};
+                    \item forte asimmetria nella longevità e nell'attività degli autori, con $AuthorActiveDays\_mean = 274.375$ e deviazione standard $563.795$ (\textit{results\_0.csv}, righe 10 e 11).
+                \end{itemize}
+
+                \paragraph{6. Organizational Skirmish $OSK$:} come metrica di valutazione è stata scelta la \textit{quota di commenti negativi alle pull request}, data da \textit{PRCommentsNegativeRatio = 0.20275344180225283} (\textit{results\_0.csv}, riga 89). Essendo già in [0,1] e rappresentando il canale con ratio di negatività più elevato, non ha subito trasformazioni:
+                \[
+                \textit{iscore}(OSK) = 0.20275344180225283
+                \]
+                Altri valori rilevanti sono:
+                \begin{itemize}
+                    \item nei commenti alle PR si registrano 384 commenti negativi e 389 positivi su 1267 commenti totali (\textit{results\_0.csv}, righe 87, 88 e 86);
+                    \item nei commenti alle issue il ratio di negatività è inferiore, con \textit{IssueCommentsNegativeRatio = 0.08115183246073299} (riga 140), mentre nei messaggi di commit si osservano 382 messaggi negativi su 3006 (riga 27 su riga 1) e un sentimento medio pari a $-0.08782435129740519$ (riga 22).
+                \end{itemize}
+
+                \paragraph{7. Toxic Communication $TC$:} per la misurazione è stata scelta la \textit{media della negatività sui tre canali} (pull request, issue e commit), poiché il classificatore di tossicità pura restituisce valore nullo sui commenti alle PR (\textit{PRCommentsToxicityPercentage = 0}, \textit{results\_0.csv}, riga 90) e alle issue (\textit{IssueCommentsToxicityPercentage = 0}, riga 141). I valori estratti da \textit{results\_0.csv} sono:
+                \begin{itemize}
+                    \item $PRCommentsNegativeRatio\ (r_{PR}) = 0.20275344180225283$ (riga 89);
+                    \item $IssueCommentsNegativeRatio\ (r_{I}) = 0.08115183246073299$ (riga 140);
+                    \item $\frac{CommitMessageSentimentsNegative\_count}{CommitCount} = \frac{382}{3006} \approx 0.1270791749833666$ (riga 27 su riga 1).
+                \end{itemize}
+                La formula applicata è stata:
+                \[
+                \textit{iscore}(TC) = \frac{0.20275344180225283 + 0.08115183246073299 + \frac{382}{3006}}{3} = 0.1369948164154508
+                \]
+                Questo indica che l'eventuale componente critica si manifesta come negatività diffusa nel sentiment piuttosto che come tossicità esplicita rilevata dal classificatore dedicato.
+
+                \newpage
+                \subsection{Riproducibilità}
+                \begin{pyverbatim}
+d_commit = 0.1296918767507003     # results_0.csv riga 35
+d_pr     = 0.04341736694677871    # results_0.csv riga 64
+d_issue  = 0.037209302325581395   # results_0.csv riga 115
+d_comb   = 0.03164594967873657    # results_0.csv riga 166
+bus      = 0.9890710382513661     # results_0.csv riga 188
+r_pr     = 0.20275344180225283    # results_0.csv riga 89
+r_issue  = 0.08115183246073299    # results_0.csv riga 140
+C        = 3006                   # results_0.csv riga 1
+n_neg    = 382                    # results_0.csv riga 27
+top3     = 565 + 484 + 273        # commitsPerAuthor_0.csv righe 37, 2, 27
+max_cent = 0.4835164835164836     # issuesAndPRsCentrality_centrality_0.csv riga 6
+
+sigma = {
+'OS':  1 - d_commit,
+'PD':  top3 / C,
+'SV':  max_cent,
+'OSK': r_pr,
+'RS':  1 - (d_pr + d_issue + d_comb) / 3,
+'TF':  bus,
+'TC':  (r_pr + r_issue + n_neg / C) / 3,
+}
+for s, v in sorted(sigma.items(), key=lambda x: -x[1]):
+    print(s, round(v, 4))
+
+# Output atteso:
+# TF 0.9891, RS 0.9626, OS 0.8703, SV 0.4835, PD 0.4398, OSK 0.2028, TC 0.137
+                \end{pyverbatim}
+                \subsection{Conclusioni}
+                    Il quadro che emerge è quello di un progetto longevo con una comunità numerosa ma strutturalmente concentrata: poche persone possiedono alta centralità, coprono circa il 44\% dei commit e dominano le reti di PR e issue. La comunicazione mostra segni di tensione e di scarsità: circa il 20,3\% di commenti negativi nelle PR, in media meno di 2 commenti per PR e 30 interazioni senza alcun partecipante tra PR e issue. Il componente tossico è presente a livello di sentiment negativo, pur con tossicità classificata pari a 0.

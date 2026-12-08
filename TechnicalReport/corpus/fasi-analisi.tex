@@ -1,0 +1,96 @@
+\chapter{Fasi di analisi ed enhancement}
+    In questo capitolo viene illustrata la metodologia adottata per valutare e migliorare il livello di sostenibilità dell'applicazione \textit{Django Girls}. Il percorso di valutazione si articola secondo le quattro dimensioni fondamentali della Sustainable Software Engineering, combinando strumenti di analisi statica, misurazione energetica, benchmarking prestazionale e audit di licenze e accessibilità.
+
+    \section{Ambienti di analisi e metodologia operativa}
+        Il flusso di lavoro comparativo è stato strutturato attorno a tre distinti ambienti di esecuzione, ciascuno caratterizzato da specifiche configurazioni e finalità analitiche:
+
+        \begin{branchsuite}
+
+            \textit{public} & 
+            Istanza in produzione (\textit{djangogirls.org}). Riflette l'applicazione in esercizio con database popolato da contenuti reali (eventi, storie, sponsor), configurazioni di produzione su PythonAnywhere e servizi esterni attivi. & 
+            Ispezione dell'impatto ambientale lato client (\textit{EcoIndex}) e analisi dei \textit{community smell} nel repository GitHub (\textit{csDetector}). \\
+            \midrule
+
+            \textit{upstream} & 
+            Repository originale GitHub (\textit{DjangoGirls/djangogirls}) eseguita in ambiente locale controllato con database PostgreSQL vuoto. Costituisce la baseline sperimentale di riferimento, priva di dati reali e modifiche del team, per garantire misurazioni riproducibili. & 
+            \textit{EcoIndex}, analisi statica e debito tecnico-ambientale (\textit{Creedengo/SonarQube}), audit delle dipendenze (\textit{FOSSA}), misurazioni prestazionali ed energetiche in ambiente controllato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
+            \midrule
+
+            \textit{baseline} & 
+            Branch di lavoro del team su cui vengono integrati refactoring, correzioni agli anti-pattern energetici, ottimizzazioni del codice e miglioramenti di accessibilità. Eseguito nelle medesime condizioni controllate di \textit{upstream} (con database vuoto). & 
+            Riesecuzione completa di tutte le analisi condotte su \textit{upstream} (\textit{EcoIndex}, \textit{Creedengo/SonarQube}, \textit{FOSSA}, \textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}) per validare oggettivamente i miglioramenti ottenuti. \\
+
+        \end{branchsuite}
+
+    \newpage
+
+    \section{Descrizione dei tools}
+        Per coprire in modo oggettivo e riproducibile tutte le metriche di sostenibilità, è stato predisposto un ecosistema integrato di strumenti di analisi, profilazione e audit.
+
+        \begin{toolsuite}
+            \toolrow{Creedengo/\allowbreak SonarQube}
+                {\textit{SonarQube} (esteso attraverso il plugin \textit{Creedengo}) è una piattaforma open-source dedicata all'analisi statica continua della qualità e della sostenibilità del codice sorgente. Lo strumento ispeziona l'intera codebase senza eseguirla, individuando bug, vulnerabilità di sicurezza, \textit{code smell} strutturali e specifici anti-pattern energetici basati su regole di \textit{ecodesign}.}
+                {Questa combinazione (\textit{SonarQube + Creedengo}) viene impiegata per scansionare i moduli Python delle dodici applicazioni Django e i relativi template front-end sui rami \textit{upstream} e \textit{baseline}, consentendo di quantificare il debito tecnico-ambientale iniziale, localizzare con precisione i punti critici su cui intervenire e verificare oggettivamente la scomparsa delle violazioni dopo il push delle modifiche.}
+
+            \toolrow{EcoIndex}
+                {È una metodologia e uno strumento di valutazione dell'impronta ambientale dei siti e delle applicazioni web sviluppato dal collettivo GreenIT.fr. Il tool analizza il comportamento lato client di una pagina web valutando tre parametri tecnici fondamentali che determinano l'impatto ecologico lato utente e rete: la complessità del DOM (numero totale di elementi HTML), il peso complessivo dei dati trasferiti (in kilobyte) e il numero di richieste HTTP effettuate verso il server o servizi esterni, sintetizzando tali metriche in un punteggio da 0 a 100 (accompagnato da una classe di merito da A a G) e in una stima delle emissioni di gas serra e del consumo d'acqua associati.}
+                {Viene utilizzato per ispezionare sia le pagine del sito reale \textit{public} raggiungibili online sia le corrispondenti viste servite dai rami locali \textit{upstream} e \textit{baseline}, al fine di individuare risorse pesanti, asset non ottimizzati o chiamate superflue a servizi di terze parti.}
+
+            \toolrow{JMH (Java Micro\-benchmark Harness)}
+                {È un framework avanzato progettato per la costruzione, l'esecuzione e l'analisi di micro-benchmark ad altissima precisione. Lo strumento gestisce in modo rigoroso le fasi di riscaldamento dell'ambiente di esecuzione (\textit{warm-up}), le iterazioni di misurazione e l'isolamento dei processi, neutralizzando le interferenze dovute alle ottimizzazioni dinamiche a runtime, alla gestione della memoria e al rumore di sistema per fornire metriche affidabili su tempi di esecuzione, latenza e throughput di singole porzioni di codice.}
+                {Viene utilizzato per isolare e sottoporre a stress computazionale specifici componenti algoritmici e routine critiche dell'ecosistema di test, consentendo di confrontare le prestazioni pure tra \textit{upstream} e \textit{baseline} senza le variabili introdotte dalla rete o dal database.}
+
+            \toolrow{Energi\-Bridge}
+                {È un tool di profilazione energetica a livello hardware e di sistema operativo progettato per misurare il consumo elettrico effettivo dei processi software. Agendo come un wrapper attorno all'esecuzione di programmi o suite di test, lo strumento interroga in tempo reale i contatori energetici integrati nei processori moderni e nei sensori di sistema, restituendo il consumo energetico complessivo espresso in Joule oltre ai dati granulari sull'utilizzo di CPU e memoria.}
+                {Viene affiancato all'ambiente di esecuzione locale del server Django durante lo svolgimento dei test di carico su \textit{upstream} e \textit{baseline}, permettendo di correlare direttamente le richieste HTTP gestite dalla piattaforma con il reale dispendio energetico e di dimostrare empiricamente i risparmi ottenuti a seguito degli interventi di enhancement.}
+
+            \toolrow{Apache JMeter}
+                {È un applicativo open-source progettato per il load testing, lo stress testing e la misurazione delle prestazioni di applicazioni web e servizi di rete. Attraverso la configurazione di piani di test multi-thread, lo strumento simula un elevato numero di utenti virtuali concorrenti che interagiscono simultaneamente con il sistema, registrando tempi di risposta, latenza media e percentili, throughput e tassi di errore sotto diverse soglie di traffico.}
+                {Viene utilizzato in combinazione con EnergiBridge sui rami \textit{upstream} e \textit{baseline}, con cui forma una pipeline di misurazione integrata: mentre JMeter genera un carico di lavoro realistico e riproducibile (simulando scenari d'uso come la navigazione tra gli eventi, la consultazione del blog e l'invio di candidature), EnergiBridge opera in parallelo per quantificare il consumo energetico (in Joule) generato dal server Django nel gestire tali richieste. Questa esecuzione congiunta consente di verificare sia la tenuta prestazionale dell'architettura sia di correlare direttamente il carico applicativo al reale dispendio energetico, fornendo la base empirica per dimostrare i risparmi ottenuti a seguito degli interventi di enhancement.}
+
+            \toolrow{FOSSA}
+                {È una piattaforma automatizzata di Software Composition Analysis (SCA) specializzata nella gestione della conformità delle licenze open-source e nella sicurezza della supply chain del software. Lo strumento scansiona ricorsivamente l'albero delle dipendenze dirette e transitive di un progetto, identificando le licenze associate a ciascun pacchetto di terze parti, rilevando eventuali incompatibilità legali o rischi di violazione del copyright e segnalando la presenza di vulnerabilità note.}
+                {Viene impiegato per analizzare i file dei requisiti e le librerie Python integrate nella repository, garantendo che le dipendenze presenti in \textit{upstream}, e quelle eventualmente introdotte o aggiornate sul branch \textit{baseline}, siano pienamente conformi ai principi del software libero e non espongano l'organizzazione no-profit a rischi legali o costi imprevisti di re-ingegnerizzazione.}
+
+            \toolrow{csDetector}
+                {È uno strumento open-source dedicato all'individuazione dei \textit{community smell} e del debito sociale nei progetti software. Il tool esegue il mining di una repository GitHub, analizzando commit, issue, pull request e i relativi commenti per costruire reti di sviluppatori e calcolare circa 50 metriche socio-tecniche. Attraverso modelli pre-addestrati, restituisce un verdetto sulla presenza di pattern ricorrenti e sub-ottimali di comunicazione e collaborazione.}
+                {Viene utilizzato per ispezionare \textit{public}, al fine di valutare la salute della comunità di contributor, identificando eventuali criticità nelle dinamiche di collaborazione che potrebbero minacciare la sostenibilità e la crescita a lungo termine del progetto.}
+        \end{toolsuite}
+
+    \section{Descrizione delle fasi}
+        Le attività di valutazione ed enhancement sono state suddivise in tre macro-fasi corrispondenti ai pilastri della sostenibilità software:
+
+        \subsection{Analisi tecnico-ambientale}
+            Questa fase si concentra sull'efficienza computazionale e sull'impronta ecologica del software, sia lato server che lato client. Comprende:
+            \begin{itemize}
+                \item Eesecuzione dell'analisi statica tramite \textbf{Creedengo/SonarQube} per quantificare il debito tecnico e gli anti-pattern energetici nel codice Django.
+                \item Valutazione dell'impatto ambientale delle pagine web lato client attraverso \textbf{EcoIndex} su \textit{public}, \textit{upstream} e \textit{baseline}, analizzando complessità del DOM, peso dei trasferimenti e richieste HTTP.
+                \item La definizione ed esecuzione di workload simulati con \textbf{JMeter} e micro-benchmark con \textbf{JMH} sugli ambienti locali \textit{upstream} e \textit{baseline}, monitorando parallelamente il consumo energetico reale (in Joule) tramite \textbf{EnergiBridge}.
+                \item L'implementazione e il push sul branch \textit{baseline} degli interventi di ottimizzazione, seguiti dalla misurazione differenziale rispetto a \textit{upstream}.
+            \end{itemize}
+
+        \subsection{Analisi sociale}
+            Coerentemente con la missione no-profit di \textit{Django Girls} volta a ridurre il divario di genere nel settore tecnologico, questa fase valuta la salute della comunità di sviluppo e l'inclusività delle dinamiche di collaborazione. Attraverso \textbf{csDetector} applicato alla repository GitHub pubblica del progetto e l'ispezione delle metriche socio-tecniche, vengono verificati:
+            \begin{itemize}
+                \item La presenza di \textit{community smell} nella cronologia della repository (\textit{DjangoGirls/djangogirls}), che potrebbero minare la collaborazione e la sostenibilità a lungo termine del progetto;
+                \item L'analisi del sentiment e della tossicità delle interazioni nelle issue e nelle pull request, valutando se il tono delle comunicazioni risulti accogliente e inclusivo verso contributor di diverso livello di esperienza, genere e provenienza geografica;
+                \item La distribuzione geografica e temporale dei contributor, il \textit{Truck Factor} e la presenza di eventuali colli di bottiglia comunicativi che potrebbero limitare l'ingresso di nuovi volontari.
+            \end{itemize}
+
+            \subsubsection{Misurazione}
+                Si intende costruire un ranking degli smells rilevati da \textit{csDetector} in modo da identificare gli smells più impattanti nel progetto \textit{DjangoGirls}. Si intende basare tale ordinamento su uno score calcolato facendo riferimento alle fonti esatte di ogni metrica (file, riga, campo, valore) con allegate le motivazioni di ogni scelta costruttiva. Il tool verrà eseguito una sola volta, con un unico batch di analisi, per questo si ritiene un ranking temporale basato sulla frequenza dei flag sui batch poco significativo. Lo score verrà calcolato per intensità: quanto ciascuno smell è forte nei dati prodotti dall'unica esecuzione del tool.
+
+                \paragraph{Intensity Score $iscore(s)$:} sia $S$ l'insieme degli smells rilevati, per ogni smell $s$ si sceglie una metrica primaria $m_s \in [0,1]$ tratta dai file di output. In caso $m_s \notin [0,1]$ si attua una trasformazione $T_s$ che la riporti nell'intervallo di interesse: $iscore(s) = T_s(m_s), \text{ con } iscore(s) \in [0,1]$.
+                \begin{itemize}
+                    \item Un valore di $iscore(s)$ prossimo a 1 indica uno smell molto presente (intenso), mentre vicino a 0 uno smell debole;
+                    \item Il ranking è il risultato dell'ordinamento decrescente degli smells dell'insieme $S$ in base al proprio $iscore(s)$.
+                \end{itemize}
+
+        \subsection{Analisi economica}
+            Questa fase esamina la sostenibilità finanziaria, la manutenibilità nel lungo periodo e la conformità legale del progetto. Le attività includono:
+            \begin{itemize}
+                \item Audit delle dipendenze tramite \textbf{FOSSA}, eseguito sia sul ramo \textit{public} che sul ramo \textit{baseline}, per assicurare che tutte le librerie integrate rispettino le licenze open-source compatibili, evitando rischi di contenzioso o costi imprevisti di re-ingegnerizzazione. Il confronto tra le due configurazioni consente di verificare se, a seguito degli interventi di ottimizzazione, siano state introdotte nuove dipendenze o rimosse alcune di quelle preesistenti, valutando gli eventuali accorgimenti adottati;
+                \item Valutazione dell'impatto delle ottimizzazioni tecnico-ambientali sui costi operativi di infrastruttura e hosting, stimando la riduzione del consumo di risorse server a parità di traffico gestito;
+                \item Analisi della manutenibilità del codice (tramite le metriche di \textit{SonarQube}) per valutare lo sforzo richiesto ai futuri volontari e contributor per evolvere la piattaforma;
+                \item Valutazione del \textit{social debt} tramite \textbf{csDetector}, al fine di quantificare i costi occulti legati a dinamiche di comunità sub-ottimali, che si traducono in ritardi, duplicazione del lavoro, abbandono dei contributor e maggiori costi di coordinamento per un'organizzazione no-profit che dipende dal volontariato.
+            \end{itemize}

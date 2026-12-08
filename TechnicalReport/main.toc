@@ -1,0 +1,60 @@
+\babel@toc {italian}{}\relax 
+\babel@toc {italian}{}\relax 
+\contentsline {chapter}{\numberline {1}Introduzione}{4}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Descrizione generale}{4}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Ambito e funzionalità}{4}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Funzionalità lato utente}{4}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Funzionalità lato amministratore}{5}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Panoramica tecnica}{5}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Architettura dell'applicazione e struttura del codice}{5}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Persistenza dei dati, localizzazione e servizi esterni}{6}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Infrastruttura e deploy}{6}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4}Motivazioni}{6}{section.1.4}%
+\contentsline {paragraph}{Rilevanza del caso di studio e dimensione sociale:}{6}{paragraph*.3}%
+\contentsline {paragraph}{Criticità ambientali e prestazionali:}{6}{paragraph*.4}%
+\contentsline {paragraph}{Problemi di stabilità e compatibilità cross-browser:}{6}{paragraph*.5}%
+\contentsline {paragraph}{Allineamento con l'Agenda 2030 delle Nazioni Unite:}{6}{paragraph*.6}%
+\contentsline {paragraph}{Sintesi e validazione olistica della metodologia.}{7}{paragraph*.7}%
+\contentsline {section}{\numberline {1.5}Obiettivi}{7}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Fasi di analisi ed enhancement}{8}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Ambienti di analisi e metodologia operativa}{8}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Descrizione dei tools}{9}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Descrizione delle fasi}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Analisi tecnico-ambientale}{11}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Analisi sociale}{11}{subsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.2.1}Misurazione}{12}{subsubsection.2.3.2.1}%
+\contentsline {paragraph}{Intensity Score $iscore(s)$:}{12}{paragraph*.8}%
+\contentsline {subsection}{\numberline {2.3.3}Analisi economica}{12}{subsection.2.3.3}%
+\contentsline {chapter}{\numberline {3}Risultati}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Analisi tecnico-ambientale}{13}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Applicazione delle regole di Creedengo}{13}{subsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.1.1}Sintesi esecutiva}{13}{subsubsection.3.1.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.1.2}Pagina Home}{13}{subsubsection.3.1.1.2}%
+\contentsline {paragraph}{Matriche globali:}{13}{paragraph*.9}%
+\contentsline {paragraph}{Best Practices:}{13}{paragraph*.10}%
+\contentsline {subsubsection}{\numberline {3.1.1.3}Pagina Events}{14}{subsubsection.3.1.1.3}%
+\contentsline {paragraph}{Metriche globali:}{14}{paragraph*.11}%
+\contentsline {paragraph}{Best Practices:}{15}{paragraph*.12}%
+\contentsline {subsubsection}{\numberline {3.1.1.4}Effetti delle regole di Creedengo e della compressione delle immagini}{16}{subsubsection.3.1.1.4}%
+\contentsline {subsubsection}{\numberline {3.1.1.5}Considerazioni finali}{17}{subsubsection.3.1.1.5}%
+\contentsline {subsection}{\numberline {3.1.2}Analisi effettuata tramite JMeter ed EnergiBridge}{17}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.2.1}Panoramica generale}{17}{subsubsection.3.1.2.1}%
+\contentsline {paragraph}{Load ($10 \times 1{,}000$ reqs):}{17}{paragraph*.13}%
+\contentsline {paragraph}{Stress ($3 \times 30$ s, $150^{th}$):}{18}{paragraph*.14}%
+\contentsline {paragraph}{Spike ($3 \times 40$ s, $10 \rightarrow 160^{th}$):}{19}{paragraph*.15}%
+\contentsline {paragraph}{Soak ($1 \times 600$ s, $15^{th}$):}{19}{paragraph*.16}%
+\contentsline {section}{\numberline {3.2}Analisi sociale}{20}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Panoramica del repository}{20}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Ranking degli smells rilevati}{21}{subsection.3.2.2}%
+\contentsline {paragraph}{1. Truck Factor $TF$:}{21}{paragraph*.17}%
+\contentsline {paragraph}{2. Radio Silence $RS$:}{21}{paragraph*.18}%
+\contentsline {paragraph}{3. Organizational Silo $OS$:}{22}{paragraph*.19}%
+\contentsline {paragraph}{4. Sharing Villainy $SV$:}{22}{paragraph*.20}%
+\contentsline {paragraph}{5. Prima Donna $PD$:}{22}{paragraph*.21}%
+\contentsline {paragraph}{6. Organizational Skirmish $OSK$:}{23}{paragraph*.22}%
+\contentsline {paragraph}{7. Toxic Communication $TC$:}{23}{paragraph*.23}%
+\contentsline {subsection}{\numberline {3.2.3}Riproducibilità}{24}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Conclusioni}{24}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Analisi economica}{24}{section.3.3}%
+\contentsline {chapter}{\numberline {4}Conclusioni}{25}{chapter.4}%
+\contentsline {chapter}{\numberline {5}Considerazioni finali}{26}{chapter.5}%

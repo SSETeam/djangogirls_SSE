@@ -1,0 +1,57 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sse-custom-verbatim}[2026/12/05 Custom Python Verbatim Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{sse-custom-verbatim}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\RequirePackage{xcolor}
+\RequirePackage{listings}
+
+%---------------------------------------------------------------
+% Palette sintassi (allineata ai colori semantici di dockitex)
+%---------------------------------------------------------------
+\definecolor{pyString}{HTML}{2E7D32}
+\definecolor{pyComment}{HTML}{64748B}
+\definecolor{pyText}{HTML}{1E293B}
+
+%---------------------------------------------------------------
+% Stile del listato
+%---------------------------------------------------------------
+\lstdefinestyle{custompythonstyle}{
+    language=Python,
+    backgroundcolor=\color{lightbg},
+    basicstyle=\normalfont\ttfamily\small\color{pyText},
+    keywordstyle=\bfseries\color{secondarycolor},
+    commentstyle=\itshape\color{pyComment},
+    stringstyle=\color{pyString},
+    numberstyle=\normalfont\ttfamily\tiny\color{pyComment},
+    numbers=left,
+    numbersep=8pt,
+    frame=tb,
+    rulecolor=\color{rulegray},
+    framerule=0.8pt,
+    framesep=5pt,
+    xleftmargin=14pt,
+    xrightmargin=0pt,
+    aboveskip=0pt,
+    belowskip=0pt,
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    tabsize=4,
+    upquote=true,
+    captionpos=b
+}
+
+%---------------------------------------------------------------
+% Ambiente pyverbatim
+%---------------------------------------------------------------
+\lstnewenvironment{pyverbatim}[1][]{%
+    \vspace{6pt}%
+    \lstset{style=custompythonstyle, #1}%
+}{%
+    \vspace{12pt}%
+}
+
+\endinput

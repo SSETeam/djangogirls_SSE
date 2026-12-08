@@ -1,0 +1,43 @@
+\documentclass{dockitex}
+
+% Tema cromatico
+\usepackage{themes/dockitex-quetzal}
+
+% Plugin modulari - Governance
+\usepackage{plugins/governance/dockitex-revision-history}
+\usepackage{plugins/governance/dockitex-team-members}
+
+% Plugin modulari - Utilities
+\usepackage{plugins/utilities/sse-tools-table}
+\usepackage{plugins/utilities/sse-branches-table}
+\usepackage{plugins/utilities/sse-smell-metrics-table}
+\usepackage{plugins/utilities/sse-custom-verbatim}
+\usepackage{plugins/utilities/sse-metrics-table}
+
+% 4. Metadati del documento
+\doctype{Technical Report}
+\projectname{Django Girls}
+\subtitle{Analisi di Sostenibilità e Ottimizzazione Software}
+
+% Gerarchia organizzativa a 5 livelli (tutti opzionali)
+\organization{Università degli Studi di Salerno}
+\suborganization{Dipartimento di Informatica}
+\subsuborganization{Corso di Laurea Magistrale in Informatica}
+\subsubsuborganization{Insegnamento di Sustainable Software Engineering}
+% \subsubsubsuborganization{Gruppo 04}
+
+\docversion{1.0}
+\docdate{\today}
+\logofile{pictures/logo-djangogirls.png}
+
+\begin{document}
+
+% --- Frontespizio e Indice ---
+\makedoctitle
+\tableofcontents
+\clearpage
+
+\input{governance/deliverable}
+\input{corpus/deliverable}
+
+\end{document}

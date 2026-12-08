@@ -1,0 +1,172 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sse-metrics-table}[2026/12/07 Metrics Comparison LongTable Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{sse-metrics-table}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{xltabular}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+
+%---------------------------------------------------------------
+% Larghezze colonne (modificabili dall'utente tramite \setmetricswidths)
+%---------------------------------------------------------------
+\newlength{\mt@metricwidth}
+\newlength{\mt@valwidth}
+\newlength{\mt@metricwidthvii}
+
+\setlength{\mt@metricwidth}{0.26\textwidth}
+\setlength{\mt@valwidth}{0.13\textwidth}
+\setlength{\mt@metricwidthvii}{0.13\textwidth}
+
+\newcommand{\setmetricswidths}[2]{%
+    \setlength{\mt@metricwidth}{#1}%
+    \setlength{\mt@valwidth}{#2}%
+}
+
+\newcommand{\setmetricswidthvii}[1]{%
+    \setlength{\mt@metricwidthvii}{#1}%
+}
+
+%---------------------------------------------------------------
+% Ambiente a 4 colonne (LongTable): \begin{metricstable4}{H1}{H2}{H3}{H4}
+%---------------------------------------------------------------
+\newenvironment{metricstable4}[4]{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \xltabular{\textwidth}{>{\columncolor{lightbg}[\tabcolsep][\tabcolsep]\leavevmode\bfseries\color{secondarycolor}\raggedright\arraybackslash}p{\mt@metricwidth}
+                           *{3}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} &
+    \textbf{\color{secondarycolor}#3} &
+    \textbf{\color{secondarycolor}#4} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} &
+    \textbf{\color{secondarycolor}#3} &
+    \textbf{\color{secondarycolor}#4} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{4}{r}{\footnotesize\textit{Continua nella pagina successiva...}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+    \crcr
+    \endxltabular
+    \par\vspace{12pt}
+}
+
+%---------------------------------------------------------------
+% Ambiente a 5 colonne (LongTable): \begin{metricstable5}{H1}{H2}{H3}{H4}{H5}
+%---------------------------------------------------------------
+\newenvironment{metricstable5}[5]{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \xltabular{\textwidth}{>{\columncolor{lightbg}[\tabcolsep][\tabcolsep]\leavevmode\bfseries\color{secondarycolor}\raggedright\arraybackslash}p{\mt@metricwidth}
+                           *{4}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} &
+    \textbf{\color{secondarycolor}#3} &
+    \textbf{\color{secondarycolor}#4} &
+    \textbf{\color{secondarycolor}#5} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} &
+    \textbf{\color{secondarycolor}#3} &
+    \textbf{\color{secondarycolor}#4} &
+    \textbf{\color{secondarycolor}#5} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{5}{r}{\footnotesize\textit{Continua nella pagina successiva...}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+    \crcr
+    \endxltabular
+    \par\vspace{12pt}
+}
+
+%---------------------------------------------------------------
+% Ambiente a 7 colonne (LongTable): \begin{metricstable7}{H1}{H2}{H3}{H4}{H5}{H6}{H7}
+%---------------------------------------------------------------
+\newcommand{\mt@hdrvii@a}[4]{%
+    \gdef\mt@h@i{#1}%
+    \gdef\mt@h@ii{#2}%
+    \gdef\mt@h@iii{#3}%
+    \gdef\mt@h@iv{#4}%
+    \mt@hdrvii@b
+}
+
+\newcommand{\mt@hdrvii@b}[3]{%
+    \xltabular{\textwidth}{>{\columncolor{lightbg}[\tabcolsep][\tabcolsep]\leavevmode\bfseries\color{secondarycolor}\raggedright\arraybackslash}p{\mt@metricwidthvii}
+                           *{6}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}\mt@h@i} &
+    \textbf{\color{secondarycolor}\mt@h@ii} &
+    \textbf{\color{secondarycolor}\mt@h@iii} &
+    \textbf{\color{secondarycolor}\mt@h@iv} &
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} &
+    \textbf{\color{secondarycolor}#3} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}\mt@h@i} &
+    \textbf{\color{secondarycolor}\mt@h@ii} &
+    \textbf{\color{secondarycolor}\mt@h@iii} &
+    \textbf{\color{secondarycolor}\mt@h@iv} &
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} &
+    \textbf{\color{secondarycolor}#3} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{7}{r}{\footnotesize\textit{Continua nella pagina successiva...}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}
+
+\newenvironment{metricstable7}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \mt@hdrvii@a
+}{%
+    \crcr
+    \endxltabular
+    \par\vspace{12pt}
+}
+
+\endinput

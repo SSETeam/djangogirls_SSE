@@ -1,0 +1,25 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dockitex-team-members}[2026/11/29 Team Members Table Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{dockitex-team-members}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\newenvironment{teammembers}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \tabularx{\textwidth}{X c l l}
+    \toprule
+    \rowcolor{lightbg}
+    \textbf{\color{secondarycolor}Nome e Cognome} &
+    \textbf{\color{secondarycolor}Acronimo} &
+    \textbf{\color{secondarycolor}Matricola} &
+    \textbf{\color{secondarycolor}Contatto} \\
+    \midrule
+}{%
+    \crcr\bottomrule
+    \endtabularx
+    \par\vspace{12pt}
+}

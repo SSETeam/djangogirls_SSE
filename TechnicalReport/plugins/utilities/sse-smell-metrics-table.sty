@@ -1,0 +1,91 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sse-smell-metrics-table}[2026/12/02 Tool Suite Table Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{sse-smell-metrics-table}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+
+%---------------------------------------------------------------
+% Larghezze colonne (frazioni di \textwidth, modificabili)
+%---------------------------------------------------------------
+\newlength{\smr@toolwidth}
+\newlength{\smr@descwidth}
+\newlength{\smr@appwidth}
+
+\newcommand{\smr@setwidths}{%
+    \setlength{\smr@toolwidth}{0.1\textwidth}%
+    \setlength{\smr@descwidth}{0.4\textwidth}%
+    \setlength{\smr@appwidth}{0.3\textwidth}%
+}
+
+%---------------------------------------------------------------
+% Intestazione
+%---------------------------------------------------------------
+\newcommand{\smellmetrics@head}{%
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor} Posizione} &
+    \textbf{\color{secondarycolor}Smell $s$} &
+    \textbf{\color{secondarycolor}$iscore(s)$} \\
+    \midrule % <--- AGGIUNTA LA RIGA MANCANTE SOTTO L'INTESTAZIONE
+}
+
+% Per le pagine successive della longtable, riutilizziamo la stessa intestazione 
+% (che ora include già il \midrule, evitando così righe doppie)
+\newcommand{\smellmetrics@head@cont}{%
+    \smellmetrics@head
+}
+
+%---------------------------------------------------------------
+% Ambiente multi-pagina (consigliato per contenuti lunghi)
+%---------------------------------------------------------------
+\newenvironment{smellmetrics}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \smr@setwidths
+    \longtable{>{\bfseries\raggedright\arraybackslash}p{\smr@toolwidth}
+               >{\raggedright\arraybackslash}p{\smr@descwidth}
+               >{\raggedright\arraybackslash}p{\smr@appwidth}}
+    \smellmetrics@head
+    \endfirsthead
+    \smellmetrics@head@cont
+    \endhead
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+    \crcr
+    \endlongtable
+    \par\vspace{12pt}
+}
+
+%---------------------------------------------------------------
+% Variante a pagina singola (identica struttura del revision-history)
+%---------------------------------------------------------------
+\newenvironment{smellmetricspage}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \smr@setwidths
+    \tabularx{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{\br@toolwidth}
+                          >{\raggedright\arraybackslash}X
+                          >{\raggedright\arraybackslash}X}
+    \smellmetrics@head % Ora avrà correttamente la riga sotto
+}{%
+    \crcr\bottomrule
+    \endtabularx
+    \par\vspace{12pt}
+}

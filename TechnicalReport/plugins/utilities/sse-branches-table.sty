@@ -1,0 +1,91 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sse-branches-table}[2026/12/02 Tool Suite Table Plugin for dockitex]
+
+\@ifclassloaded{dockitex}{}{%
+    \PackageError{sse-branches-table}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
+}
+
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+
+%---------------------------------------------------------------
+% Larghezze colonne (frazioni di \textwidth, modificabili)
+%---------------------------------------------------------------
+\newlength{\br@toolwidth}
+\newlength{\br@descwidth}
+\newlength{\br@appwidth}
+
+\newcommand{\br@setwidths}{%
+    \setlength{\br@toolwidth}{0.1\textwidth}%
+    \setlength{\br@descwidth}{0.5\textwidth}%
+    \setlength{\br@appwidth}{\dimexpr\textwidth-\br@toolwidth-\br@descwidth-6\tabcolsep\relax}%
+}
+
+%---------------------------------------------------------------
+% Intestazione
+%---------------------------------------------------------------
+\newcommand{\branchsuite@head}{%
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}Branch} &
+    \textbf{\color{secondarycolor}Descrizione} &
+    \textbf{\color{secondarycolor}Analisi eseguite} \\
+    \midrule % <--- AGGIUNTA LA RIGA MANCANTE SOTTO L'INTESTAZIONE
+}
+
+% Per le pagine successive della longtable, riutilizziamo la stessa intestazione 
+% (che ora include già il \midrule, evitando così righe doppie)
+\newcommand{\branchsuite@head@cont}{%
+    \branchsuite@head
+}
+
+%---------------------------------------------------------------
+% Ambiente multi-pagina (consigliato per contenuti lunghi)
+%---------------------------------------------------------------
+\newenvironment{branchsuite}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \br@setwidths
+    \longtable{>{\bfseries\raggedright\arraybackslash}p{\br@toolwidth}
+               >{\raggedright\arraybackslash}p{\br@descwidth}
+               >{\raggedright\arraybackslash}p{\br@appwidth}}
+    \branchsuite@head
+    \endfirsthead
+    \branchsuite@head@cont
+    \endhead
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}{%
+    \crcr
+    \endlongtable
+    \par\vspace{12pt}
+}
+
+%---------------------------------------------------------------
+% Variante a pagina singola (identica struttura del revision-history)
+%---------------------------------------------------------------
+\newenvironment{branchsuitepage}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \br@setwidths
+    \tabularx{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{\br@toolwidth}
+                          >{\raggedright\arraybackslash}X
+                          >{\raggedright\arraybackslash}X}
+    \branchsuite@head % Ora avrà correttamente la riga sotto
+}{%
+    \crcr\bottomrule
+    \endtabularx
+    \par\vspace{12pt}
+}

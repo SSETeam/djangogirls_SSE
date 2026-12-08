@@ -1,0 +1,86 @@
+\chapter{Introduzione}
+    \section{Descrizione generale}
+        Secondo la descrizione ufficiale recuperabile direttamente dalla homepage del portale \textit{djangogirls.org}, "Django Girls è un'organizzazione senza scopo di lucro e una comunità che sostiene e aiuta le donne a organizzare workshop gratuiti di programmazione della durata di un giorno, fornendo loro strumenti, risorse e supporto". L'iniziativa nasce con l'obiettivo di ridurre il divario di genere nel settore tecnologico, avvicinando un pubblico femminile allo sviluppo software attraverso un approccio pratico, inclusivo e orientato al mentoring. La repository oggetto del presente studio è \textit{DjangoGirls/djangogirls}, ospitata pubblicamente sulla piattaforma di versionamento GitHub, all'interno della quale risiede l'intero codice sorgente del sito web precedentemente citato. Dal punto di vista strutturale, il progetto si configura come un'architettura web basata sul framework Django, concepita non soltanto come vetrina istituzionale per presentare le attività della comunità, promuovere la missione dell'organizzazione e reclutare nuovi sponsor e \textit{contributor}. La piattaforma funge infatti da vero e proprio sistema gestionale centralizzato, progettato per coordinare, amministrare e pubblicare tutte le informazioni operative relative ai singoli eventi organizzati a livello globale, offrendo agli organizzatori locali un'interfaccia amministrativa completa e granulare.
+
+    \section{Ambito e funzionalità}
+        Oltre al semplice compito di presentare con testo e immagini l'organizzazione non-profit e le sue attività, il sistema offre un elevato numero di funzionalità non necessariamente esposte all'utente finale per volontà progettuale, come illustrato nella seguente panoramica non esaustiva.
+
+        \subsection{Funzionalità lato utente}
+            Dalla prospettiva dell'utente finale è possibile:
+            \begin{itemize}
+                \item Iscriversi a una newsletter elettronica bisettimanale e leggere le edizioni precedenti in un apposito archivio;
+                \item Leggere le ultime pubblicazioni del blog;
+                \item Conoscere le volontarie e le loro storie;
+                \item Proporsi come volontario e organizzare un workshop mediante un wizard guidato;
+                \item Contattare un team locale o l'organizzazione centrale tramite un form dedicato;
+                \item Visualizzare il calendario degli eventi (o scaricarlo in formato \textit{.ics} per importarlo in un servizio esterno) e consultare la mappa geografica degli eventi passati e futuri;
+                \item Consultare la pagina di ciascun evento, completa di contenuti, menu, sponsor, coach e organizzatori;
+                \item Registrarsi come partecipante a un evento tramite un form di candidatura e confermare la propria presenza (RSVP) mediante link personale;
+                \item Consultare la bacheca degli annunci di lavoro;
+                \item Effettuare donazioni una tantum o ricorrenti (tramite Stripe e Patreon);
+                \item Navigare il sito in più lingue e consultare pagine statiche come FAQ, Codice di Condotta, Fondazione, informativa sulla privacy e termini di servizio.
+            \end{itemize}
+
+        \subsection{Funzionalità lato amministratore}
+            Dalla prospettiva degli amministratori è possibile:
+            \begin{itemize}
+                \item Aggiungere nuovi eventi e gestirli in ogni aspetto: data, luogo, pagina pubblica, stato di pubblicazione, foto, visibilità in homepage e statistiche;
+                \item Clonare, congelare e scongelare eventi esistenti;
+                \item Aggiungere nuove pagine o blocchi di contenuto a pagine esistenti e riordinarli;
+                \item Aggiungere nuovi volontari e organizzatori, assegnarli a un evento e rimuoverli dal team (con invio automatico delle credenziali e invito su Slack);
+                \item Gestire i permessi e la blacklist degli utenti;
+                \item Creare form di candidatura per gli eventi, con domande personalizzabili e finestre temporali di apertura;
+                \item Effettuare il triage delle richieste di nuovi eventi: cambiare lo stato delle candidature (\textit{in review}, \textit{on hold}, \textit{accepted}, \textit{rejected}) e, in caso di accettazione, distribuire automaticamente l'evento con relativa email di conferma;
+                \item Segnalare organizzatori problematici e inserirli in blacklist o riabilitarli;
+                \item Consultare candidature, risposte, audit log ed email inviate ai partecipanti;
+                \item Gestire sponsor, coach, partner globali (con invio di email automatiche di contatto, rinnovo e ringraziamento), patron Patreon e relativi pagamenti, pagamenti Stripe, annunci di lavoro e foto;
+                \item Modificare le pagine statiche del sito.
+            \end{itemize}
+
+            \noindent Gli amministratori non-superuser (ovvero gli organizzatori dei singoli eventi) dispongono di un sottoinsieme di queste funzionalità, limitato agli eventi del proprio team: oltre all'accesso al pannello di amministrazione, direttamente dalla pagina dell'evento possono valutare le candidature, cambiarne lo stato, scaricarle in formato CSV e comporre email indirizzate ai candidati.
+
+    \section{Panoramica tecnica}
+        \subsection{Architettura dell'applicazione e struttura del codice}
+            La repository ospita una singola applicazione web monolitica scritta in Python 3.12 con il supporto del framework Django 4.2 LTS. Il sistema è strutturato come un vero e proprio CMS che si occupa della gestione e della presentazione del sito visualizzato dall'utente finale. Il codice è organizzato in un progetto principale (\textit{djangogirls}), che contiene le configurazioni e gli script di routing, affiancato da dodici applicazioni, ciascuna responsabile di un dominio funzionale specifico:
+            \begin{itemize}
+                \item \textit{core}: ospita i modelli centrali del CMS (\textit{Event}, \textit{EventPageContent}, \textit{EventPageMenu}, \textit{User} e \textit{OrganizerIssue}) e la logica di presentazione delle pagine evento;
+                \item \textit{applications}, \textit{organize}, \textit{story}, \textit{sponsor}, \textit{coach}, \textit{contact}, \textit{pictures}, \textit{donations}, \textit{jobboard}, \textit{globalpartners}, \textit{stripe\_payments} e \textit{patreonmanager}: coprono rispettivamente candidature, richieste di nuovi eventi, storie e blog, sponsor, coach, contatti, foto, donazioni, annunci di lavoro, partner globali e pagamenti.
+            \end{itemize}
+
+        \newpage
+        \subsection{Persistenza dei dati, localizzazione e servizi esterni}
+            I dati sono conservati in un database PostgreSQL e l'intera configurazione dell'ambiente, incluse le chiavi segrete, è affidata a variabili d'ambiente esterne al codice sorgente. Le lingue in cui è disponibile il sito sono gestite tramite \textit{locale files} presenti nella cartella \textit{locale}. Numerose funzionalità visibili agli utenti dipendono inoltre da servizi esterni integrati:
+            \begin{itemize}
+                \item \textbf{Stripe} e \textbf{Patreon} per la gestione delle donazioni;
+                \item \textbf{Mailchimp} per l'invio e l'archivio della newsletter;
+                \item \textbf{Mapbox} per la visualizzazione della mappa geografica degli eventi;
+                \item \textbf{Slack} per l'invito automatico dei nuovi organizzatori.
+            \end{itemize}
+
+        \subsection{Infrastruttura e deploy}
+            In produzione il sito è ospitato su PythonAnywhere, come indicato nel \textit{README} del progetto, e il deploy avviene tramite un'immagine Docker che prepara e configura l'applicazione all'avvio.
+
+    \section{Motivazioni}
+        La scelta di analizzare il repository \textit{DjangoGirls/djangogirls} è motivata dalla sua rilevanza come caso di studio reale, date la natura open-source e le dimensioni significative. 
+
+        \paragraph{Rilevanza del caso di studio e dimensione sociale:} un aspetto che ne accresce il valore analitico è la presenza di una comunità di sviluppo ampia e geograficamente diversificata, che conta ben 81 contributor sparsi in tutto il mondo. Questa caratteristica intrinseca rende il progetto un banco di prova ideale per valutare la salute della collaborazione, individuare eventuali \textit{community smell}, analizzare le dinamiche di inclusività, il \textit{Truck Factor} e la distribuzione del carico di lavoro in un contesto no-profit che dipende fortemente dal volontariato.
+
+        \paragraph{Criticità ambientali e prestazionali:} parallelamente alla rilevanza socio-tecnica, l'analisi preliminare ha fatto emergere specifiche criticità prestazionali e ambientali che giustificano un intervento di \textit{enhancement}. In primo luogo, i report generati tramite \textit{EcoIndex} sull'istanza \textit{public} hanno restituito punteggi particolarmente negativi, evidenziando potenziali inefficienze nella gestione delle risorse front-end, quali una complessità del DOM eccessiva, asset non ottimizzati o un numero elevato di richieste di rete verso servizi esterni.
+
+        \paragraph{Problemi di stabilità e compatibilità cross-browser:} è stato osservato come la visualizzazione della pagina relativa agli eventi provoca il crash del browser in ambienti basati sul motore di rendering Gecko. Tale comportamento anomalo, assente in browser basati su motori Blink (Chromium) o WebKit, suggerisce la presenza di inefficienze potenzialmente legate alla gestione della memoria o al rendering di elementi complessi, che richiedono un'analisi tecnica mirata e un successivo refactoring.
+
+        \paragraph{Allineamento con l'Agenda 2030 delle Nazioni Unite:} l'analisi e l'ottimizzazione della piattaforma si inseriscono pienamente nel quadro degli Obiettivi di Sviluppo Sostenibile (SDGs) definiti dall'Agenda 2030 dell'ONU. Sul piano sociale, la missione dell'organizzazione risponde direttamente all'\textbf{SDG 5} (\textit{Parità di genere}), promuovendo l'emancipazione femminile e la riduzione del divario di genere nel settore ICT, nonché all'\textbf{SDG 4} (\textit{Istruzione di qualità}), garantendo accesso gratuito ed equo alla formazione tecnologica. 
+        \newpage
+        Sul versante tecnico-ambientale, l'abbattimento del peso delle risorse trasferite e l'efficienza computazionale contribuiscono all'\textbf{SDG 9} (\textit{Imprese, innovazione e infrastrutture}), promuovendo un'infrastruttura digitale resiliente e sostenibile, all'\textbf{SDG 12} (\textit{Consumo e produzione responsabili}), attraverso un uso più parsimonioso della banda e delle risorse hardware lato client e server, e all'\textbf{SDG 13} (\textit{Lotta contro il cambiamento climatico}), riducendo le emissioni di gas serra ($gCO_2e$) associate all'erogazione del servizio web.
+
+        \paragraph{Sintesi e validazione olistica della metodologia.} 
+        La convergenza di questi fattori trasforma la piattaforma \textit{DjangoGirls} in un contesto di produzione reale e stimolante che consente di validare in modo olistico la metodologia proposta, dimostrando come gli interventi di ottimizzazione possano generare benefici misurabili sul piano delle prestazioni e della sostenibilità ecologica e sulla manutenibilità a lungo termine del progetto da parte della sua comunità.
+
+    \section{Obiettivi}
+        Alla luce delle criticità emerse dall'analisi preliminare, del contesto socio-tecnico del progetto e del quadro strategico dell'Agenda 2030, il presente lavoro si propone di conseguire risultati concreti e metriche misurabili circa le quattro dimensioni fondamentali della \textit{Sustainable Software Engineering} (tecnica, ambientale, sociale ed economica) producendo al contempo \textit{enhancements} tangibili sulla piattaforma in esame. A tale scopo, sono stati definiti i seguenti obiettivi specifici:
+        \begin{itemize}
+            \item \textbf{Analisi e valutazione del debito sociale (SDG 4, SDG 5, SDG 10):} mappare la rete di collaborazione del repository tramite strumenti di analisi appositi per quantificare e individuare eventuali \textit{community smell}, al fine di comprendere lo stato di salute e le dinamiche della comunità open-source, favorendo un ambiente inclusivo e privo di barriere alla partecipazione;
+            \item \textbf{Ottimizzazione delle prestazioni e della sostenibilità ambientale (Green Software - SDG 12, SDG 13):} migliorare i punteggi \textit{EcoIndex} dell'istanza pubblica intervenendo direttamente sul codice e sulle risorse front-end del progetto, riducendo il consumo energetico, lo spreco di banda e le emissioni di $CO_2$ per singola sessione utente;
+            \item \textbf{Miglioramento delle prestazioni generali e dell'efficienza delle risorse (SDG 9):} ottimizzare la gestione delle risorse per innalzare i parametri di performance complessivi e garantire un'infrastruttura digitale affidabile e accessibile anche su dispositivi con capacità computazionali limitate. Tale rifattorizzazione strutturale, grazie a una più efficiente gestione del carico sulle risorse di sistema, potrebbe comportare, come effetto collaterale, anche la risoluzione delle anomalie circa stabilità e rendering riscontrate in fase di analisi;
+            \item \textbf{Applicazione pratica della metodologia e ottenimento dei risultati di analisi:} eseguire concretamente gli interventi di ottimizzazione e refactoring sul codice sorgente del progetto, misurando e documentando i risultati tangibili pre e post-intervento. L'obiettivo è generare benefici misurabili e direttamente applicabili alla piattaforma in termini di riduzione dell'impatto ecologico, aumento delle prestazioni di caricamento e miglioramento della manutenibilità a lungo termine del codice da parte della comunità di sviluppo.
+        \end{itemize}
