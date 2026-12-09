@@ -1,0 +1,15 @@
+# Benchmark-only dependencies, pinned so every machine (dev laptop and the
+# deploy server) runs the same pyperf version.
+#
+# Install on top of the project venv (do NOT use `uv pip sync`, which would
+# remove it again -- deploy.sh syncs requirements.txt on every deploy):
+#
+#   .venv/bin/pip install -r benchmark/requirements-bench.txt
+#   # or with uv:
+#   uv pip install -r benchmark/requirements-bench.txt
+#
+pyperf==2.11.0
+    # via
+    #   -r benchmark/requirements-bench.txt
+psutil==7.2.2
+    # via pyperf
