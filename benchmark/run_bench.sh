@@ -23,7 +23,12 @@
 #   USE_REAL_DB   BENCH_USE_REAL_DB for the script (default: 0 dev / set 1 on server)
 #   ENV_FILE      env file with prod secrets       (default: $LIVE_CHECKOUT/.environment, sourced only if USE_REAL_DB=1)
 #   LIVE_CHECKOUT path of the live deploy checkout  (default: /home/maria/djangogirls_SSE)
-#   INSTALL_DEPS  1 = create .venv and install requirements.txt + benchmark/requirements-bench.txt
+#   INSTALL_DEPS  0 = nothing (default); add = ONLY add benchmark/requirements-bench.txt to the
+#                 existing .venv (additive, safe on the live checkout -- re-run after every deploy,
+#                 because deploy.sh's `uv pip sync requirements.txt` removes pyperf);
+#                 1 = full venv build with requirements.txt too (refused on the live 'deploy'
+#                 branch checkout -- use a worktree of origin/benchmark for that)
+#   UV            absolute path to uv if it is not on PATH (sudo's secure_path drops ~/.local/bin)
 #   RESULTS_DIR   where JSON results go            (default: benchmark/results, gitignored)
 #   DRY_RUN       1 = print the command, run nothing
 #
@@ -54,10 +59,47 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
     exit 0
 fi
 
-if [[ "$INSTALL_DEPS" == "1" ]]; then
+# uv usually lives in ~/.local/bin, which sudo's secure_path drops for root:
+# resolve it explicitly (SUDO_USER's home when re-execed via sudo), else fall back to venv+pip
+UV_BIN="${UV:-}"
+if [[ -z "$UV_BIN" ]]; then
+    if command -v uv >/dev/null 2>&1; then
+        UV_BIN="$(command -v uv)"
+    elif [[ -n "${SUDO_USER:-}" && -x "/home/$SUDO_USER/.local/bin/uv" ]]; then
+        UV_BIN="/home/$SUDO_USER/.local/bin/uv"
+    elif [[ -x "$HOME/.local/bin/uv" ]]; then
+        UV_BIN="$HOME/.local/bin/uv"
+    fi
+fi
+
+if [[ "$INSTALL_DEPS" == "add" ]]; then
+    echo "==> adding benchmark/requirements-bench.txt to the existing .venv (additive: nothing removed)"
+    if [[ "$DRY_RUN" == "1" ]]; then
+        echo "(dry run -- install skipped)"
+    elif [[ -n "$UV_BIN" ]]; then
+        "$UV_BIN" pip install -r benchmark/requirements-bench.txt
+    else
+        echo "(uv not found; falling back to pip -- set UV=/path/to/uv to override)" >&2
+        .venv/bin/python -m pip install -r benchmark/requirements-bench.txt
+    fi
+elif [[ "$INSTALL_DEPS" == "1" ]]; then
+    branch="$(git branch --show-current 2>/dev/null || true)"
+    if [[ "$branch" == "deploy" ]]; then
+        echo "error: refusing to rebuild .venv in the live deploy checkout (branch 'deploy')." >&2
+        echo "use INSTALL_DEPS=add to only add the bench deps, or a worktree: git worktree add /home/maria/djangogirls-bench origin/benchmark" >&2
+        exit 1
+    fi
     echo "==> creating .venv and installing requirements.txt + benchmark/requirements-bench.txt"
-    uv venv .venv
-    uv pip install -r requirements.txt -r benchmark/requirements-bench.txt
+    if [[ "$DRY_RUN" == "1" ]]; then
+        echo "(dry run -- install skipped)"
+    elif [[ -n "$UV_BIN" ]]; then
+        "$UV_BIN" venv .venv
+        "$UV_BIN" pip install -r requirements.txt -r benchmark/requirements-bench.txt
+    else
+        echo "(uv not found; falling back to python -m venv + pip -- set UV=/path/to/uv to override)" >&2
+        python3 -m venv .venv
+        .venv/bin/python -m pip install -r requirements.txt -r benchmark/requirements-bench.txt
+    fi
 fi
 
 if [[ ! -x .venv/bin/python ]]; then
@@ -80,7 +122,8 @@ if [[ "$NICE_LEVEL" != "0" ]]; then
         : # already root
     elif sudo -n true 2>/dev/null; then
         echo "==> re-executing with sudo to honor NICE_LEVEL=$NICE_LEVEL"
-        exec sudo -E "$0" "$@"
+        # INSTALL_DEPS=0: the venv was already built by the invoking user; don't rebuild it as root
+        exec sudo -E INSTALL_DEPS=0 "$0" "$@"
     else
         echo "warning: sudo not granted; falling back to NICE_LEVEL=0 (run with sudo for max priority)" >&2
         NICE_LEVEL=0
