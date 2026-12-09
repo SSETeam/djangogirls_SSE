@@ -17,7 +17,9 @@
 #   WARMUPS       pyperf -w warmup values          (default: 2)
 #   MIN_TIME      pyperf --min-time seconds        (default: 0.3; raise on slow/noisy machines)
 #   CPUS          taskset -c cpu list              (default: 2-7; set e.g. 0-15 on dev)
-#   NICE_LEVEL    nice -n level                    (default: -10; needs root/CAP_SYS_NICE for negative)
+#   NICE_LEVEL    nice -n level                    (default: -10; negative needs root: the script
+#                                                  re-execs with `sudo -E` if sudo is granted,
+#                                                  otherwise falls back to 0 with a warning)
 #   USE_REAL_DB   BENCH_USE_REAL_DB for the script (default: 0 dev / set 1 on server)
 #   ENV_FILE      env file with prod secrets       (default: $LIVE_CHECKOUT/.environment, sourced only if USE_REAL_DB=1)
 #   LIVE_CHECKOUT path of the live deploy checkout  (default: /home/maria/djangogirls_SSE)
@@ -70,6 +72,19 @@ if [[ "$USE_REAL_DB" == "1" ]]; then
     fi
     echo "==> sourcing prod environment from $ENV_FILE"
     set -a; source "$ENV_FILE"; set +a
+fi
+
+# negative nice levels need root/CAP_SYS_NICE: re-exec with sudo if granted, else degrade to 0
+if [[ "$NICE_LEVEL" != "0" ]]; then
+    if [[ "$EUID" -eq 0 ]]; then
+        : # already root
+    elif sudo -n true 2>/dev/null; then
+        echo "==> re-executing with sudo to honor NICE_LEVEL=$NICE_LEVEL"
+        exec sudo -E "$0" "$@"
+    else
+        echo "warning: sudo not granted; falling back to NICE_LEVEL=0 (run with sudo for max priority)" >&2
+        NICE_LEVEL=0
+    fi
 fi
 
 mkdir -p "$RESULTS_DIR"
