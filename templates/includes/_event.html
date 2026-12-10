@@ -1,7 +1,7 @@
-{% load i18n %}
+{% load i18n thumbnail %}
 
 <a href="{% url 'core:event' event.page_url %}">
-    <div class="col-md-4 event"{% if event.photo %} style="background-image: url({{ event.photo.url }})"{% endif %}>
+    <div class="col-md-4 event"{% if event.photo %}{% thumbnail event.photo "event_card" as im %} style="background-image: url({{ im.url }})"{% endif %}>
         <div class="overlay">
             <p class="city">{{ event.city }}</p>
             <span class="date">{{ event.date }}</span>
