@@ -2,7 +2,7 @@
     In questo capitolo viene illustrata la metodologia adottata per valutare e migliorare il livello di sostenibilità dell'applicazione \textit{Django Girls}. Il percorso di valutazione si articola secondo le quattro dimensioni fondamentali della Sustainable Software Engineering, combinando strumenti di analisi statica, misurazione energetica, benchmarking prestazionale e audit di licenze e accessibilità.
 
     \section{Ambienti di analisi e metodologia operativa}
-        Il flusso di lavoro comparativo è stato strutturato attorno a tre distinti ambienti di esecuzione, ciascuno caratterizzato da specifiche configurazioni e finalità analitiche:
+        Il flusso di lavoro comparativo è stato strutturato attorno a cinque distinte configurazioni di esecuzione, organizzate su tre rami principali (\textit{public}, \textit{upstream} e \textit{baseline}). Al fine di garantire sia la riproducibilità in condizioni isolate sia un confronto accurato con l'istanza reale di produzione nella fase tecnico-ambientale, per i rami \textit{upstream} e \textit{baseline} sono state predisposte due varianti operative: la configurazione \textit{empty} (con database vuoto) e la configurazione \textit{deploy} (in cui il database PostgreSQL viene popolato con dati sintetici realistici e il carico di richieste viene equiparato a quello osservato su \textit{public}).
 
         \begin{branchsuite}
 
@@ -11,14 +11,24 @@
             Ispezione dell'impatto ambientale lato client (\textit{EcoIndex}) e analisi dei \textit{community smell} nel repository GitHub (\textit{csDetector}). \\
             \midrule
 
-            \textit{upstream} & 
-            Repository originale GitHub (\textit{DjangoGirls/djangogirls}) eseguita in ambiente locale controllato con database PostgreSQL vuoto. Costituisce la baseline sperimentale di riferimento, priva di dati reali e modifiche del team, per garantire misurazioni riproducibili. & 
-            \textit{EcoIndex}, analisi statica e debito tecnico-ambientale (\textit{Creedengo/SonarQube}), audit delle dipendenze (\textit{FOSSA}), misurazioni prestazionali ed energetiche in ambiente controllato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
+            \textit{upstream (empty)} & 
+            Repository originale GitHub (\textit{DjangoGirls/djangogirls}) eseguita in ambiente locale controllato con database PostgreSQL vuoto. Costituisce il riferimento sperimentale isolato, privo di dati e modifiche del team, per misurazioni riproducibili a carico minimo. & 
+            \textit{EcoIndex}, analisi statica e debito tecnico-ambientale (\textit{Creedengo/SonarQube}), misurazioni prestazionali ed energetiche in ambiente controllato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
             \midrule
 
-            \textit{baseline} & 
-            Branch di lavoro del team su cui vengono integrati refactoring, correzioni agli anti-pattern energetici, ottimizzazioni del codice e miglioramenti di accessibilità. Eseguito nelle medesime condizioni controllate di \textit{upstream} (con database vuoto). & 
-            Riesecuzione completa di tutte le analisi condotte su \textit{upstream} (\textit{EcoIndex}, \textit{Creedengo/SonarQube}, \textit{FOSSA}, \textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}) per validare oggettivamente i miglioramenti ottenuti. \\
+            \textit{upstream (deploy)} & 
+            Repository originale GitHub (\textit{DjangoGirls/djangogirls}) eseguita in ambiente locale con database popolato e numero di richieste equiparato all'istanza \textit{public}, così da riprodurre fedelmente il carico reale prima degli interventi di ottimizzazione. & 
+            \textit{EcoIndex}, misurazioni prestazionali ed energetiche sotto carico equiparato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
+            \midrule
+
+            \textit{baseline (empty)} & 
+            Branch di lavoro del team su cui vengono integrati refactoring, correzioni agli anti-pattern energetici, ottimizzazioni del codice e miglioramenti di accessibilità, eseguito in condizioni controllate con database vuoto. & 
+            \textit{EcoIndex}, analisi statica (\textit{Creedengo/SonarQube}), audit di conformità delle licenze (\textit{FOSSA}), misurazioni prestazionali ed energetiche (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
+            \midrule
+
+            \textit{baseline (deploy)} & 
+            Branch di lavoro del team con le ottimizzazioni integrate, eseguito in ambiente locale con database popolato e numero di richieste equiparato a \textit{public} e \textit{upstream (deploy)} per validare oggettivamente i miglioramenti in condizioni realistiche. & 
+            \textit{EcoIndex}, misurazioni prestazionali ed energetiche sotto carico equiparato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
 
         \end{branchsuite}
 
@@ -63,10 +73,10 @@
         \subsection{Analisi tecnico-ambientale}
             Questa fase si concentra sull'efficienza computazionale e sull'impronta ecologica del software, sia lato server che lato client. Comprende:
             \begin{itemize}
-                \item Eesecuzione dell'analisi statica tramite \textbf{Creedengo/SonarQube} per quantificare il debito tecnico e gli anti-pattern energetici nel codice Django.
-                \item Valutazione dell'impatto ambientale delle pagine web lato client attraverso \textbf{EcoIndex} su \textit{public}, \textit{upstream} e \textit{baseline}, analizzando complessità del DOM, peso dei trasferimenti e richieste HTTP.
-                \item La definizione ed esecuzione di workload simulati con \textbf{JMeter} e micro-benchmark con \textbf{JMH} sugli ambienti locali \textit{upstream} e \textit{baseline}, monitorando parallelamente il consumo energetico reale (in Joule) tramite \textbf{EnergiBridge}.
-                \item L'implementazione e il push sul branch \textit{baseline} degli interventi di ottimizzazione, seguiti dalla misurazione differenziale rispetto a \textit{upstream}.
+                \item Esecuzione dell'analisi statica tramite \textbf{Creedengo/SonarQube} sulle configurazioni \textit{upstream (empty)} e \textit{baseline (empty)} per quantificare il debito tecnico e gli anti-pattern energetici nel codice Django.
+                \item Valutazione dell'impatto ambientale delle pagine web lato client attraverso \textbf{EcoIndex} su tutte e cinque le configurazioni sperimentali (\textit{public}, \textit{upstream (empty)}, \textit{upstream (deploy)}, \textit{baseline (empty)} e \textit{baseline (deploy)}), analizzando complessità del DOM, peso dei trasferimenti e richieste HTTP.
+                \item La definizione ed esecuzione di workload simulati con \textbf{JMeter} e micro-benchmark con \textbf{JMH} sugli ambienti locali \textit{upstream} e \textit{baseline} in entrambe le varianti (\textit{empty} e \textit{deploy}), monitorando parallelamente il consumo energetico reale (in Joule) tramite \textbf{EnergiBridge}.
+                \item L'implementazione e il push sul branch \textit{baseline} degli interventi di ottimizzazione, seguiti dalla misurazione differenziale rispetto a \textit{upstream} sia in condizioni isolate (\textit{empty}) sia sotto carico equiparato a \textit{public} (\textit{deploy}).
             \end{itemize}
 
         \subsection{Analisi sociale}
