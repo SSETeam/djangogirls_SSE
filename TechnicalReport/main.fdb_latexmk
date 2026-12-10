@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796866380.36035 "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" "main.pdf" "main" 1796866381.86164 0
+["pdflatex"] 1796911160.73505 "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" "main.pdf" "main" 1796911162.10705 0
   "/etc/texmf/web2c/texmf.cnf" 1788124642.38026 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" 1796866380.14853 1224 53eb64b46402d42ec71d46d2394968a5 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -177,10 +177,10 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1741904018 41538 c016915c1d51223b6dbbfe27341748a8 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1788124661 5467255 9a64d1b40e0b893fc5588ecce9d8accf ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1788124751 3347869 0d3ebf32102b625a8c7cebcd15cb7028 ""
-  "corpus/conclusioni.tex" 1796769629.52345 21 038f0bb4ad53af5249d0846a816e28ef ""
+  "corpus/conclusioni.tex" 1796911158.182 986 ba49a50e98cc6f834a8ff3ffc5d54bbf ""
   "corpus/considerazioni.tex" 1796769629.52345 31 858c3627c60d6189836b752b0e54d2b6 ""
   "corpus/deliverable.tex" 1796769629.52345 149 5ff274f4d88720b987db3618b6a7503f ""
-  "corpus/fasi-analisi.tex" 1796866126.883 16444 a8755e787a9cd8eef501305dd2ac3ea7 ""
+  "corpus/fasi-analisi.tex" 1796907674.39283 16535 a1ceb53a1e8ec95f9aa2b4a9e94085f0 ""
   "corpus/introduzione.tex" 1796865353.32659 13974 28967290f1d6e5be60cead6d30635234 ""
   "corpus/risultati/analisi-economica.tex" 1796865266.27014 34532 8d91cdff889e8ad55a37a2a5874b9664 ""
   "corpus/risultati/analisi-sociale.tex" 1796865377.36671 13322 62ce7223812428c49e40826cd9a9bd87 ""
@@ -191,10 +191,10 @@
   "governance/revision-history.tex" 1796866311.95612 1257 6a1ed74d064bdc4b24f6398cbed9184d ""
   "governance/team-members.tex" 1796769629.52745 369 e6cebf62d7dcf74aefd0e37549f8ab35 ""
   "graphs/cs-ranking.png" 1796769629.53145 69913 0ff7e6aa0ff61a99cc609e527744bdad ""
-  "main.aux" 1796866381.75654 16542 2e8833d7a3afa65e40cebe2a4d1285e2 "pdflatex"
-  "main.out" 1796866381.75654 10452 64c93405eebab323b0a286ca01a5d373 "pdflatex"
+  "main.aux" 1796911162.00176 18289 e85f2c0b61a45c158097cc93bfc99254 "pdflatex"
+  "main.out" 1796911162.00176 13614 0734ae56924792d8f4cb7543e8dc74cb "pdflatex"
   "main.tex" 1796866380.14853 1224 53eb64b46402d42ec71d46d2394968a5 ""
-  "main.toc" 1796866381.75654 10077 ec01d648fcf437adec9a2c1389c3b860 "pdflatex"
+  "main.toc" 1796911162.00176 11332 fce092129d4fca37f62b5c22a4693fd0 "pdflatex"
   "pictures/bsd3clause.png" 1796865253.03808 252620 6d09bb467597a25a313f263288c7c9f4 ""
   "pictures/logo-djangogirls.png" 1796769629.54745 14358 5890360813687ffb6d821dc678c4db4c ""
   "plugins/governance/dockitex-revision-history.sty" 1796769629.54745 789 3ce0241e88762787491b4cdbf4e1e12e ""
