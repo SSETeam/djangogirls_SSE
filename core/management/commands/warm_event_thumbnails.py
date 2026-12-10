@@ -25,7 +25,7 @@ class Command(BaseCommand):
         warmed = failed = 0
         for event in events.iterator():
             try:
-                get_thumbnailer(event.photo)[alias]
+                _ = get_thumbnailer(event.photo)[alias]
                 warmed += 1
             except InvalidImageFormatError:
                 failed += 1
