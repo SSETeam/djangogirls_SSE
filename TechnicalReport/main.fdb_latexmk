@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1796866312.17383 "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" "main.pdf" "main" 1796866313.64097 0
+["pdflatex"] 1796866380.36035 "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" "main.pdf" "main" 1796866381.86164 0
   "/etc/texmf/web2c/texmf.cnf" 1788124642.38026 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" 1796769629.54345 1224 4992297f0b93519a566b47140da041d0 ""
+  "/home/delucaris/Documents/Education/MSc/Exams/11_SSE/Exam/djangogirls_SSE/TechnicalReport/main.tex" 1796866380.14853 1224 53eb64b46402d42ec71d46d2394968a5 ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/symbol/psyr.tfm" 1136768653 1408 5937f58aa508ea2cea4901c07d10f5fe ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/zapfding/pzdr.tfm" 1136768653 1528 f853c4d1b4e0550255e02831fdc8496f ""
@@ -191,10 +191,10 @@
   "governance/revision-history.tex" 1796866311.95612 1257 6a1ed74d064bdc4b24f6398cbed9184d ""
   "governance/team-members.tex" 1796769629.52745 369 e6cebf62d7dcf74aefd0e37549f8ab35 ""
   "graphs/cs-ranking.png" 1796769629.53145 69913 0ff7e6aa0ff61a99cc609e527744bdad ""
-  "main.aux" 1796866313.53613 16542 2e8833d7a3afa65e40cebe2a4d1285e2 "pdflatex"
-  "main.out" 1796866313.53613 10452 64c93405eebab323b0a286ca01a5d373 "pdflatex"
-  "main.tex" 1796769629.54345 1224 4992297f0b93519a566b47140da041d0 ""
-  "main.toc" 1796866313.53613 10077 ec01d648fcf437adec9a2c1389c3b860 "pdflatex"
+  "main.aux" 1796866381.75654 16542 2e8833d7a3afa65e40cebe2a4d1285e2 "pdflatex"
+  "main.out" 1796866381.75654 10452 64c93405eebab323b0a286ca01a5d373 "pdflatex"
+  "main.tex" 1796866380.14853 1224 53eb64b46402d42ec71d46d2394968a5 ""
+  "main.toc" 1796866381.75654 10077 ec01d648fcf437adec9a2c1389c3b860 "pdflatex"
   "pictures/bsd3clause.png" 1796865253.03808 252620 6d09bb467597a25a313f263288c7c9f4 ""
   "pictures/logo-djangogirls.png" 1796769629.54745 14358 5890360813687ffb6d821dc678c4db4c ""
   "plugins/governance/dockitex-revision-history.sty" 1796769629.54745 789 3ce0241e88762787491b4cdbf4e1e12e ""
