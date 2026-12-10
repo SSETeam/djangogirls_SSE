@@ -155,6 +155,9 @@ THUMBNAIL_ALIASES = {
     "": {
         "coach": {"size": (160, 160), "crop": "smart"},
         "sponsor": {"size": (204, 204), "crop": False},
+        # event cards on /en/events (templates/includes/_event.html);
+        # warmed by `manage.py warm_event_thumbnails`, generated on demand otherwise
+        "event_card": {"size": (356, 210), "crop": True},
     },
 }
 
