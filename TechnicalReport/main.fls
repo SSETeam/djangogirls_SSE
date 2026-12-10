@@ -309,6 +309,7 @@ INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbx12.tfm
 INPUT ./main.toc
 INPUT ./main.toc
 INPUT main.toc
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri10.tfm
 OUTPUT main.toc
 INPUT ./governance/deliverable.tex
 INPUT ./governance/deliverable.tex
@@ -337,7 +338,6 @@ INPUT ./corpus/introduzione.tex
 INPUT ./corpus/introduzione.tex
 INPUT ./corpus/introduzione.tex
 INPUT corpus/introduzione.tex
-INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmri10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmr10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/rm-lmr7.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm
@@ -398,12 +398,18 @@ INPUT ./corpus/risultati/analisi-economica.tex
 INPUT ./corpus/risultati/analisi-economica.tex
 INPUT ./corpus/risultati/analisi-economica.tex
 INPUT corpus/risultati/analisi-economica.tex
+INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc
+INPUT ./pictures/bsd3clause.png
+INPUT ./pictures/bsd3clause.png
+INPUT ./pictures/bsd3clause.png
+INPUT ./pictures/bsd3clause.png
+INPUT ./pictures/bsd3clause.png
+INPUT /usr/share/texmf/fonts/tfm/public/lm/ec-lmbxi10.tfm
 INPUT ./corpus/conclusioni.tex
 INPUT ./corpus/conclusioni.tex
 INPUT ./corpus/conclusioni.tex
 INPUT ./corpus/conclusioni.tex
 INPUT corpus/conclusioni.tex
-INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc
 INPUT ./corpus/considerazioni.tex
 INPUT ./corpus/considerazioni.tex
 INPUT ./corpus/considerazioni.tex

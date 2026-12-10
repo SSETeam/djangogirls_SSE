@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.8.30)  9 DEC 2026 00:41
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.8.30)  10 DEC 2026 02:16
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -713,7 +713,7 @@ Package hyperref Info: Link coloring ON on input line 33.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-<pictures/logo-djangogirls.png, id=152, 561.09625pt x 561.09625pt>
+<pictures/logo-djangogirls.png, id=200, 561.09625pt x 561.09625pt>
 File: pictures/logo-djangogirls.png Graphic file (type png)
 <use pictures/logo-djangogirls.png>
 Package pdftex.def Info: pictures/logo-djangogirls.png  used on input line 36.
@@ -766,16 +766,18 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 36--36
 [1
 
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc} <./pictures/logo-djangogirls.png>] (./main.toc)
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf/fonts/enc/dvips/lm/lm-ec.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc} <./pictures/logo-djangogirls.png>] (./main.toc
+
+[2
+
+
+])
 \tf@toc=\write4
 \openout4 = `main.toc'.
 
 
 
-[2
-
-
-] (./governance/deliverable.tex (./governance/team-members.tex
+[3] (./governance/deliverable.tex (./governance/team-members.tex
 Overfull \hbox (30.0pt too wide) in paragraph at lines 7--7
 [] 
  []
@@ -787,7 +789,7 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 11--11
 
 )) (./corpus/deliverable.tex (./corpus/introduzione.tex
 
-[3
+[4
 
 
 ]
@@ -798,25 +800,25 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 11.
 
 
-[4
+[5
 
 ]
 
-[5]
+[6]
 
-[6]) (./corpus/fasi-analisi.tex
+[7]) (./corpus/fasi-analisi.tex
 
-[7{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+[8{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
 Capitolo 2.
 
 
-[8
+[9
 
-] [9] [10]
+] [10] [11]
 
-[11]) (./corpus/risultati/deliverable.tex
+[12]) (./corpus/risultati/deliverable.tex
 
-[12]
+[13]
 Capitolo 3.
 (./corpus/risultati/analisi-tecnico-ambientale.tex
 
@@ -829,27 +831,27 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
 
 
-[13
+[14
 
-{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [14] [15]
+{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc}] [15] [16]
 Underfull \hbox (badness 1107) in paragraph at lines 100--101
 \T1/lmr/m/n/10.95 (+20) I ri-sul-ta-ti ot-te-nu-ti dal-l'a-na-li-si com-pa-ra-ti-va dei tre branch por-ta-no a quat-tro evi-den-ze
  []
 
 
 
-[16]
-
 [17]
 
 [18]
 
-[19]) (./corpus/risultati/analisi-sociale.tex
+[19]
+
+[20]) (./corpus/risultati/analisi-sociale.tex
 Underfull \hbox (badness 1910) in paragraph at lines 6--7
 []\T1/lmr/bx/n/10.95 (+20) output_default/DjangoGirls/djangogirls/results/metrics/*.csv\T1/lmr/m/n/10.95 (+20) : det-ta-glio del-le
  []
 
-<graphs/cs-ranking.png, id=322, 993.7125pt x 592.2125pt>
+<graphs/cs-ranking.png, id=386, 993.7125pt x 592.2125pt>
 File: graphs/cs-ranking.png Graphic file (type png)
 <use graphs/cs-ranking.png>
 Package pdftex.def Info: graphs/cs-ranking.png  used on input line 26.
@@ -861,7 +863,7 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 25--27
 
 
 
-[20]
+[21]
 Underfull \hbox (badness 1264) in paragraph at lines 28--29
 [] []\T1/lmr/bx/n/10.95 (+20) 1. Truck Fac-tor $\OML/lmm/m/it/10.95 TF$\T1/lmr/bx/n/10.95 (+20) :[] \T1/lmr/m/n/10.95 (+20) per la mi-su-ra-zio-ne è sta-to scel-to il va-lo-re \T1/lmr/m/it/10.95 (+20) Bu-sFac-tor-Num-
  []
@@ -878,48 +880,48 @@ Underfull \hbox (badness 1694) in paragraph at lines 35--36
 
 
 
-[21 <./graphs/cs-ranking.png (PNG copy)>]
-Underfull \hbox (badness 3312) in paragraph at lines 60--61
+[22 <./graphs/cs-ranking.png (PNG copy)>]
+Underfull \hbox (badness 3312) in paragraph at lines 63--64
 [] []\T1/lmr/bx/n/10.95 (+20) 4. Sha-ring Vil-lai-ny $\OML/lmm/m/it/10.95 SV$\T1/lmr/bx/n/10.95 (+20) :[] \T1/lmr/m/n/10.95 (+20) co-me me-tri-ca di va-lu-ta-zio-ne è sta-ta scel-ta la \T1/lmr/m/it/10.95 (+20) cen-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 60--61
+Underfull \hbox (badness 10000) in paragraph at lines 63--64
 \T1/lmr/m/it/10.95 (+20) tra-li-tà mas-si-ma nel-la re-te com-bi-na-ta di is-sue e pull re-que-st\T1/lmr/m/n/10.95 (+20) , estrat-ta da \T1/lmr/m/it/10.95 (+20) out-
  []
 
 
-Underfull \hbox (badness 4467) in paragraph at lines 70--72
+Underfull \hbox (badness 4467) in paragraph at lines 73--75
 [] []\T1/lmr/bx/n/10.95 (+20) 5. Pri-ma Don-na $\OML/lmm/m/it/10.95 PD$\T1/lmr/bx/n/10.95 (+20) :[] \T1/lmr/m/n/10.95 (+20) per la mi-su-ra-zio-ne è sta-ta scel-ta la \T1/lmr/m/it/10.95 (+20) quo-ta di com-
  []
 
 
-Underfull \hbox (badness 5022) in paragraph at lines 70--72
+Underfull \hbox (badness 5022) in paragraph at lines 73--75
 \T1/lmr/m/it/10.95 (+20) mit con-cen-tra-ta nei pri-mi $\OML/lmm/m/it/10.95 k \OT1/lmr/m/n/10.95 (+20) = 3$ \T1/lmr/m/it/10.95 (+20) au-to-ri \T1/lmr/m/n/10.95 (+20) ri-spet-to al to-ta-le dei com-mit $\OML/lmm/m/it/10.95 C \OT1/lmr/m/n/10.95 (+20) =
  []
 
 
-Underfull \hbox (badness 3758) in paragraph at lines 70--72
+Underfull \hbox (badness 3758) in paragraph at lines 73--75
 \OT1/lmr/m/n/10.95 (+20) 3006$ \T1/lmr/m/n/10.95 (+20) (\T1/lmr/m/it/10.95 (+20) re-sul-ts_0.csv\T1/lmr/m/n/10.95 (+20) , ri-ga 1, \T1/lmr/m/it/10.95 (+20) Com-mit-Count\T1/lmr/m/n/10.95 (+20) ), con i se-guen-ti va-lo-ri estrat-ti da \T1/lmr/m/it/10.95 (+20) out-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 83--84
+
+[23]
+Underfull \hbox (badness 10000) in paragraph at lines 89--90
 []$\OML/lmm/m/it/10.95 commitCentrality[]NumberHighCentralityAuthors \OT1/lmr/m/n/10.95 (+20) = 2$ \T1/lmr/m/n/10.95 (+20) (ri-ga 39) e
  []
 
 
 
-[22]
-
-[23] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+[24] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 
 LaTeX Font Warning: Font shape `T1/lmtt/m/it' undefined
-(Font)              using `T1/lmtt/m/n' instead on input line 112.
+(Font)              using `T1/lmtt/m/n' instead on input line 118.
 
-LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 125.
+LaTeX Font Info:    Trying to load font information for TS1+lmtt on input line 131.
 (/usr/share/texmf/tex/latex/lm/ts1lmtt.fd
 File: ts1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -933,21 +935,47 @@ Package microtype Info: Character `texttrademark ' is missing
 
 
 LaTeX Font Warning: Font shape `T1/lmtt/bx/n' undefined
-(Font)              using `T1/lmtt/m/n' instead on input line 133.
+(Font)              using `T1/lmtt/m/n' instead on input line 139.
 
-) (./corpus/risultati/analisi-economica.tex)) (./corpus/conclusioni.tex
+) (./corpus/risultati/analisi-economica.tex
 
-[24{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+[25{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
+<pictures/bsd3clause.png, id=447, 1381.16pt x 1186.4325pt>
+File: pictures/bsd3clause.png Graphic file (type png)
+<use pictures/bsd3clause.png>
+Package pdftex.def Info: pictures/bsd3clause.png  used on input line 18.
+(pdftex.def)             Requested size: 345.70125pt x 296.95135pt.
+
+
+[26 <./pictures/bsd3clause.png>]
+
+[27]
+
+[28]
+
+[29]
+
+[30]
+
+[31]
+
+[32]
+
+[33]
+
+[34])) (./corpus/conclusioni.tex
+
+[35]
 Capitolo 4.
 ) (./corpus/considerazioni.tex
 
-[25
+[36
 
 ]
 Capitolo 5.
 ))
 
-[26
+[37
 
 ] (./main.aux)
  ***********
@@ -959,21 +987,21 @@ L3 programming layer <2025-01-18>
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: A3B3785D5ABE755A227801745A8941B3;6797.
+(rerunfilecheck)             Checksum: 64C93405EEBAB323B0A286CA01A5D373;10452.
  ) 
 Here is how much of TeX's memory you used:
- 19823 strings out of 473197
- 318254 string characters out of 5718605
- 1033137 words of memory out of 5000000
- 42250 multiletter control sequences out of 15000+600000
- 677299 words of font info for 262 fonts, out of 8000000 for 9000
+ 19972 strings out of 473197
+ 320383 string characters out of 5718605
+ 1034145 words of memory out of 5000000
+ 42275 multiletter control sequences out of 15000+600000
+ 686111 words of font info for 299 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,14n,93p,1613b,1653s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1594b,1653s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmri9.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1095.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (26 pages, 520669 bytes).
+Output written on main.pdf (37 pages, 744487 bytes).
 PDF statistics:
- 510 PDF objects out of 1000 (max. 8388607)
- 434 compressed objects within 5 object streams
- 129 named destinations out of 1000 (max. 500000)
- 59699 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 660 PDF objects out of 1000 (max. 8388607)
+ 571 compressed objects within 6 object streams
+ 181 named destinations out of 1000 (max. 500000)
+ 61848 words of extra memory for PDF output out of 61914 (max. 10000000)
 

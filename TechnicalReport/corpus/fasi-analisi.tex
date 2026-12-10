@@ -50,7 +50,7 @@
 
             \toolrow{FOSSA}
                 {È una piattaforma automatizzata di Software Composition Analysis (SCA) specializzata nella gestione della conformità delle licenze open-source e nella sicurezza della supply chain del software. Lo strumento scansiona ricorsivamente l'albero delle dipendenze dirette e transitive di un progetto, identificando le licenze associate a ciascun pacchetto di terze parti, rilevando eventuali incompatibilità legali o rischi di violazione del copyright e segnalando la presenza di vulnerabilità note.}
-                {Viene impiegato per analizzare i file dei requisiti e le librerie Python integrate nella repository, garantendo che le dipendenze presenti in \textit{upstream}, e quelle eventualmente introdotte o aggiornate sul branch \textit{baseline}, siano pienamente conformi ai principi del software libero e non espongano l'organizzazione no-profit a rischi legali o costi imprevisti di re-ingegnerizzazione.}
+                {Viene impiegato sul branch \textit{baseline} per analizzare i file dei requisiti e le librerie Python integrate nella repository, verificando tramite il triage delle segnalazioni che tutte le dipendenze di terze parti siano legalmente compatibili con la licenza del progetto principale e non espongano l'organizzazione no-profit a rischi legali o costi imprevisti di re-ingegnerizzazione.}
 
             \toolrow{csDetector}
                 {È uno strumento open-source dedicato all'individuazione dei \textit{community smell} e del debito sociale nei progetti software. Il tool esegue il mining di una repository GitHub, analizzando commit, issue, pull request e i relativi commenti per costruire reti di sviluppatori e calcolare circa 50 metriche socio-tecniche. Attraverso modelli pre-addestrati, restituisce un verdetto sulla presenza di pattern ricorrenti e sub-ottimali di comunicazione e collaborazione.}
@@ -87,10 +87,9 @@
                 \end{itemize}
 
         \subsection{Analisi economica}
-            Questa fase esamina la sostenibilità finanziaria, la manutenibilità nel lungo periodo e la conformità legale del progetto. Le attività includono:
+            Questa fase esamina la conformità legale e la compatibilità delle dipendenze open-source integrate nel progetto sul ramo \textit{baseline}, al fine di prevenire rischi di contenzioso o costi imprevisti di re-ingegnerizzazione legati a violazioni di licenza. Le attività includono:
             \begin{itemize}
-                \item Audit delle dipendenze tramite \textbf{FOSSA}, eseguito sia sul ramo \textit{public} che sul ramo \textit{baseline}, per assicurare che tutte le librerie integrate rispettino le licenze open-source compatibili, evitando rischi di contenzioso o costi imprevisti di re-ingegnerizzazione. Il confronto tra le due configurazioni consente di verificare se, a seguito degli interventi di ottimizzazione, siano state introdotte nuove dipendenze o rimosse alcune di quelle preesistenti, valutando gli eventuali accorgimenti adottati;
-                \item Valutazione dell'impatto delle ottimizzazioni tecnico-ambientali sui costi operativi di infrastruttura e hosting, stimando la riduzione del consumo di risorse server a parità di traffico gestito;
-                \item Analisi della manutenibilità del codice (tramite le metriche di \textit{SonarQube}) per valutare lo sforzo richiesto ai futuri volontari e contributor per evolvere la piattaforma;
-                \item Valutazione del \textit{social debt} tramite \textbf{csDetector}, al fine di quantificare i costi occulti legati a dinamiche di comunità sub-ottimali, che si traducono in ritardi, duplicazione del lavoro, abbandono dei contributor e maggiori costi di coordinamento per un'organizzazione no-profit che dipende dal volontariato.
+                \item Audit automatizzato delle dipendenze tramite \textbf{FOSSA}, eseguito sul ramo \textit{baseline}, volto a censire le licenze dichiarate e rilevate nei pacchetti di terze parti e a verificarne la compatibilità con la licenza adottata dal repository principale;
+                \item Triage manuale delle segnalazioni (\textit{license policy flagging}) per distinguere i falsi positivi dalle reali restrizioni d'uso presenti nel codice eseguito;
+                \item Valutazione dell'impatto legale delle dipendenze sottoposte a vincoli di reciprocità (\textit{copyleft}), verificando che le modalità di integrazione non compromettano la ridistribuibilità del progetto, nel rispetto degli obblighi di attribuzione e conservazione degli avvisi di copyright.
             \end{itemize}
