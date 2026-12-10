@@ -13,3 +13,6 @@ pyperf==2.11.0
     #   -r benchmark/requirements-bench.txt
 psutil==7.2.2
     # via pyperf
+matplotlib==3.11.2
+    # via
+    #   -r benchmark/requirements-bench.txt (summarize_results.py graphs)
