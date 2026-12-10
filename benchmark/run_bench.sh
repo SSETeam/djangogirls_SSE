@@ -102,6 +102,13 @@ elif [[ "$INSTALL_DEPS" == "1" ]]; then
     fi
 fi
 
+# Installing as root (sudo) leaves root-owned files in .venv, which breaks
+# deploy.sh's `uv pip sync` on the live checkout: give the venv back to the
+# invoking user.
+if [[ "$EUID" -eq 0 && -n "${SUDO_USER:-}" ]]; then
+    chown -R "$SUDO_USER:$(id -gn "$SUDO_USER")" .venv
+fi
+
 if [[ ! -x .venv/bin/python ]]; then
     echo "error: .venv/bin/python not found -- run with INSTALL_DEPS=1 first" >&2
     exit 1
