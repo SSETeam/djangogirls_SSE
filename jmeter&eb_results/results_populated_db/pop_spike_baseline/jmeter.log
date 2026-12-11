@@ -1,0 +1,541 @@
+2026-12-10 12:21:04,032 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-10 12:21:04,039 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-10 12:21:04,039 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: os.version=26.7.3
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-10 12:21:04,040 INFO o.a.j.JMeter: Available Processors =15
+2026-12-10 12:21:04,044 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-10 12:21:04,044 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-10 12:21:04,044 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-10 12:21:04,044 INFO o.a.j.JMeter: user.dir  =/Users/noemiehungerbuhler/eb_results/pop_spike_baseline
+2026-12-10 12:21:04,044 INFO o.a.j.JMeter: PWD       =/Users/noemiehungerbuhler/eb_results/pop_spike_baseline
+2026-12-10 12:21:04,045 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: Noemies-MacBook-Pro.local FullName: localhost
+2026-12-10 12:21:04,049 INFO o.a.j.s.FileServer: Default base='/Users/noemiehungerbuhler/eb_results/pop_spike_baseline'
+2026-12-10 12:21:04,049 INFO o.a.j.s.FileServer: Set new base='/Users/noemiehungerbuhler/eb_results'
+2026-12-10 12:21:04,101 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-10 12:21:04,110 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-10 12:21:04,111 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-10 12:21:04,112 INFO o.a.j.s.SaveService: Loading file: /Users/noemiehungerbuhler/eb_results/spike.jmx
+2026-12-10 12:21:04,128 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 12:21:04,128 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 12:21:04,128 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 12:21:04,128 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 12:21:04,128 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-10 12:21:04,128 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-10 12:21:04,131 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-10 12:21:04,136 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-10 12:21:04,136 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-10 12:21:04,136 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-10 12:21:04,137 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-10 12:21:04,137 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-10 12:21:04,152 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-10 12:21:04,180 INFO o.a.j.JMeter: Running test (1796901664180)
+2026-12-10 12:21:04,186 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Baseline 10 Threads
+2026-12-10 12:21:04,186 INFO o.a.j.e.StandardJMeterEngine: Starting 10 threads for group Baseline 10 Threads.
+2026-12-10 12:21:04,186 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-10 12:21:04,186 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=10 ramp-up=2 delayedStart=false
+2026-12-10 12:21:04,188 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-1
+2026-12-10 12:21:04,188 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-10 12:21:04,188 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : Sudden Spike 150 Threads
+2026-12-10 12:21:04,188 INFO o.a.j.e.StandardJMeterEngine: Starting 150 threads for group Sudden Spike 150 Threads.
+2026-12-10 12:21:04,188 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-10 12:21:04,188 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=150 ramp-up=1 delayedStart=false
+2026-12-10 12:21:04,199 INFO o.a.j.t.ThreadGroup: Started thread group number 2
+2026-12-10 12:21:04,199 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-10 12:21:04,249 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Noemies-MacBook-Pro.local
+2026-12-10 12:21:04,251 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-10 12:21:04,251 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-10 12:21:04,251 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-10 12:21:04,251 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-10 12:21:04,251 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-10 12:21:04,287 INFO o.a.j.r.Summariser: summary +      1 in 00:00:00 =    9.3/s Avg:    16 Min:    16 Max:    16 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-12-10 12:21:04,394 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-2
+2026-12-10 12:21:04,597 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-3
+2026-12-10 12:21:04,797 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-4
+2026-12-10 12:21:04,987 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-5
+2026-12-10 12:21:05,196 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-6
+2026-12-10 12:21:05,395 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-7
+2026-12-10 12:21:05,596 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-8
+2026-12-10 12:21:05,796 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-9
+2026-12-10 12:21:05,996 INFO o.a.j.t.JMeterThread: Thread started: Baseline 10 Threads 1-10
+2026-12-10 12:21:19,197 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-1
+2026-12-10 12:21:19,207 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-2
+2026-12-10 12:21:19,219 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-3
+2026-12-10 12:21:19,222 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-4
+2026-12-10 12:21:19,233 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-5
+2026-12-10 12:21:19,233 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-6
+2026-12-10 12:21:19,249 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-7
+2026-12-10 12:21:19,250 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-9
+2026-12-10 12:21:19,250 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-8
+2026-12-10 12:21:19,262 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-10
+2026-12-10 12:21:19,277 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-11
+2026-12-10 12:21:19,284 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-12
+2026-12-10 12:21:19,285 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-13
+2026-12-10 12:21:19,297 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-14
+2026-12-10 12:21:19,297 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-16
+2026-12-10 12:21:19,301 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-15
+2026-12-10 12:21:19,318 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-18
+2026-12-10 12:21:19,318 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-17
+2026-12-10 12:21:19,328 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-20
+2026-12-10 12:21:19,333 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-19
+2026-12-10 12:21:19,344 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-22
+2026-12-10 12:21:19,348 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-21
+2026-12-10 12:21:19,355 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-23
+2026-12-10 12:21:19,364 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-24
+2026-12-10 12:21:19,368 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-25
+2026-12-10 12:21:19,378 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-26
+2026-12-10 12:21:19,380 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-27
+2026-12-10 12:21:19,395 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-28
+2026-12-10 12:21:19,402 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-29
+2026-12-10 12:21:19,403 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-30
+2026-12-10 12:21:19,403 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-31
+2026-12-10 12:21:19,415 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-32
+2026-12-10 12:21:19,423 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-33
+2026-12-10 12:21:19,434 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-35
+2026-12-10 12:21:19,434 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-34
+2026-12-10 12:21:19,449 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-38
+2026-12-10 12:21:19,452 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-36
+2026-12-10 12:21:19,459 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-37
+2026-12-10 12:21:19,463 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-39
+2026-12-10 12:21:19,477 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-40
+2026-12-10 12:21:19,477 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-41
+2026-12-10 12:21:19,486 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-42
+2026-12-10 12:21:19,498 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-43
+2026-12-10 12:21:19,499 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-44
+2026-12-10 12:21:19,505 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-45
+2026-12-10 12:21:19,521 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-46
+2026-12-10 12:21:19,528 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-47
+2026-12-10 12:21:19,531 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-48
+2026-12-10 12:21:19,535 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-49
+2026-12-10 12:21:19,545 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-50
+2026-12-10 12:21:19,558 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-51
+2026-12-10 12:21:19,560 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-52
+2026-12-10 12:21:19,572 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-53
+2026-12-10 12:21:19,576 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-54
+2026-12-10 12:21:19,584 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-56
+2026-12-10 12:21:19,586 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-55
+2026-12-10 12:21:19,594 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-57
+2026-12-10 12:21:19,606 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-58
+2026-12-10 12:21:19,613 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-59
+2026-12-10 12:21:19,616 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-60
+2026-12-10 12:21:19,623 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-61
+2026-12-10 12:21:19,627 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-62
+2026-12-10 12:21:19,638 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-63
+2026-12-10 12:21:19,640 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-64
+2026-12-10 12:21:19,649 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-65
+2026-12-10 12:21:19,657 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-66
+2026-12-10 12:21:19,664 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-67
+2026-12-10 12:21:19,675 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-68
+2026-12-10 12:21:19,678 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-69
+2026-12-10 12:21:19,689 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-70
+2026-12-10 12:21:19,692 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-71
+2026-12-10 12:21:19,704 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-72
+2026-12-10 12:21:19,704 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-73
+2026-12-10 12:21:19,719 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-74
+2026-12-10 12:21:19,719 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-75
+2026-12-10 12:21:19,728 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-76
+2026-12-10 12:21:19,738 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-77
+2026-12-10 12:21:19,738 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-78
+2026-12-10 12:21:19,751 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-79
+2026-12-10 12:21:19,756 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-80
+2026-12-10 12:21:19,764 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-81
+2026-12-10 12:21:19,769 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-82
+2026-12-10 12:21:19,774 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-83
+2026-12-10 12:21:19,776 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-84
+2026-12-10 12:21:19,794 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-85
+2026-12-10 12:21:19,799 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-86
+2026-12-10 12:21:19,807 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-87
+2026-12-10 12:21:19,813 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-88
+2026-12-10 12:21:19,821 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-89
+2026-12-10 12:21:19,827 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-90
+2026-12-10 12:21:19,831 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-91
+2026-12-10 12:21:19,836 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-92
+2026-12-10 12:21:19,844 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-93
+2026-12-10 12:21:19,849 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-94
+2026-12-10 12:21:19,859 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-95
+2026-12-10 12:21:19,865 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-96
+2026-12-10 12:21:19,875 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-97
+2026-12-10 12:21:19,875 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-98
+2026-12-10 12:21:19,887 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-99
+2026-12-10 12:21:19,894 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-100
+2026-12-10 12:21:19,901 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-101
+2026-12-10 12:21:19,908 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-102
+2026-12-10 12:21:19,915 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-103
+2026-12-10 12:21:19,921 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-104
+2026-12-10 12:21:19,933 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-105
+2026-12-10 12:21:19,942 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-106
+2026-12-10 12:21:19,945 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-107
+2026-12-10 12:21:19,950 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-108
+2026-12-10 12:21:19,959 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-109
+2026-12-10 12:21:19,963 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-110
+2026-12-10 12:21:19,974 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-111
+2026-12-10 12:21:19,979 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-112
+2026-12-10 12:21:19,985 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-113
+2026-12-10 12:21:19,992 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-114
+2026-12-10 12:21:20,000 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-115
+2026-12-10 12:21:20,009 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-116
+2026-12-10 12:21:20,020 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-117
+2026-12-10 12:21:20,022 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-118
+2026-12-10 12:21:20,028 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-119
+2026-12-10 12:21:20,035 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-120
+2026-12-10 12:21:20,040 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-121
+2026-12-10 12:21:20,040 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-122
+2026-12-10 12:21:20,051 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-123
+2026-12-10 12:21:20,056 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-124
+2026-12-10 12:21:20,070 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-125
+2026-12-10 12:21:20,081 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-126
+2026-12-10 12:21:20,081 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-127
+2026-12-10 12:21:20,092 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-128
+2026-12-10 12:21:20,092 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-129
+2026-12-10 12:21:20,103 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-130
+2026-12-10 12:21:20,110 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-131
+2026-12-10 12:21:20,123 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-132
+2026-12-10 12:21:20,124 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-133
+2026-12-10 12:21:20,137 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-134
+2026-12-10 12:21:20,146 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-135
+2026-12-10 12:21:20,146 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-136
+2026-12-10 12:21:20,152 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-137
+2026-12-10 12:21:20,166 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-138
+2026-12-10 12:21:20,167 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-139
+2026-12-10 12:21:20,180 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-140
+2026-12-10 12:21:20,183 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-141
+2026-12-10 12:21:20,190 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-142
+2026-12-10 12:21:20,193 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-143
+2026-12-10 12:21:20,198 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-144
+2026-12-10 12:21:20,208 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-145
+2026-12-10 12:21:20,208 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-146
+2026-12-10 12:21:20,214 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-147
+2026-12-10 12:21:20,226 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-148
+2026-12-10 12:21:20,234 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-149
+2026-12-10 12:21:20,248 INFO o.a.j.t.JMeterThread: Thread started: Sudden Spike 150 Threads 2-150
+2026-12-10 12:21:29,203 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-52
+2026-12-10 12:21:29,203 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-52
+2026-12-10 12:21:29,232 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-55
+2026-12-10 12:21:29,232 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-55
+2026-12-10 12:21:29,274 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-61
+2026-12-10 12:21:29,274 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-61
+2026-12-10 12:21:29,293 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-88
+2026-12-10 12:21:29,293 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-88
+2026-12-10 12:21:29,298 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-74
+2026-12-10 12:21:29,298 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-74
+2026-12-10 12:21:29,301 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-71
+2026-12-10 12:21:29,301 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-71
+2026-12-10 12:21:29,304 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-18
+2026-12-10 12:21:29,304 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-18
+2026-12-10 12:21:29,309 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-20
+2026-12-10 12:21:29,309 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-20
+2026-12-10 12:21:29,310 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-10
+2026-12-10 12:21:29,310 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-10
+2026-12-10 12:21:29,323 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-69
+2026-12-10 12:21:29,323 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-69
+2026-12-10 12:21:29,344 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-13
+2026-12-10 12:21:29,344 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-13
+2026-12-10 12:21:29,369 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-77
+2026-12-10 12:21:29,370 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-77
+2026-12-10 12:21:29,377 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-66
+2026-12-10 12:21:29,377 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-66
+2026-12-10 12:21:29,381 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-53
+2026-12-10 12:21:29,381 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-53
+2026-12-10 12:21:29,390 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-75
+2026-12-10 12:21:29,390 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-75
+2026-12-10 12:21:29,392 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-48
+2026-12-10 12:21:29,392 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-48
+2026-12-10 12:21:29,400 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-94
+2026-12-10 12:21:29,400 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-94
+2026-12-10 12:21:29,411 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-67
+2026-12-10 12:21:29,411 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-67
+2026-12-10 12:21:29,415 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-43
+2026-12-10 12:21:29,415 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-43
+2026-12-10 12:21:29,415 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-14
+2026-12-10 12:21:29,415 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-14
+2026-12-10 12:21:29,420 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-89
+2026-12-10 12:21:29,420 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-89
+2026-12-10 12:21:29,431 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-17
+2026-12-10 12:21:29,431 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-17
+2026-12-10 12:21:29,444 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-22
+2026-12-10 12:21:29,444 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-22
+2026-12-10 12:21:29,448 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-110
+2026-12-10 12:21:29,448 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-110
+2026-12-10 12:21:29,459 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-83
+2026-12-10 12:21:29,459 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-83
+2026-12-10 12:21:29,477 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-12
+2026-12-10 12:21:29,477 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-12
+2026-12-10 12:21:29,503 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-16
+2026-12-10 12:21:29,503 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-16
+2026-12-10 12:21:29,506 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-82
+2026-12-10 12:21:29,506 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-82
+2026-12-10 12:21:29,511 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-98
+2026-12-10 12:21:29,511 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-98
+2026-12-10 12:21:29,520 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-9
+2026-12-10 12:21:29,520 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-9
+2026-12-10 12:21:29,520 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-76
+2026-12-10 12:21:29,520 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-76
+2026-12-10 12:21:29,521 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-2
+2026-12-10 12:21:29,521 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-2
+2026-12-10 12:21:29,527 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-87
+2026-12-10 12:21:29,527 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-87
+2026-12-10 12:21:29,533 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-62
+2026-12-10 12:21:29,533 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-62
+2026-12-10 12:21:29,553 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-125
+2026-12-10 12:21:29,553 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-125
+2026-12-10 12:21:29,559 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-95
+2026-12-10 12:21:29,559 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-95
+2026-12-10 12:21:29,565 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-78
+2026-12-10 12:21:29,565 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-78
+2026-12-10 12:21:29,566 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-70
+2026-12-10 12:21:29,566 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-70
+2026-12-10 12:21:29,580 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-101
+2026-12-10 12:21:29,580 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-101
+2026-12-10 12:21:29,581 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-97
+2026-12-10 12:21:29,581 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-97
+2026-12-10 12:21:29,583 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-93
+2026-12-10 12:21:29,583 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-93
+2026-12-10 12:21:29,598 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-103
+2026-12-10 12:21:29,598 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-103
+2026-12-10 12:21:29,603 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-127
+2026-12-10 12:21:29,603 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-127
+2026-12-10 12:21:29,611 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-117
+2026-12-10 12:21:29,611 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-117
+2026-12-10 12:21:29,613 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-111
+2026-12-10 12:21:29,613 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-111
+2026-12-10 12:21:29,625 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-108
+2026-12-10 12:21:29,625 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-108
+2026-12-10 12:21:29,634 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-92
+2026-12-10 12:21:29,634 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-92
+2026-12-10 12:21:29,662 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-100
+2026-12-10 12:21:29,662 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-100
+2026-12-10 12:21:29,668 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-123
+2026-12-10 12:21:29,668 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-44
+2026-12-10 12:21:29,668 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-123
+2026-12-10 12:21:29,668 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-44
+2026-12-10 12:21:29,673 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-105
+2026-12-10 12:21:29,673 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-105
+2026-12-10 12:21:29,674 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-118
+2026-12-10 12:21:29,674 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-118
+2026-12-10 12:21:29,691 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-86
+2026-12-10 12:21:29,691 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-86
+2026-12-10 12:21:29,696 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-134
+2026-12-10 12:21:29,696 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-134
+2026-12-10 12:21:29,699 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-90
+2026-12-10 12:21:29,699 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-90
+2026-12-10 12:21:29,704 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-84
+2026-12-10 12:21:29,704 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-84
+2026-12-10 12:21:29,707 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-115
+2026-12-10 12:21:29,707 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-115
+2026-12-10 12:21:29,708 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-11
+2026-12-10 12:21:29,708 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-11
+2026-12-10 12:21:29,708 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-72
+2026-12-10 12:21:29,708 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-72
+2026-12-10 12:21:29,716 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-130
+2026-12-10 12:21:29,716 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-130
+2026-12-10 12:21:29,716 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-116
+2026-12-10 12:21:29,717 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-116
+2026-12-10 12:21:29,724 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-104
+2026-12-10 12:21:29,724 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-104
+2026-12-10 12:21:29,734 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-60
+2026-12-10 12:21:29,734 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-60
+2026-12-10 12:21:29,736 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-102
+2026-12-10 12:21:29,737 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-102
+2026-12-10 12:21:29,739 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-31
+2026-12-10 12:21:29,739 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-31
+2026-12-10 12:21:29,743 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-19
+2026-12-10 12:21:29,743 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-19
+2026-12-10 12:21:29,745 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-27
+2026-12-10 12:21:29,745 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-27
+2026-12-10 12:21:29,754 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-121
+2026-12-10 12:21:29,754 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-121
+2026-12-10 12:21:29,758 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-113
+2026-12-10 12:21:29,758 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-113
+2026-12-10 12:21:29,776 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-109
+2026-12-10 12:21:29,776 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-109
+2026-12-10 12:21:29,778 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-129
+2026-12-10 12:21:29,778 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-129
+2026-12-10 12:21:29,779 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-147
+2026-12-10 12:21:29,779 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-147
+2026-12-10 12:21:29,779 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-107
+2026-12-10 12:21:29,779 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-107
+2026-12-10 12:21:29,781 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-15
+2026-12-10 12:21:29,781 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-15
+2026-12-10 12:21:29,785 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-25
+2026-12-10 12:21:29,785 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-25
+2026-12-10 12:21:29,790 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-96
+2026-12-10 12:21:29,790 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-96
+2026-12-10 12:21:29,791 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-120
+2026-12-10 12:21:29,791 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-120
+2026-12-10 12:21:29,810 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-32
+2026-12-10 12:21:29,810 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-32
+2026-12-10 12:21:29,810 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-148
+2026-12-10 12:21:29,810 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-148
+2026-12-10 12:21:29,814 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-56
+2026-12-10 12:21:29,814 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-56
+2026-12-10 12:21:29,818 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-136
+2026-12-10 12:21:29,818 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-136
+2026-12-10 12:21:29,820 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-145
+2026-12-10 12:21:29,820 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-145
+2026-12-10 12:21:29,823 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-106
+2026-12-10 12:21:29,823 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-106
+2026-12-10 12:21:29,824 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-58
+2026-12-10 12:21:29,824 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-58
+2026-12-10 12:21:29,825 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-28
+2026-12-10 12:21:29,825 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-28
+2026-12-10 12:21:29,829 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-138
+2026-12-10 12:21:29,829 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-138
+2026-12-10 12:21:29,830 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-114
+2026-12-10 12:21:29,830 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-114
+2026-12-10 12:21:29,830 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-81
+2026-12-10 12:21:29,830 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-81
+2026-12-10 12:21:29,833 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-139
+2026-12-10 12:21:29,833 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-139
+2026-12-10 12:21:29,834 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-99
+2026-12-10 12:21:29,834 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-99
+2026-12-10 12:21:29,840 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-85
+2026-12-10 12:21:29,840 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-85
+2026-12-10 12:21:29,849 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-142
+2026-12-10 12:21:29,849 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-142
+2026-12-10 12:21:29,849 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-150
+2026-12-10 12:21:29,849 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-150
+2026-12-10 12:21:29,852 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-122
+2026-12-10 12:21:29,852 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-122
+2026-12-10 12:21:29,852 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-143
+2026-12-10 12:21:29,852 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-143
+2026-12-10 12:21:29,857 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-34
+2026-12-10 12:21:29,857 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-34
+2026-12-10 12:21:29,869 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-38
+2026-12-10 12:21:29,869 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-38
+2026-12-10 12:21:29,870 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-68
+2026-12-10 12:21:29,870 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-68
+2026-12-10 12:21:29,871 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-33
+2026-12-10 12:21:29,871 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-33
+2026-12-10 12:21:29,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-23
+2026-12-10 12:21:29,872 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-23
+2026-12-10 12:21:29,885 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-126
+2026-12-10 12:21:29,885 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-126
+2026-12-10 12:21:29,898 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-131
+2026-12-10 12:21:29,898 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-131
+2026-12-10 12:21:29,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-144
+2026-12-10 12:21:29,899 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-144
+2026-12-10 12:21:29,899 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-79
+2026-12-10 12:21:29,899 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-79
+2026-12-10 12:21:29,903 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-80
+2026-12-10 12:21:29,903 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-80
+2026-12-10 12:21:29,908 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-3
+2026-12-10 12:21:29,908 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-3
+2026-12-10 12:21:29,910 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-24
+2026-12-10 12:21:29,910 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-24
+2026-12-10 12:21:29,918 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-47
+2026-12-10 12:21:29,918 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-47
+2026-12-10 12:21:29,920 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-137
+2026-12-10 12:21:29,920 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-137
+2026-12-10 12:21:29,921 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-1
+2026-12-10 12:21:29,921 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-1
+2026-12-10 12:21:29,921 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-4
+2026-12-10 12:21:29,921 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-4
+2026-12-10 12:21:29,922 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-39
+2026-12-10 12:21:29,922 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-39
+2026-12-10 12:21:29,923 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-146
+2026-12-10 12:21:29,923 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-146
+2026-12-10 12:21:29,928 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-112
+2026-12-10 12:21:29,928 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-112
+2026-12-10 12:21:29,934 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-30
+2026-12-10 12:21:29,934 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-30
+2026-12-10 12:21:29,936 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-46
+2026-12-10 12:21:29,936 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-46
+2026-12-10 12:21:29,937 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-29
+2026-12-10 12:21:29,937 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-29
+2026-12-10 12:21:29,952 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-57
+2026-12-10 12:21:29,952 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-57
+2026-12-10 12:21:29,959 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-36
+2026-12-10 12:21:29,959 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-36
+2026-12-10 12:21:29,964 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-149
+2026-12-10 12:21:29,964 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-149
+2026-12-10 12:21:29,965 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-124
+2026-12-10 12:21:29,965 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-124
+2026-12-10 12:21:29,968 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-41
+2026-12-10 12:21:29,968 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-41
+2026-12-10 12:21:29,979 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-140
+2026-12-10 12:21:29,979 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-140
+2026-12-10 12:21:29,985 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-135
+2026-12-10 12:21:29,985 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-135
+2026-12-10 12:21:29,986 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-59
+2026-12-10 12:21:29,986 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-59
+2026-12-10 12:21:29,988 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-51
+2026-12-10 12:21:29,988 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-51
+2026-12-10 12:21:29,988 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-63
+2026-12-10 12:21:29,988 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-63
+2026-12-10 12:21:29,990 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-40
+2026-12-10 12:21:29,990 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-40
+2026-12-10 12:21:29,990 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-26
+2026-12-10 12:21:29,991 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-26
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-91
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-91
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-128
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-128
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-6
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-6
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-35
+2026-12-10 12:21:29,993 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-35
+2026-12-10 12:21:29,995 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-37
+2026-12-10 12:21:29,995 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-37
+2026-12-10 12:21:29,997 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-42
+2026-12-10 12:21:29,997 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-42
+2026-12-10 12:21:29,998 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-50
+2026-12-10 12:21:29,998 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-50
+2026-12-10 12:21:29,998 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-64
+2026-12-10 12:21:29,998 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-64
+2026-12-10 12:21:29,999 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-45
+2026-12-10 12:21:29,999 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-45
+2026-12-10 12:21:30,001 INFO o.a.j.r.Summariser: summary +   2916 in 00:00:26 =  113.4/s Avg:   559 Min:     5 Max:  1814 Err:     0 (0.00%) Active: 22 Started: 160 Finished: 138
+2026-12-10 12:21:30,001 INFO o.a.j.r.Summariser: summary =   2917 in 00:00:26 =  113.0/s Avg:   559 Min:     5 Max:  1814 Err:     0 (0.00%)
+2026-12-10 12:21:30,001 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-8
+2026-12-10 12:21:30,001 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-8
+2026-12-10 12:21:30,003 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-119
+2026-12-10 12:21:30,003 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-119
+2026-12-10 12:21:30,007 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-49
+2026-12-10 12:21:30,007 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-49
+2026-12-10 12:21:30,008 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-21
+2026-12-10 12:21:30,008 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-21
+2026-12-10 12:21:30,009 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-5
+2026-12-10 12:21:30,010 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-5
+2026-12-10 12:21:30,010 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-73
+2026-12-10 12:21:30,010 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-73
+2026-12-10 12:21:30,013 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-133
+2026-12-10 12:21:30,014 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-133
+2026-12-10 12:21:30,016 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-132
+2026-12-10 12:21:30,016 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-132
+2026-12-10 12:21:30,017 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-7
+2026-12-10 12:21:30,017 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-7
+2026-12-10 12:21:30,020 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-65
+2026-12-10 12:21:30,020 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-65
+2026-12-10 12:21:30,026 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-141
+2026-12-10 12:21:30,026 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-141
+2026-12-10 12:21:30,028 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Sudden Spike 150 Threads 2-54
+2026-12-10 12:21:30,028 INFO o.a.j.t.JMeterThread: Thread finished: Sudden Spike 150 Threads 2-54
+2026-12-10 12:21:44,159 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-5
+2026-12-10 12:21:44,185 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-9
+2026-12-10 12:21:44,190 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-6
+2026-12-10 12:21:44,191 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-6
+2026-12-10 12:21:44,193 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-8
+2026-12-10 12:21:44,193 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-8
+2026-12-10 12:21:44,195 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-10
+2026-12-10 12:21:44,195 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-10
+2026-12-10 12:21:44,201 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-2
+2026-12-10 12:21:44,201 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-2
+2026-12-10 12:21:44,204 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-7
+2026-12-10 12:21:44,204 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-7
+2026-12-10 12:21:44,209 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-3
+2026-12-10 12:21:44,209 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-3
+2026-12-10 12:21:44,211 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-4
+2026-12-10 12:21:44,211 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-4
+2026-12-10 12:21:44,212 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Baseline 10 Threads 1-1
+2026-12-10 12:21:44,212 INFO o.a.j.t.JMeterThread: Thread finished: Baseline 10 Threads 1-1
+2026-12-10 12:21:44,212 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-10 12:21:44,212 INFO o.a.j.r.Summariser: summary +   1681 in 00:00:14 =  118.3/s Avg:    35 Min:     5 Max:  1107 Err:     0 (0.00%) Active: 0 Started: 160 Finished: 160
+2026-12-10 12:21:44,212 INFO o.a.j.r.Summariser: summary =   4598 in 00:00:40 =  114.9/s Avg:   368 Min:     5 Max:  1814 Err:     0 (0.00%)

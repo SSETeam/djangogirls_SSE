@@ -1,0 +1,506 @@
+2026-12-07 11:36:18,147 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-07 11:36:18,154 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-07 11:36:18,154 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: os.version=26.7.3
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-07 11:36:18,156 INFO o.a.j.JMeter: Available Processors =15
+2026-12-07 11:36:18,159 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-07 11:36:18,159 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-07 11:36:18,159 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-07 11:36:18,159 INFO o.a.j.JMeter: user.dir  =/Users/noemiehungerbuhler/eb_results/stress_baseline
+2026-12-07 11:36:18,159 INFO o.a.j.JMeter: PWD       =/Users/noemiehungerbuhler/eb_results/stress_baseline
+2026-12-07 11:36:18,161 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: Noemies-MacBook-Pro.local FullName: localhost
+2026-12-07 11:36:18,164 INFO o.a.j.s.FileServer: Default base='/Users/noemiehungerbuhler/eb_results/stress_baseline'
+2026-12-07 11:36:18,165 INFO o.a.j.s.FileServer: Set new base='/Users/noemiehungerbuhler/eb_results'
+2026-12-07 11:36:18,216 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-07 11:36:18,225 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-07 11:36:18,226 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-07 11:36:18,227 INFO o.a.j.s.SaveService: Loading file: /Users/noemiehungerbuhler/eb_results/stress.jmx
+2026-12-07 11:36:18,242 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-07 11:36:18,242 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-07 11:36:18,242 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-07 11:36:18,242 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-07 11:36:18,242 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-07 11:36:18,242 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-07 11:36:18,244 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-07 11:36:18,250 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-07 11:36:18,250 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-07 11:36:18,250 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-07 11:36:18,251 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-07 11:36:18,251 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-07 11:36:18,266 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-07 11:36:18,294 INFO o.a.j.JMeter: Running test (1796639778294)
+2026-12-07 11:36:18,300 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Stress 150 Threads
+2026-12-07 11:36:18,300 INFO o.a.j.e.StandardJMeterEngine: Starting 150 threads for group Stress 150 Threads.
+2026-12-07 11:36:18,300 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-07 11:36:18,300 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=150 ramp-up=10 delayedStart=false
+2026-12-07 11:36:18,302 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-1
+2026-12-07 11:36:18,307 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Noemies-MacBook-Pro.local
+2026-12-07 11:36:18,309 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-07 11:36:18,309 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-07 11:36:18,309 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-07 11:36:18,309 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-07 11:36:18,309 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-07 11:36:18,314 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-07 11:36:18,314 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-07 11:36:18,372 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-2
+2026-12-07 11:36:18,435 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-3
+2026-12-07 11:36:18,506 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-4
+2026-12-07 11:36:18,573 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-5
+2026-12-07 11:36:18,637 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-6
+2026-12-07 11:36:18,707 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-7
+2026-12-07 11:36:18,773 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-8
+2026-12-07 11:36:18,842 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-9
+2026-12-07 11:36:18,906 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-10
+2026-12-07 11:36:18,973 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-11
+2026-12-07 11:36:19,040 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-12
+2026-12-07 11:36:19,107 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-13
+2026-12-07 11:36:19,173 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-14
+2026-12-07 11:36:19,243 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-15
+2026-12-07 11:36:19,308 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-16
+2026-12-07 11:36:19,374 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-17
+2026-12-07 11:36:19,441 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-18
+2026-12-07 11:36:19,512 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-19
+2026-12-07 11:36:19,577 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-20
+2026-12-07 11:36:19,644 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-21
+2026-12-07 11:36:19,712 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-22
+2026-12-07 11:36:19,779 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-23
+2026-12-07 11:36:19,842 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-24
+2026-12-07 11:36:19,913 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-25
+2026-12-07 11:36:19,980 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-26
+2026-12-07 11:36:20,047 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-27
+2026-12-07 11:36:20,114 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-28
+2026-12-07 11:36:20,182 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-29
+2026-12-07 11:36:20,248 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-30
+2026-12-07 11:36:20,310 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-31
+2026-12-07 11:36:20,382 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-32
+2026-12-07 11:36:20,449 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-33
+2026-12-07 11:36:20,516 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-34
+2026-12-07 11:36:20,583 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-35
+2026-12-07 11:36:20,646 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-36
+2026-12-07 11:36:20,712 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-37
+2026-12-07 11:36:20,784 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-38
+2026-12-07 11:36:20,850 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-39
+2026-12-07 11:36:20,918 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-40
+2026-12-07 11:36:20,986 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-41
+2026-12-07 11:36:21,052 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-42
+2026-12-07 11:36:21,119 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-43
+2026-12-07 11:36:21,186 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-44
+2026-12-07 11:36:21,252 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-45
+2026-12-07 11:36:21,315 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-46
+2026-12-07 11:36:21,386 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-47
+2026-12-07 11:36:21,452 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-48
+2026-12-07 11:36:21,518 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-49
+2026-12-07 11:36:21,584 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-50
+2026-12-07 11:36:21,655 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-51
+2026-12-07 11:36:21,721 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-52
+2026-12-07 11:36:21,789 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-53
+2026-12-07 11:36:21,853 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-54
+2026-12-07 11:36:21,922 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-55
+2026-12-07 11:36:21,990 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-56
+2026-12-07 11:36:22,057 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-57
+2026-12-07 11:36:22,124 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-58
+2026-12-07 11:36:22,190 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-59
+2026-12-07 11:36:22,255 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-60
+2026-12-07 11:36:22,320 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-61
+2026-12-07 11:36:22,387 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-62
+2026-12-07 11:36:22,458 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-63
+2026-12-07 11:36:22,522 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-64
+2026-12-07 11:36:22,593 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-65
+2026-12-07 11:36:22,660 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-66
+2026-12-07 11:36:22,725 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-67
+2026-12-07 11:36:22,792 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-68
+2026-12-07 11:36:22,860 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-69
+2026-12-07 11:36:22,927 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-70
+2026-12-07 11:36:22,992 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-71
+2026-12-07 11:36:23,059 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-72
+2026-12-07 11:36:23,125 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-73
+2026-12-07 11:36:23,193 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-74
+2026-12-07 11:36:23,261 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-75
+2026-12-07 11:36:23,325 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-76
+2026-12-07 11:36:23,398 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-77
+2026-12-07 11:36:23,464 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-78
+2026-12-07 11:36:23,529 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-79
+2026-12-07 11:36:23,598 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-80
+2026-12-07 11:36:23,666 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-81
+2026-12-07 11:36:23,732 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-82
+2026-12-07 11:36:23,799 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-83
+2026-12-07 11:36:23,865 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-84
+2026-12-07 11:36:23,933 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-85
+2026-12-07 11:36:23,996 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-86
+2026-12-07 11:36:24,065 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-87
+2026-12-07 11:36:24,134 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-88
+2026-12-07 11:36:24,201 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-89
+2026-12-07 11:36:24,266 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-90
+2026-12-07 11:36:24,331 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-91
+2026-12-07 11:36:24,398 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-92
+2026-12-07 11:36:24,466 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-93
+2026-12-07 11:36:24,533 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-94
+2026-12-07 11:36:24,603 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-95
+2026-12-07 11:36:24,669 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-96
+2026-12-07 11:36:24,737 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-97
+2026-12-07 11:36:24,803 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-98
+2026-12-07 11:36:24,867 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-99
+2026-12-07 11:36:24,938 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-100
+2026-12-07 11:36:25,005 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-101
+2026-12-07 11:36:25,071 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-102
+2026-12-07 11:36:25,139 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-103
+2026-12-07 11:36:25,201 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-104
+2026-12-07 11:36:25,273 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-105
+2026-12-07 11:36:25,335 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-106
+2026-12-07 11:36:25,405 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-107
+2026-12-07 11:36:25,472 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-108
+2026-12-07 11:36:25,536 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-109
+2026-12-07 11:36:25,607 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-110
+2026-12-07 11:36:25,672 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-111
+2026-12-07 11:36:25,742 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-112
+2026-12-07 11:36:25,808 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-113
+2026-12-07 11:36:25,874 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-114
+2026-12-07 11:36:25,943 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-115
+2026-12-07 11:36:26,010 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-116
+2026-12-07 11:36:26,076 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-117
+2026-12-07 11:36:26,144 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-118
+2026-12-07 11:36:26,210 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-119
+2026-12-07 11:36:26,278 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-120
+2026-12-07 11:36:26,341 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-121
+2026-12-07 11:36:26,412 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-122
+2026-12-07 11:36:26,477 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-123
+2026-12-07 11:36:26,542 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-124
+2026-12-07 11:36:26,610 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-125
+2026-12-07 11:36:26,677 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-126
+2026-12-07 11:36:26,747 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-127
+2026-12-07 11:36:26,811 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-128
+2026-12-07 11:36:26,878 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-129
+2026-12-07 11:36:26,948 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-130
+2026-12-07 11:36:27,014 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-131
+2026-12-07 11:36:27,082 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-132
+2026-12-07 11:36:27,149 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-133
+2026-12-07 11:36:27,211 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-134
+2026-12-07 11:36:27,283 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-135
+2026-12-07 11:36:27,347 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-136
+2026-12-07 11:36:27,413 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-137
+2026-12-07 11:36:27,484 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-138
+2026-12-07 11:36:27,549 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-139
+2026-12-07 11:36:27,619 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-140
+2026-12-07 11:36:27,685 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-141
+2026-12-07 11:36:27,751 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-142
+2026-12-07 11:36:27,815 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-143
+2026-12-07 11:36:27,885 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-144
+2026-12-07 11:36:27,953 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-145
+2026-12-07 11:36:28,015 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-146
+2026-12-07 11:36:28,086 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-147
+2026-12-07 11:36:28,155 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-148
+2026-12-07 11:36:28,222 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-149
+2026-12-07 11:36:28,287 INFO o.a.j.t.JMeterThread: Thread started: Stress 150 Threads 1-150
+2026-12-07 11:36:30,001 INFO o.a.j.r.Summariser: summary +   2028 in 00:00:12 =  173.2/s Avg:   410 Min:    11 Max:  2873 Err:   120 (5.92%) Active: 150 Started: 150 Finished: 0
+2026-12-07 11:36:48,315 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-38
+2026-12-07 11:36:48,315 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-38
+2026-12-07 11:36:48,315 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-27
+2026-12-07 11:36:48,316 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-27
+2026-12-07 11:36:48,319 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-94
+2026-12-07 11:36:48,319 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-94
+2026-12-07 11:36:48,338 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-82
+2026-12-07 11:36:48,338 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-82
+2026-12-07 11:36:48,339 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-28
+2026-12-07 11:36:48,339 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-28
+2026-12-07 11:36:48,348 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-35
+2026-12-07 11:36:48,348 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-35
+2026-12-07 11:36:48,350 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-83
+2026-12-07 11:36:48,350 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-83
+2026-12-07 11:36:48,357 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-32
+2026-12-07 11:36:48,357 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-32
+2026-12-07 11:36:48,361 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-116
+2026-12-07 11:36:48,361 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-116
+2026-12-07 11:36:48,363 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-58
+2026-12-07 11:36:48,363 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-58
+2026-12-07 11:36:48,369 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-109
+2026-12-07 11:36:48,369 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-109
+2026-12-07 11:36:48,372 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-67
+2026-12-07 11:36:48,372 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-67
+2026-12-07 11:36:48,373 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-14
+2026-12-07 11:36:48,373 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-14
+2026-12-07 11:36:48,374 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-103
+2026-12-07 11:36:48,374 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-103
+2026-12-07 11:36:48,374 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-144
+2026-12-07 11:36:48,374 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-144
+2026-12-07 11:36:48,386 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-122
+2026-12-07 11:36:48,386 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-122
+2026-12-07 11:36:48,386 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-112
+2026-12-07 11:36:48,386 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-5
+2026-12-07 11:36:48,386 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-112
+2026-12-07 11:36:48,386 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-5
+2026-12-07 11:36:48,388 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-51
+2026-12-07 11:36:48,388 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-51
+2026-12-07 11:36:48,388 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-143
+2026-12-07 11:36:48,388 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-143
+2026-12-07 11:36:48,391 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-60
+2026-12-07 11:36:48,391 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-60
+2026-12-07 11:36:48,392 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-92
+2026-12-07 11:36:48,392 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-92
+2026-12-07 11:36:48,393 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-93
+2026-12-07 11:36:48,393 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-93
+2026-12-07 11:36:48,399 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-64
+2026-12-07 11:36:48,399 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-64
+2026-12-07 11:36:48,401 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-134
+2026-12-07 11:36:48,401 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-134
+2026-12-07 11:36:48,408 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-46
+2026-12-07 11:36:48,408 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-46
+2026-12-07 11:36:48,409 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-117
+2026-12-07 11:36:48,409 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-117
+2026-12-07 11:36:48,410 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-95
+2026-12-07 11:36:48,410 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-95
+2026-12-07 11:36:48,414 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-34
+2026-12-07 11:36:48,414 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-34
+2026-12-07 11:36:48,414 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-65
+2026-12-07 11:36:48,414 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-65
+2026-12-07 11:36:48,420 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-17
+2026-12-07 11:36:48,420 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-17
+2026-12-07 11:36:48,427 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-106
+2026-12-07 11:36:48,427 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-106
+2026-12-07 11:36:48,441 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-104
+2026-12-07 11:36:48,441 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-104
+2026-12-07 11:36:48,448 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-115
+2026-12-07 11:36:48,448 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-115
+2026-12-07 11:36:48,458 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-29
+2026-12-07 11:36:48,458 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-29
+2026-12-07 11:36:48,471 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-140
+2026-12-07 11:36:48,471 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-140
+2026-12-07 11:36:48,472 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-80
+2026-12-07 11:36:48,472 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-80
+2026-12-07 11:36:48,473 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-99
+2026-12-07 11:36:48,473 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-99
+2026-12-07 11:36:48,473 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-101
+2026-12-07 11:36:48,473 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-101
+2026-12-07 11:36:48,474 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-9
+2026-12-07 11:36:48,474 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-9
+2026-12-07 11:36:48,475 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-36
+2026-12-07 11:36:48,475 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-36
+2026-12-07 11:36:48,476 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-11
+2026-12-07 11:36:48,476 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-11
+2026-12-07 11:36:48,476 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-7
+2026-12-07 11:36:48,476 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-7
+2026-12-07 11:36:48,477 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-10
+2026-12-07 11:36:48,477 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-10
+2026-12-07 11:36:48,477 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-6
+2026-12-07 11:36:48,477 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-6
+2026-12-07 11:36:48,478 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-98
+2026-12-07 11:36:48,478 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-98
+2026-12-07 11:36:48,479 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-118
+2026-12-07 11:36:48,479 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-118
+2026-12-07 11:36:48,479 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-45
+2026-12-07 11:36:48,479 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-45
+2026-12-07 11:36:48,480 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-42
+2026-12-07 11:36:48,480 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-42
+2026-12-07 11:36:48,481 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-139
+2026-12-07 11:36:48,481 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-139
+2026-12-07 11:36:48,481 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-96
+2026-12-07 11:36:48,481 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-96
+2026-12-07 11:36:48,482 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-18
+2026-12-07 11:36:48,482 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-18
+2026-12-07 11:36:48,483 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-137
+2026-12-07 11:36:48,483 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-137
+2026-12-07 11:36:48,483 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-105
+2026-12-07 11:36:48,483 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-105
+2026-12-07 11:36:48,484 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-145
+2026-12-07 11:36:48,484 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-145
+2026-12-07 11:36:48,484 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-102
+2026-12-07 11:36:48,484 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-102
+2026-12-07 11:36:48,485 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-142
+2026-12-07 11:36:48,485 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-142
+2026-12-07 11:36:48,486 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-43
+2026-12-07 11:36:48,486 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-43
+2026-12-07 11:36:48,486 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-119
+2026-12-07 11:36:48,486 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-119
+2026-12-07 11:36:48,487 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-73
+2026-12-07 11:36:48,487 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-73
+2026-12-07 11:36:48,488 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-44
+2026-12-07 11:36:48,488 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-44
+2026-12-07 11:36:48,488 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-135
+2026-12-07 11:36:48,488 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-135
+2026-12-07 11:36:48,491 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-110
+2026-12-07 11:36:48,491 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-69
+2026-12-07 11:36:48,491 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-110
+2026-12-07 11:36:48,491 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-69
+2026-12-07 11:36:48,491 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-48
+2026-12-07 11:36:48,491 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-48
+2026-12-07 11:36:48,492 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-84
+2026-12-07 11:36:48,492 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-84
+2026-12-07 11:36:48,492 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-55
+2026-12-07 11:36:48,492 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-55
+2026-12-07 11:36:48,493 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-78
+2026-12-07 11:36:48,493 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-78
+2026-12-07 11:36:48,494 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-141
+2026-12-07 11:36:48,494 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-141
+2026-12-07 11:36:48,494 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-33
+2026-12-07 11:36:48,494 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-33
+2026-12-07 11:36:48,495 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-21
+2026-12-07 11:36:48,495 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-21
+2026-12-07 11:36:48,496 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-150
+2026-12-07 11:36:48,496 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-150
+2026-12-07 11:36:48,496 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-113
+2026-12-07 11:36:48,496 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-113
+2026-12-07 11:36:48,497 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-16
+2026-12-07 11:36:48,497 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-16
+2026-12-07 11:36:48,498 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-89
+2026-12-07 11:36:48,498 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-89
+2026-12-07 11:36:48,498 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-77
+2026-12-07 11:36:48,498 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-77
+2026-12-07 11:36:48,499 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-91
+2026-12-07 11:36:48,499 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-91
+2026-12-07 11:36:48,500 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-129
+2026-12-07 11:36:48,500 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-129
+2026-12-07 11:36:48,500 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-100
+2026-12-07 11:36:48,500 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-100
+2026-12-07 11:36:48,501 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-68
+2026-12-07 11:36:48,501 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-68
+2026-12-07 11:36:48,502 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-12
+2026-12-07 11:36:48,502 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-12
+2026-12-07 11:36:48,502 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-61
+2026-12-07 11:36:48,502 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-61
+2026-12-07 11:36:48,503 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-53
+2026-12-07 11:36:48,503 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-53
+2026-12-07 11:36:48,503 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-130
+2026-12-07 11:36:48,503 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-130
+2026-12-07 11:36:48,504 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-13
+2026-12-07 11:36:48,504 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-13
+2026-12-07 11:36:48,505 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-126
+2026-12-07 11:36:48,505 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-126
+2026-12-07 11:36:48,505 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-148
+2026-12-07 11:36:48,505 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-148
+2026-12-07 11:36:48,506 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-22
+2026-12-07 11:36:48,506 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-22
+2026-12-07 11:36:48,507 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-63
+2026-12-07 11:36:48,507 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-63
+2026-12-07 11:36:48,508 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-123
+2026-12-07 11:36:48,508 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-123
+2026-12-07 11:36:48,508 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-114
+2026-12-07 11:36:48,508 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-114
+2026-12-07 11:36:48,509 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-97
+2026-12-07 11:36:48,509 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-97
+2026-12-07 11:36:48,509 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-86
+2026-12-07 11:36:48,509 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-86
+2026-12-07 11:36:48,510 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-2
+2026-12-07 11:36:48,510 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-2
+2026-12-07 11:36:48,511 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-59
+2026-12-07 11:36:48,511 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-59
+2026-12-07 11:36:48,511 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-41
+2026-12-07 11:36:48,511 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-41
+2026-12-07 11:36:48,512 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-1
+2026-12-07 11:36:48,512 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-1
+2026-12-07 11:36:48,513 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-79
+2026-12-07 11:36:48,513 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-79
+2026-12-07 11:36:48,513 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-57
+2026-12-07 11:36:48,513 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-57
+2026-12-07 11:36:48,514 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-149
+2026-12-07 11:36:48,514 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-149
+2026-12-07 11:36:48,515 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-8
+2026-12-07 11:36:48,515 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-8
+2026-12-07 11:36:48,515 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-85
+2026-12-07 11:36:48,516 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-85
+2026-12-07 11:36:48,516 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-24
+2026-12-07 11:36:48,516 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-24
+2026-12-07 11:36:48,516 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-121
+2026-12-07 11:36:48,516 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-121
+2026-12-07 11:36:48,517 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-52
+2026-12-07 11:36:48,517 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-52
+2026-12-07 11:36:48,518 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-50
+2026-12-07 11:36:48,518 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-50
+2026-12-07 11:36:48,518 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-56
+2026-12-07 11:36:48,518 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-56
+2026-12-07 11:36:48,519 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-87
+2026-12-07 11:36:48,519 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-87
+2026-12-07 11:36:48,520 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-125
+2026-12-07 11:36:48,520 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-125
+2026-12-07 11:36:48,520 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-23
+2026-12-07 11:36:48,520 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-23
+2026-12-07 11:36:48,521 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-136
+2026-12-07 11:36:48,521 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-136
+2026-12-07 11:36:48,522 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-40
+2026-12-07 11:36:48,522 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-40
+2026-12-07 11:36:48,522 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-74
+2026-12-07 11:36:48,522 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-74
+2026-12-07 11:36:48,523 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-3
+2026-12-07 11:36:48,523 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-3
+2026-12-07 11:36:48,524 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-124
+2026-12-07 11:36:48,524 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-124
+2026-12-07 11:36:48,524 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-72
+2026-12-07 11:36:48,524 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-72
+2026-12-07 11:36:48,525 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-146
+2026-12-07 11:36:48,525 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-146
+2026-12-07 11:36:48,525 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-132
+2026-12-07 11:36:48,525 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-132
+2026-12-07 11:36:48,526 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-30
+2026-12-07 11:36:48,526 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-30
+2026-12-07 11:36:48,527 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-76
+2026-12-07 11:36:48,527 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-76
+2026-12-07 11:36:48,527 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-19
+2026-12-07 11:36:48,527 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-19
+2026-12-07 11:36:48,528 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-62
+2026-12-07 11:36:48,528 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-62
+2026-12-07 11:36:48,529 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-127
+2026-12-07 11:36:48,529 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-127
+2026-12-07 11:36:48,530 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-37
+2026-12-07 11:36:48,530 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-37
+2026-12-07 11:36:48,530 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-25
+2026-12-07 11:36:48,530 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-25
+2026-12-07 11:36:48,531 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-75
+2026-12-07 11:36:48,531 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-75
+2026-12-07 11:36:48,532 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-107
+2026-12-07 11:36:48,532 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-107
+2026-12-07 11:36:48,532 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-15
+2026-12-07 11:36:48,532 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-15
+2026-12-07 11:36:48,533 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-81
+2026-12-07 11:36:48,533 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-81
+2026-12-07 11:36:48,533 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-120
+2026-12-07 11:36:48,533 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-120
+2026-12-07 11:36:48,534 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-26
+2026-12-07 11:36:48,534 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-26
+2026-12-07 11:36:48,535 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-54
+2026-12-07 11:36:48,535 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-54
+2026-12-07 11:36:48,535 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-133
+2026-12-07 11:36:48,535 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-133
+2026-12-07 11:36:48,536 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-49
+2026-12-07 11:36:48,536 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-49
+2026-12-07 11:36:48,537 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-70
+2026-12-07 11:36:48,537 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-70
+2026-12-07 11:36:48,537 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-138
+2026-12-07 11:36:48,537 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-138
+2026-12-07 11:36:48,538 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-88
+2026-12-07 11:36:48,538 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-88
+2026-12-07 11:36:48,538 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-31
+2026-12-07 11:36:48,538 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-31
+2026-12-07 11:36:48,539 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-47
+2026-12-07 11:36:48,539 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-47
+2026-12-07 11:36:48,540 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-128
+2026-12-07 11:36:48,540 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-128
+2026-12-07 11:36:48,540 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-4
+2026-12-07 11:36:48,540 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-4
+2026-12-07 11:36:48,541 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-66
+2026-12-07 11:36:48,541 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-66
+2026-12-07 11:36:48,542 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-111
+2026-12-07 11:36:48,542 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-111
+2026-12-07 11:36:48,542 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-39
+2026-12-07 11:36:48,542 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-39
+2026-12-07 11:36:48,543 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-71
+2026-12-07 11:36:48,543 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-71
+2026-12-07 11:36:48,544 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-90
+2026-12-07 11:36:48,544 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-90
+2026-12-07 11:36:48,544 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-147
+2026-12-07 11:36:48,544 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-147
+2026-12-07 11:36:48,545 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-131
+2026-12-07 11:36:48,545 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-131
+2026-12-07 11:36:48,546 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-108
+2026-12-07 11:36:48,546 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-108
+2026-12-07 11:36:48,546 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Stress 150 Threads 1-20
+2026-12-07 11:36:48,546 INFO o.a.j.t.JMeterThread: Thread finished: Stress 150 Threads 1-20
+2026-12-07 11:36:48,546 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-07 11:36:48,547 INFO o.a.j.r.Summariser: summary +   2841 in 00:00:19 =  153.2/s Avg:  1034 Min:    62 Max:  4249 Err:   846 (29.78%) Active: 0 Started: 150 Finished: 150
+2026-12-07 11:36:48,547 INFO o.a.j.r.Summariser: summary =   4869 in 00:00:30 =  160.9/s Avg:   774 Min:    11 Max:  4249 Err:   966 (19.84%)

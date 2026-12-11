@@ -1,0 +1,138 @@
+2026-12-10 11:50:35,675 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-10 11:50:35,682 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-10 11:50:35,682 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-10 11:50:35,683 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-10 11:50:35,683 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-10 11:50:35,683 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-10 11:50:35,683 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-10 11:50:35,683 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-10 11:50:35,684 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-10 11:50:35,684 INFO o.a.j.JMeter: os.version=26.7.3
+2026-12-10 11:50:35,684 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-10 11:50:35,684 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-10 11:50:35,684 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-10 11:50:35,684 INFO o.a.j.JMeter: Available Processors =15
+2026-12-10 11:50:35,687 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-10 11:50:35,687 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-10 11:50:35,687 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-10 11:50:35,687 INFO o.a.j.JMeter: user.dir  =/Users/noemiehungerbuhler/eb_results/pop_soak_upstream
+2026-12-10 11:50:35,687 INFO o.a.j.JMeter: PWD       =/Users/noemiehungerbuhler/eb_results/pop_soak_upstream
+2026-12-10 11:50:35,688 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: Noemies-MacBook-Pro.local FullName: localhost
+2026-12-10 11:50:35,692 INFO o.a.j.s.FileServer: Default base='/Users/noemiehungerbuhler/eb_results/pop_soak_upstream'
+2026-12-10 11:50:35,693 INFO o.a.j.s.FileServer: Set new base='/Users/noemiehungerbuhler/eb_results'
+2026-12-10 11:50:35,744 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-10 11:50:35,754 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-10 11:50:35,755 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-10 11:50:35,756 INFO o.a.j.s.SaveService: Loading file: /Users/noemiehungerbuhler/eb_results/soak.jmx
+2026-12-10 11:50:35,771 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 11:50:35,771 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 11:50:35,771 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 11:50:35,771 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-10 11:50:35,771 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-10 11:50:35,771 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-10 11:50:35,773 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-10 11:50:35,779 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-10 11:50:35,779 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-10 11:50:35,779 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-10 11:50:35,780 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-10 11:50:35,780 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-10 11:50:35,795 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-10 11:50:35,822 INFO o.a.j.JMeter: Running test (1796899835822)
+2026-12-10 11:50:35,828 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Soak 15 Threads
+2026-12-10 11:50:35,828 INFO o.a.j.e.StandardJMeterEngine: Starting 15 threads for group Soak 15 Threads.
+2026-12-10 11:50:35,828 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-10 11:50:35,828 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=15 ramp-up=10 delayedStart=false
+2026-12-10 11:50:35,830 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-1
+2026-12-10 11:50:35,831 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-10 11:50:35,831 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-10 11:50:35,865 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Noemies-MacBook-Pro.local
+2026-12-10 11:50:35,866 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-10 11:50:35,867 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-10 11:50:35,867 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-10 11:50:35,867 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-10 11:50:35,867 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-10 11:50:35,902 INFO o.a.j.r.Summariser: summary +      1 in 00:00:00 =   12.5/s Avg:    16 Min:    16 Max:    16 Err:     0 (0.00%) Active: 1 Started: 1 Finished: 0
+2026-12-10 11:50:36,506 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-2
+2026-12-10 11:50:37,172 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-3
+2026-12-10 11:50:37,839 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-4
+2026-12-10 11:50:38,506 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-5
+2026-12-10 11:50:39,170 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-6
+2026-12-10 11:50:39,840 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-7
+2026-12-10 11:50:40,502 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-8
+2026-12-10 11:50:41,174 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-9
+2026-12-10 11:50:41,839 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-10
+2026-12-10 11:50:42,508 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-11
+2026-12-10 11:50:43,169 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-12
+2026-12-10 11:50:43,842 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-13
+2026-12-10 11:50:44,509 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-14
+2026-12-10 11:50:45,174 INFO o.a.j.t.JMeterThread: Thread started: Soak 15 Threads 1-15
+2026-12-10 11:51:00,006 INFO o.a.j.r.Summariser: summary +   2891 in 00:00:24 =  119.9/s Avg:    72 Min:     5 Max:   134 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:51:00,006 INFO o.a.j.r.Summariser: summary =   2892 in 00:00:24 =  119.6/s Avg:    72 Min:     5 Max:   134 Err:     0 (0.00%)
+2026-12-10 11:51:30,010 INFO o.a.j.r.Summariser: summary +   3644 in 00:00:30 =  121.5/s Avg:    94 Min:    23 Max:   135 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:51:30,010 INFO o.a.j.r.Summariser: summary =   6536 in 00:00:54 =  120.6/s Avg:    84 Min:     5 Max:   135 Err:     0 (0.00%)
+2026-12-10 11:52:00,019 INFO o.a.j.r.Summariser: summary +   3659 in 00:00:30 =  121.9/s Avg:    94 Min:    17 Max:   139 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:52:00,019 INFO o.a.j.r.Summariser: summary =  10195 in 00:01:24 =  121.1/s Avg:    88 Min:     5 Max:   139 Err:     0 (0.00%)
+2026-12-10 11:52:30,042 INFO o.a.j.r.Summariser: summary +   3686 in 00:00:30 =  122.8/s Avg:    93 Min:    11 Max:   138 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:52:30,043 INFO o.a.j.r.Summariser: summary =  13881 in 00:01:54 =  121.5/s Avg:    89 Min:     5 Max:   139 Err:     0 (0.00%)
+2026-12-10 11:53:00,003 INFO o.a.j.r.Summariser: summary +   3679 in 00:00:30 =  122.8/s Avg:    93 Min:    16 Max:   133 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:53:00,003 INFO o.a.j.r.Summariser: summary =  17560 in 00:02:24 =  121.8/s Avg:    90 Min:     5 Max:   139 Err:     0 (0.00%)
+2026-12-10 11:53:30,004 INFO o.a.j.r.Summariser: summary +   3666 in 00:00:30 =  122.2/s Avg:    94 Min:    43 Max:   138 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:53:30,004 INFO o.a.j.r.Summariser: summary =  21226 in 00:02:54 =  121.9/s Avg:    91 Min:     5 Max:   139 Err:     0 (0.00%)
+2026-12-10 11:54:00,004 INFO o.a.j.r.Summariser: summary +   3669 in 00:00:30 =  122.3/s Avg:    93 Min:    24 Max:   142 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:54:00,004 INFO o.a.j.r.Summariser: summary =  24895 in 00:03:24 =  121.9/s Avg:    91 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:54:30,005 INFO o.a.j.r.Summariser: summary +   3653 in 00:00:30 =  121.8/s Avg:    94 Min:    12 Max:   137 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:54:30,006 INFO o.a.j.r.Summariser: summary =  28548 in 00:03:54 =  121.9/s Avg:    91 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:55:00,025 INFO o.a.j.r.Summariser: summary +   3666 in 00:00:30 =  122.1/s Avg:    94 Min:     9 Max:   139 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:55:00,026 INFO o.a.j.r.Summariser: summary =  32214 in 00:04:24 =  121.9/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:55:30,005 INFO o.a.j.r.Summariser: summary +   3685 in 00:00:30 =  122.9/s Avg:    93 Min:     8 Max:   139 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:55:30,005 INFO o.a.j.r.Summariser: summary =  35899 in 00:04:54 =  122.0/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:56:00,000 INFO o.a.j.r.Summariser: summary +   3676 in 00:00:30 =  122.6/s Avg:    93 Min:    14 Max:   135 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:56:00,000 INFO o.a.j.r.Summariser: summary =  39575 in 00:05:24 =  122.1/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:56:30,002 INFO o.a.j.r.Summariser: summary +   3687 in 00:00:30 =  122.9/s Avg:    93 Min:    15 Max:   140 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:56:30,002 INFO o.a.j.r.Summariser: summary =  43262 in 00:05:54 =  122.1/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:57:00,001 INFO o.a.j.r.Summariser: summary +   3688 in 00:00:30 =  122.9/s Avg:    93 Min:    11 Max:   137 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:57:00,001 INFO o.a.j.r.Summariser: summary =  46950 in 00:06:24 =  122.2/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:57:30,021 INFO o.a.j.r.Summariser: summary +   3685 in 00:00:30 =  122.8/s Avg:    93 Min:     7 Max:   139 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:57:30,021 INFO o.a.j.r.Summariser: summary =  50635 in 00:06:54 =  122.2/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:58:00,001 INFO o.a.j.r.Summariser: summary +   3687 in 00:00:30 =  123.0/s Avg:    93 Min:     9 Max:   137 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:58:00,001 INFO o.a.j.r.Summariser: summary =  54322 in 00:07:24 =  122.3/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:58:30,004 INFO o.a.j.r.Summariser: summary +   3687 in 00:00:30 =  122.9/s Avg:    93 Min:    22 Max:   140 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:58:30,004 INFO o.a.j.r.Summariser: summary =  58009 in 00:07:54 =  122.3/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:59:00,008 INFO o.a.j.r.Summariser: summary +   3687 in 00:00:30 =  122.9/s Avg:    93 Min:    14 Max:   139 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:59:00,008 INFO o.a.j.r.Summariser: summary =  61696 in 00:08:24 =  122.4/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 11:59:30,000 INFO o.a.j.r.Summariser: summary +   3688 in 00:00:30 =  123.0/s Avg:    93 Min:     7 Max:   141 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 11:59:30,000 INFO o.a.j.r.Summariser: summary =  65384 in 00:08:54 =  122.4/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 12:00:00,009 INFO o.a.j.r.Summariser: summary +   3682 in 00:00:30 =  122.7/s Avg:    93 Min:    11 Max:   142 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 12:00:00,009 INFO o.a.j.r.Summariser: summary =  69066 in 00:09:24 =  122.4/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 12:00:30,005 INFO o.a.j.r.Summariser: summary +   3671 in 00:00:30 =  122.4/s Avg:    93 Min:    31 Max:   136 Err:     0 (0.00%) Active: 15 Started: 15 Finished: 0
+2026-12-10 12:00:30,006 INFO o.a.j.r.Summariser: summary =  72737 in 00:09:54 =  122.4/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)
+2026-12-10 12:00:35,814 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-1
+2026-12-10 12:00:35,815 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-3
+2026-12-10 12:00:35,816 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-6
+2026-12-10 12:00:35,834 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-2
+2026-12-10 12:00:35,835 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-2
+2026-12-10 12:00:35,843 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-4
+2026-12-10 12:00:35,843 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-4
+2026-12-10 12:00:35,843 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-5
+2026-12-10 12:00:35,843 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-5
+2026-12-10 12:00:35,845 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-8
+2026-12-10 12:00:35,845 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-8
+2026-12-10 12:00:35,849 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-12
+2026-12-10 12:00:35,849 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-12
+2026-12-10 12:00:35,856 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-11
+2026-12-10 12:00:35,856 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-11
+2026-12-10 12:00:35,864 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-14
+2026-12-10 12:00:35,864 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-14
+2026-12-10 12:00:35,864 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-15
+2026-12-10 12:00:35,864 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-15
+2026-12-10 12:00:35,871 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-9
+2026-12-10 12:00:35,871 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-9
+2026-12-10 12:00:35,872 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-7
+2026-12-10 12:00:35,872 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-7
+2026-12-10 12:00:35,873 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-10
+2026-12-10 12:00:35,873 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-10
+2026-12-10 12:00:35,873 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Soak 15 Threads 1-13
+2026-12-10 12:00:35,873 INFO o.a.j.t.JMeterThread: Thread finished: Soak 15 Threads 1-13
+2026-12-10 12:00:35,874 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-10 12:00:35,874 INFO o.a.j.r.Summariser: summary +    727 in 00:00:06 =  123.9/s Avg:    93 Min:    12 Max:   136 Err:     0 (0.00%) Active: 0 Started: 15 Finished: 15
+2026-12-10 12:00:35,874 INFO o.a.j.r.Summariser: summary =  73464 in 00:10:00 =  122.4/s Avg:    92 Min:     5 Max:   142 Err:     0 (0.00%)

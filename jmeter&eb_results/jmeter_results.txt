@@ -1,0 +1,117 @@
+\
+=== 2. ENERGIBRIDGE CSV HEADERS ===\
+Delta,Time,CPU_FREQUENCY_0,CPU_FREQUENCY_1,CPU_FREQUENCY_10,CPU_FREQUENCY_11,CPU_FREQUENCY_12,CPU_FREQUENCY_13,CPU_FREQUENCY_14,CPU_FREQUENCY_2,CPU_FREQUENCY_3,CPU_FREQUENCY_4,CPU_FREQUENCY_5,CPU_FREQUENCY_6,CPU_FREQUENCY_7,CPU_FREQUENCY_8,CPU_FREQUENCY_9,CPU_TEMP_0,CPU_TEMP_1,CPU_USAGE_0,CPU_USAGE_1,CPU_USAGE_10,CPU_USAGE_11,CPU_USAGE_12,CPU_USAGE_13,CPU_USAGE_14,CPU_USAGE_2,CPU_USAGE_3,CPU_USAGE_4,CPU_USAGE_5,CPU_USAGE_6,CPU_USAGE_7,CPU_USAGE_8,CPU_USAGE_9,SYSTEM_POWER (Watts),TOTAL_MEMORY,TOTAL_SWAP,USED_MEMORY,USED_SWAP\
+\
+=== 3. FULL DISPERSION, DURATION, THROUGHPUT, SENSORS & RAW RUNS ===\
+\
+[load_baseline] (n=10)\
+  Duration (med): 9.97 s | Idle: 59.06 J over 10.13 s (5.82 W) | Scaled Idle: 58.13 J\
+  Total Energy: Med=124.26 J | Mean=125.39 J | SD=5.13 J | Min-Max=121.25-139.19 J\
+  Incremental Energy (med): 66.13 J | Total J/ok_req: 0.12426 J | Inc J/ok_req: 0.06613 J\
+  Power (Avg/Peak): 12.20/23.60 W | OK/Err: 10000/0 | Lat (Avg/p95): 3.8/5.0 ms | Tput: 205.85 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=26470.8 MB | CPU Avg=nan% | Max Temp=44.1C\
+  Raw Run Energies (J): [139.19, 124.13, 126.88, 125.19, 124.34, 124.67, 121.76, 121.25, 124.19, 122.31]\
+\
+[load_upstream] (n=10)\
+  Duration (med): 9.98 s | Idle: 59.38 J over 10.15 s (5.84 W) | Scaled Idle: 58.36 J\
+  Total Energy: Med=123.98 J | Mean=126.55 J | SD=7.55 J | Min-Max=121.42-147.10 J\
+  Incremental Energy (med): 65.62 J | Total J/ok_req: 0.12398 J | Inc J/ok_req: 0.06562 J\
+  Power (Avg/Peak): 12.16/28.84 W | OK/Err: 10000/0 | Lat (Avg/p95): 3.8/5.0 ms | Tput: 205.97 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=26255.4 MB | CPU Avg=nan% | Max Temp=40.2C\
+  Raw Run Energies (J): [147.1, 124.35, 122.89, 121.42, 123.6, 122.49, 122.13, 126.9, 127.13, 127.51]\
+\
+[pop_load_baseline] (n=10)\
+  Duration (med): 9.98 s | Idle: 62.06 J over 10.13 s (6.12 W) | Scaled Idle: 61.14 J\
+  Total Energy: Med=155.91 J | Mean=157.07 J | SD=6.86 J | Min-Max=149.30-174.10 J\
+  Incremental Energy (med): 94.77 J | Total J/ok_req: 0.15591 J | Inc J/ok_req: 0.09477 J\
+  Power (Avg/Peak): 15.20/26.37 W | OK/Err: 10000/0 | Lat (Avg/p95): 8.5/11.0 ms | Tput: 191.33 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20183.0 MB | CPU Avg=nan% | Max Temp=48.8C\
+  Raw Run Energies (J): [174.1, 149.91, 158.94, 155.62, 155.0, 159.75, 156.2, 155.18, 156.72, 149.3]\
+\
+[pop_load_thumbnail] (n=10)\
+  Duration (med): 9.97 s | Idle: 58.79 J over 9.96 s (5.89 W) | Scaled Idle: 58.84 J\
+  Total Energy: Med=165.91 J | Mean=170.60 J | SD=12.65 J | Min-Max=163.27-204.57 J\
+  Incremental Energy (med): 107.07 J | Total J/ok_req: 0.16591 J | Inc J/ok_req: 0.10707 J\
+  Power (Avg/Peak): 16.11/29.98 W | OK/Err: 10000/0 | Lat (Avg/p95): 16.7/27.0 ms | Tput: 163.36 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=21463.2 MB | CPU Avg=nan% | Max Temp=47.3C\
+  Raw Run Energies (J): [204.57, 166.69, 177.67, 164.69, 164.51, 168.89, 163.27, 165.12, 163.58, 166.97]\
+\
+[pop_load_upstream] (n=10)\
+  Duration (med): 9.97 s | Idle: 67.13 J over 10.15 s (6.60 W) | Scaled Idle: 65.95 J\
+  Total Energy: Med=158.93 J | Mean=161.39 J | SD=8.69 J | Min-Max=156.56-185.30 J\
+  Incremental Energy (med): 92.98 J | Total J/ok_req: 0.15893 J | Inc J/ok_req: 0.09298 J\
+  Power (Avg/Peak): 15.44/26.58 W | OK/Err: 10000/0 | Lat (Avg/p95): 8.5/11.0 ms | Tput: 191.57 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=19823.5 MB | CPU Avg=nan% | Max Temp=45.9C\
+  Raw Run Energies (J): [185.3, 158.71, 159.14, 156.76, 156.87, 160.77, 159.71, 156.56, 156.58, 163.54]\
+\
+[pop_soak_baseline] (n=1)\
+  Duration (med): 602.97 s | Idle: 67.75 J over 10.16 s (6.65 W) | Scaled Idle: 4019.90 J\
+  Total Energy: Med=15564.48 J | Mean=15564.48 J | SD=0.00 J | Min-Max=15564.48-15564.48 J\
+  Incremental Energy (med): 11544.58 J | Total J/ok_req: 0.21182 J | Inc J/ok_req: 0.15711 J\
+  Power (Avg/Peak): 25.80/29.17 W | OK/Err: 73480/0 | Lat (Avg/p95): 92.8/113.0 ms | Tput: 122.47 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20715.6 MB | CPU Avg=nan% | Max Temp=70.1C\
+  Raw Run Energies (J): [15564.48]\
+\
+[pop_soak_thumbnail] (n=1)\
+  Duration (med): 602.95 s | Idle: 62.10 J over 9.96 s (6.24 W) | Scaled Idle: 3758.90 J\
+  Total Energy: Med=15130.11 J | Mean=15130.11 J | SD=0.00 J | Min-Max=15130.11-15130.11 J\
+  Incremental Energy (med): 11371.21 J | Total J/ok_req: 0.22863 J | Inc J/ok_req: 0.17183 J\
+  Power (Avg/Peak): 25.08/26.97 W | OK/Err: 66178/0 | Lat (Avg/p95): 106.2/127.0 ms | Tput: 110.30 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=21765.2 MB | CPU Avg=nan% | Max Temp=69.5C\
+  Raw Run Energies (J): [15130.11]\
+\
+[pop_soak_upstream] (n=1)\
+  Duration (med): 602.88 s | Idle: 67.91 J over 10.15 s (6.68 W) | Scaled Idle: 4032.80 J\
+  Total Energy: Med=15584.72 J | Mean=15584.72 J | SD=0.00 J | Min-Max=15584.72-15584.72 J\
+  Incremental Energy (med): 11551.92 J | Total J/ok_req: 0.21214 J | Inc J/ok_req: 0.15725 J\
+  Power (Avg/Peak): 25.84/28.73 W | OK/Err: 73464/0 | Lat (Avg/p95): 92.9/114.0 ms | Tput: 122.44 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20490.5 MB | CPU Avg=nan% | Max Temp=71.1C\
+  Raw Run Energies (J): [15584.72]\
+\
+[pop_spike_baseline] (n=3)\
+  Duration (med): 41.91 s | Idle: 63.19 J over 10.17 s (6.20 W) | Scaled Idle: 260.36 J\
+  Total Energy: Med=828.05 J | Mean=829.86 J | SD=4.31 J | Min-Max=826.76-834.79 J\
+  Incremental Energy (med): 567.68 J | Total J/ok_req: 0.18504 J | Inc J/ok_req: 0.12686 J\
+  Power (Avg/Peak): 19.64/27.84 W | OK/Err: 13425/0 | Lat (Avg/p95): 378.9/1500.0 ms | Tput: 112.49 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20376.3 MB | CPU Avg=nan% | Max Temp=57.9C\
+  Raw Run Energies (J): [826.76, 828.05, 834.79]\
+\
+[pop_spike_thumbnail] (n=3)\
+  Duration (med): 41.90 s | Idle: 59.69 J over 10.14 s (5.88 W) | Scaled Idle: 246.75 J\
+  Total Energy: Med=854.10 J | Mean=846.61 J | SD=13.02 J | Min-Max=831.58-854.16 J\
+  Incremental Energy (med): 607.35 J | Total J/ok_req: 0.18541 J | Inc J/ok_req: 0.13184 J\
+  Power (Avg/Peak): 20.26/27.10 W | OK/Err: 13820/0 | Lat (Avg/p95): 367.6/1644.0 ms | Tput: 115.18 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=21535.1 MB | CPU Avg=nan% | Max Temp=57.7C\
+  Raw Run Energies (J): [854.1, 854.16, 831.58]\
+\
+[pop_spike_upstream] (n=3)\
+  Duration (med): 41.95 s | Idle: 68.39 J over 10.15 s (6.72 W) | Scaled Idle: 282.57 J\
+  Total Energy: Med=838.14 J | Mean=839.10 J | SD=2.57 J | Min-Max=837.16-842.01 J\
+  Incremental Energy (med): 555.57 J | Total J/ok_req: 0.18728 J | Inc J/ok_req: 0.12414 J\
+  Power (Avg/Peak): 19.87/28.12 W | OK/Err: 13426/0 | Lat (Avg/p95): 378.2/1501.0 ms | Tput: 112.08 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20066.9 MB | CPU Avg=nan% | Max Temp=56.3C\
+  Raw Run Energies (J): [837.16, 842.01, 838.14]\
+\
+[pop_stress_baseline] (n=3)\
+  Duration (med): 31.92 s | Idle: 63.40 J over 10.15 s (6.24 W) | Scaled Idle: 199.43 J\
+  Total Energy: Med=807.65 J | Mean=805.71 J | SD=9.56 J | Min-Max=795.33-814.16 J\
+  Incremental Energy (med): 608.22 J | Total J/ok_req: 0.23257 J | Inc J/ok_req: 0.17514 J\
+  Power (Avg/Peak): 25.20/27.28 W | OK/Err: 10418/0 | Lat (Avg/p95): 1101.7/1477.0 ms | Tput: 112.95 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20385.2 MB | CPU Avg=nan% | Max Temp=59.6C\
+  Raw Run Energies (J): [795.33, 814.16, 807.65]\
+\
+[pop_stress_thumbnail] (n=3)\
+  Duration (med): 31.92 s | Idle: 61.07 J over 10.11 s (6.04 W) | Scaled Idle: 192.80 J\
+  Total Energy: Med=771.45 J | Mean=778.27 J | SD=13.77 J | Min-Max=769.24-794.13 J\
+  Incremental Energy (med): 578.66 J | Total J/ok_req: 0.23527 J | Inc J/ok_req: 0.17647 J\
+  Power (Avg/Peak): 23.99/26.61 W | OK/Err: 9837/0 | Lat (Avg/p95): 1210.9/1627.0 ms | Tput: 102.63 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=21512.4 MB | CPU Avg=nan% | Max Temp=57.2C\
+  Raw Run Energies (J): [769.24, 794.13, 771.45]\
+\
+[pop_stress_upstream] (n=3)\
+  Duration (med): 31.90 s | Idle: 68.66 J over 10.16 s (6.75 W) | Scaled Idle: 215.62 J\
+  Total Energy: Med=814.81 J | Mean=814.98 J | SD=6.16 J | Min-Max=808.91-821.22 J\
+  Incremental Energy (med): 599.19 J | Total J/ok_req: 0.23470 J | Inc J/ok_req: 0.17259 J\
+  Power (Avg/Peak): 25.42/28.75 W | OK/Err: 10415/0 | Lat (Avg/p95): 1099.9/1477.0 ms | Tput: 113.16 req/s\
+  Sensors: Max Swap=0 B | Max Used Mem=20175.8 MB | CPU Avg=nan% | Max Temp=56.8C\
+  Raw Run Energies (J): [814.81, 808.91, 821.22]\
