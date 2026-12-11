@@ -1,8 +1,6 @@
 \section{Analisi economica}
 Come attestato dal file \textit{LICENSE} presente nella repository ufficiale del progetto, il codice sorgente dell'applicazione web è rilasciato sotto licenza \textbf{BSD-3-Clause} (\textit{Modified BSD License}), con titolarità del copyright attribuita alla \textit{Django Girls Foundation} e ai singoli contributors. Questa scelta risulta pienamente coerente con l'ecosistema tecnologico di riferimento, in quanto lo stesso framework \textit{Django} adotta la medesima licenza.
 
-\newpage
-
 \subsection{Dettaglio sulla licenza BSD-3-Clause}
 La \textbf{BSD-3-Clause} appartiene alla categoria delle licenze open-source \textit{permissive} (non \textit{copyleft}): essa autorizza chiunque a utilizzare, copiare, modificare e ridistribuire il software, sia in formato sorgente sia in formato binario compilato, per finalità tanto no-profit quanto commerciali, senza imporre l'obbligo di rilasciare eventuali opere derivate sotto la stessa licenza. Affinché tali diritti siano esercitabili legittimamente, la licenza stabilisce esclusivamente tre condizioni vincolanti:
 \begin{enumerate}
@@ -18,14 +16,18 @@ Copyright (c) Django Girls Foundation and individual contributors.
 All rights reserved.
 Redistribution and use in source and binary forms, with or without modification,
 are permitted provided that the following conditions are met:
+
     1. Redistributions of source code must retain the above copyright notice,
        this list of conditions and the following disclaimer.
+
     2. Redistributions in binary form must reproduce the above copyright
        notice, this list of conditions and the following disclaimer in the
        documentation and/or other materials provided with the distribution.
+
     3. Neither the name of Django nor the names of its contributors may be used
        to endorse or promote products derived from this software without
        specific prior written permission.
+
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
 ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
 WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
@@ -52,10 +54,10 @@ Il pacchetto \textit{Pygments} (versione \textit{2.21.0}), libreria standard in 
 \paragraph{Giustificazione di audit registrata su FOSSA (originale):}
 \textit{"False positive: The official declared license of Pygments is BSD-2-Clause. The flagged license matches are detected exclusively within static sample/test files under \textit{tests/examplefiles/} (used to test syntax highlighting across various languages) and are not part of the executable library code or distributed under those terms."}
 
+\newpage
+
 \paragraph{Traduzione in italiano della giustificazione di audit:}
 \textit{"Falso positivo: la licenza ufficiale dichiarata di Pygments è BSD-2-Clause. Le corrispondenze di licenza segnalate sono state rilevate esclusivamente all'interno di file statici di esempio/test nella directory \textit{tests/examplefiles/} (utilizzati per testare l'evidenziazione della sintassi su vari linguaggi) e non fanno parte del codice eseguibile della libreria né sono distribuiti secondo tali termini."}
-
-\newpage
 
 \subsubsection{Analisi del pacchetto \textit{easydict} (v. 1.10)}
 Il pacchetto \textit{easydict} (versione \textit{1.10}), una leggera libreria di utilità in Python che consente di accedere ai valori dei dizionari come attributi di oggetti (semplificando la gestione delle configurazioni e delle strutture dati annidate), è integrato come dipendenza diretta tramite \textit{Pip} e presenta complessivamente \textbf{3 segnalazioni} (\textit{Flagged}): una relativa a \textit{GPL-3.0-only} e due relative a \textit{LGPL-3.0-only}. L'ispezione manuale dei file sorgente e dei metadati di pacchetto (\textit{setup.py} e \textit{README.rst}) ha permesso di distinguere le segnalazioni in due casistiche distinte:
@@ -74,10 +76,10 @@ Il pacchetto \textit{easydict} (versione \textit{1.10}), una leggera libreria di
 \paragraph{Giustificazione di audit per \textit{LGPL-3.0-only} registrata su FOSSA (originale):}
 \textit{"Policy exception (LGPL-3.0 compliance): easydict is legitimately licensed under LGPL-3.0-only as declared in \textit{setup.py}. In this open-source Python application, it is imported dynamically at runtime as an unmodified external dependency via pip, which does not trigger copyleft obligations on the main codebase, and proper license/attribution notices are preserved."}
 
+\newpage
+
 \paragraph{Traduzione in italiano della giustificazione per \textit{LGPL-3.0-only}:}
 \textit{"Eccezione di policy (conformità LGPL-3.0): easydict è legittimamente rilasciato sotto licenza LGPL-3.0-only come dichiarato in \textit{setup.py}. In questa applicazione Python open-source, la libreria viene importata dinamicamente a runtime come dipendenza esterna non modificata tramite pip, il che non attiva obblighi di copyleft sul codice sorgente principale, preservando gli opportuni avvisi di licenza e attribuzione."}
-
-\newpage
 
 \subsubsection{Analisi del pacchetto \textit{virtualenv} (v. 21.7.13)}
 Il pacchetto \textit{virtualenv} (versione \textit{21.7.13}), strumento standard dell'ecosistema Python dedicato alla creazione e gestione di ambienti virtuali isolati per l'installazione controllata delle dipendenze, è integrato come dipendenza diretta tramite \textit{Pip} e presenta complessivamente \textbf{3 segnalazioni} (\textit{Flagged}): una relativa a \textit{LGPL-3.0-or-later}, una a \textit{LGPL-3.0-only} e una a \textit{MPL-2.0}. L'ispezione manuale dei file sorgente ha permesso di ricondurre tutte e tre le segnalazioni a pacchetti pre-impacchettati interni (\textit{embedded wheels}) destinati esclusivamente all'inizializzazione degli ambienti virtuali:
@@ -94,10 +96,10 @@ Il pacchetto \textit{virtualenv} (versione \textit{21.7.13}), strumento standard
 \paragraph{Traduzione in italiano della giustificazione per \textit{LGPL-3.0-or-later} e \textit{LGPL-3.0-only}:}
 \textit{"Eccezione di policy (wheel di utilità interno): la licenza ufficiale dichiarata di virtualenv è MIT. La corrispondenza LGPL-3.0-or-later proviene da un pacchetto wheel interno di setuptools (src/virtualenv/seed/wheels/embed/setuptools/\_vendor/autocommand) incluso esclusivamente per la creazione di ambienti virtuali Python isolati, e non viene importato né eseguito dal runtime dell'applicazione."}
 
+\newpage
+
 \paragraph{Giustificazione di audit per \textit{MPL-2.0} registrata su FOSSA (originale):}
 \textit{"Policy exception (vendored tooling wheel): The official declared license of virtualenv is MIT. The MPL-2.0 match comes from an embedded wheel inside src/virtualenv/seed/wheels/embed/ used strictly for provisioning virtual environments; under MPL-2.0 file-level copyleft, unmodified external files do not affect the main codebase."}
-
-\newpage
 
 \paragraph{Traduzione in italiano della giustificazione per \textit{MPL-2.0}:}
 \textit{"Eccezione di policy (wheel di utilità interno): la licenza ufficiale dichiarata di virtualenv è MIT. La corrispondenza MPL-2.0 proviene da un pacchetto wheel interno collocato in src/virtualenv/seed/wheels/embed/ utilizzato esclusivamente per il provisioning degli ambienti virtuali; in base al copyleft a livello di singolo file della MPL-2.0, i file esterni non modificati non influenzano il codice sorgente principale."}
@@ -161,10 +163,11 @@ L'ispezione manuale dei metadati di pacchetto (\textit{setup.py}) e delle modali
     \item \textbf{Esito del triage:} poiché la \textit{MPL-2.0} esercita un regime di \textit{file-level copyleft} strettamente confinato ai singoli file coperti da tale licenza e la libreria viene importata senza alcuna modifica tramite \textit{Pip}, non si generano obblighi di reciprocità sul codice sorgente dell'applicazione ospitante; preservando gli avvisi di licenza richiesti, la segnalazione è stata chiusa con stato \textit{Ignored} come eccezione di policy documentata.
 \end{itemize}
 
+\newpage
+
 \paragraph{Giustificazione di audit per \textit{MPL-2.0} registrata su FOSSA (originale):}
 \textit{"Policy exception (MPL-2.0 compliance): certifi is legitimately licensed under MPL-2.0 as declared in setup.py. It provides Mozilla's root CA certificate bundle (*.pem) and is imported unmodified as an external dependency via pip. Under MPL-2.0 file-level copyleft, unmodified external files impose no copyleft obligations on the main application codebase, and required license notices are preserved."}
 
-\newpage
 \paragraph{Traduzione in italiano della giustificazione per \textit{MPL-2.0}:}
 \textit{"Eccezione di policy (conformità MPL-2.0): certifi è legittimamente rilasciato sotto licenza MPL-2.0 come dichiarato in setup.py. Fornisce il bundle di certificati radice CA di Mozilla (*.pem) e viene importato senza modifiche come dipendenza esterna tramite pip. In base al copyleft a livello di singolo file della MPL-2.0, i file esterni non modificati non impongono alcun obbligo di copyleft sul codice sorgente principale dell'applicazione, e gli avvisi di licenza richiesti sono preservati."}
 
@@ -186,7 +189,6 @@ Il pacchetto \textit{future} (versione \textit{0.18.3}), libreria di compatibili
 Il pacchetto \textit{httplib2} (versione \textit{0.32.0}), libreria client HTTP completa per Python con supporto integrato per caching, autenticazione e gestione delle connessioni persistenti, è integrato come dipendenza diretta tramite \textit{Pip} e presenta \textbf{1 segnalazione} (\textit{Flagged}) relativa alla licenza \textit{GPL-2.0-only}. L'ispezione manuale del file rilevato ha dimostrato che anche in questo caso la segnalazione costituisce un \textbf{falso positivo}:
 \begin{itemize}
     \item \textbf{Licenza ufficiale della libreria:} il pacchetto \textit{httplib2} è rilasciato ufficialmente sotto la licenza permissiva \textbf{MIT}, pienamente compatibile con la licenza \textbf{BSD-3-Clause} del repository principale;
-    \newpage
     \item \textbf{Origine della segnalazione \textit{GPL-2.0-only}:} il rilevamento interessa esclusivamente un file JavaScript statico appartenente alla documentazione HTML (\textit{doc/html/\_static/interface.js}), completamente estraneo al runtime Python della libreria e distribuito esplicitamente in doppia licenza (\textit{"Dual licensed under the MIT (MIT-LICENSE.txt) and GPL (GPL-LICENSE.txt) licenses"});
     \item \textbf{Esito del triage:} trattandosi di una risorsa statica di documentazione esclusa dal codice eseguito e comunque coperta dal ramo permissivo \textbf{MIT} della doppia licenza, la segnalazione è stata chiusa con stato \textit{Ignored}.
 \end{itemize}

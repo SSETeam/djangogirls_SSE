@@ -152,6 +152,7 @@
 \newcommand{\@docdate}{\today}
 \newcommand{\@projectname}{Project Name}
 \newcommand{\@logofile}{}
+\newcommand{\@repourl}{}
 
 % Gerarchia Organizzativa (5 livelli tutti opzionali)
 \newcommand{\@organization}{}
@@ -166,6 +167,7 @@
 \newcommand{\docdate}[1]{\renewcommand{\@docdate}{#1}}
 \newcommand{\projectname}[1]{\renewcommand{\@projectname}{#1}}
 \newcommand{\logofile}[1]{\renewcommand{\@logofile}{#1}}
+\newcommand{\repourl}[1]{\renewcommand{\@repourl}{#1}}
 
 \newcommand{\organization}[1]{\renewcommand{\@organization}{#1}}
 \newcommand{\suborganization}[1]{\renewcommand{\@suborganization}{#1}}
@@ -251,12 +253,16 @@
             
             \vspace*{\fill}
             
-            % 3. PIEDINO: LINEA A TUTTA LARGHEZZA + Versione e Data
+            % 3. PIEDINO: LINEA A TUTTA LARGHEZZA + Versione, Data e Repository
             {\color{rulegray}\rule{\linewidth}{0.8pt}}
             \par\vspace{8pt}
             {\footnotesize\color{mutedgray}Versione\ }\textbf{\footnotesize\color{secondarycolor}\@docversion}%
             {\footnotesize\color{rulegray}\hspace{12pt}$\vert$\hspace{12pt}}%
-            {\footnotesize\color{mutedgray}\@docdate}
+            {\footnotesize\color{mutedgray}\@docdate}%
+            \if\relax\detokenize\expandafter{\@repourl}\relax\else
+                {\footnotesize\color{rulegray}\hspace{12pt}$\vert$\hspace{12pt}}%
+                {\footnotesize\color{mutedgray}Repository:\ }{\footnotesize\expandafter\url\expandafter{\@repourl}}%
+            \fi
             
         \end{minipage}
     \end{titlepage}

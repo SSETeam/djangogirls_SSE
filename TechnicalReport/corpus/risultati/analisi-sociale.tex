@@ -35,14 +35,14 @@
                     \item $NumberReleaseAuthors = 1$ (\textit{results\_0.csv}, riga 57) in \textit{output\_default/DjangoGirls/djangogirls/results/metrics/releases\_0.csv}: solo una delle 10 release ha autori registrati (riga 11), confermando che le release dipendono da una sola figura.
                 \end{itemize}
 
+                \newpage
+
                 \paragraph{2. Radio Silence $RS$:} come metrica di valutazione si è scelta la \textit{scarsità di interazione} calcolata sulla base della densità media delle tre reti di interazione (PR, issue, combinata), con i seguenti valori estratti da \textit{results\_0.csv}:
                 \begin{itemize}
                     \item $PRs\_Density\ (\Delta PR) = 0.04341736694677871$ (riga 64);
                     \item $Issues\_Density\ (\Delta I) = 0.037209302325581395$ (riga 115);
                     \item $issuesAndPrsCentrality\_Density\ (\Delta C) = 0.03164594967873657$ (riga 166).
                 \end{itemize}
-
-\newpage
 
                 La formula applicata è stata:
                 \[
@@ -77,8 +77,6 @@
                     \item \textit{anna.warzecha@gmail.com}: 273 commit (riga 27).
                 \end{itemize}
 
-\newpage
-
                 La formula applicata è stata:
                 \[
                 \textit{iscore}(PD) = \frac{565 + 484 + 273}{3006} = \frac{1322}{3006} = 0.4397870924817033
@@ -112,7 +110,6 @@
                 \]
                 Questo indica che l'eventuale componente critica si manifesta come negatività diffusa nel sentiment piuttosto che come tossicità esplicita rilevata dal classificatore dedicato.
 
-                \newpage
                 \subsection{Riproducibilità}
                 \begin{pyverbatim}
 d_commit = 0.1296918767507003     # results_0.csv riga 35
@@ -144,3 +141,4 @@ for s, v in sorted(sigma.items(), key=lambda x: -x[1]):
                 \end{pyverbatim}
                 \subsection{Conclusioni}
                     Il quadro che emerge è quello di un progetto longevo con una comunità numerosa ma strutturalmente concentrata: poche persone possiedono alta centralità, coprono circa il 44\% dei commit e dominano le reti di PR e issue. La comunicazione mostra segni di tensione e di scarsità: circa il 20,3\% di commenti negativi nelle PR, in media meno di 2 commenti per PR e 30 interazioni senza alcun partecipante tra PR e issue. Il componente tossico è presente a livello di sentiment negativo, pur con tossicità classificata pari a 0.
+\newpage

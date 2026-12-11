@@ -5,12 +5,19 @@
     \PackageError{dockitex-revision-history}{Questo plugin richiede la classe dockitex}{Carica \documentclass{dockitex} prima di questo plugin.}
 }
 
+\RequirePackage{longtable}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+
 \newenvironment{revisionhistory}{%
     \par\vspace{6pt}
     \setlength{\parskip}{0pt}
     \renewcommand{\arraystretch}{1.35}
     \arrayrulecolor{rulegray}
-    \tabularx{\textwidth}{c c X c}
+    \setlength{\LTleft}{0pt}
+    \setlength{\LTright}{0pt}
+    \begin{longtable}{c c >{\raggedright\arraybackslash}p{0.52\textwidth} c}
+    % --- Intestazione prima pagina ---
     \toprule
     \rowcolor{lightbg}
     \textbf{\color{secondarycolor}Data} &
@@ -18,8 +25,24 @@
     \textbf{\color{secondarycolor}Descrizione} &
     \textbf{\color{secondarycolor}Autore} \\
     \midrule
+    \endfirsthead
+    % --- Intestazione pagine successive ---
+    \toprule
+    \rowcolor{lightbg}
+    \textbf{\color{secondarycolor}Data} &
+    \textbf{\color{secondarycolor}Versione} &
+    \textbf{\color{secondarycolor}Descrizione} &
+    \textbf{\color{secondarycolor}Autore} \\
+    \midrule
+    \endhead
+    % --- Piè di pagina intermedio ---
+    \midrule
+    \multicolumn{4}{r}{\footnotesize\color{mutedgray}\textit{Continua nella pagina successiva...}} \\
+    \endfoot
+    % --- Chiusura finale ---
+    \bottomrule
+    \endlastfoot
 }{%
-    \crcr\bottomrule
-    \endtabularx
+    \end{longtable}
     \par\vspace{12pt}
 }
