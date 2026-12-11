@@ -1,118 +1,118 @@
 \babel@toc {italian}{}\relax 
 \babel@toc {italian}{}\relax 
-\contentsline {chapter}{\numberline {1}Introduzione}{5}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Descrizione generale}{5}{section.1.1}%
-\contentsline {section}{\numberline {1.2}Ambito e funzionalità}{5}{section.1.2}%
-\contentsline {subsection}{\numberline {1.2.1}Funzionalità lato utente}{5}{subsection.1.2.1}%
-\contentsline {subsection}{\numberline {1.2.2}Funzionalità lato amministratore}{6}{subsection.1.2.2}%
-\contentsline {section}{\numberline {1.3}Panoramica tecnica}{6}{section.1.3}%
-\contentsline {subsection}{\numberline {1.3.1}Architettura dell'applicazione e struttura del codice}{6}{subsection.1.3.1}%
-\contentsline {subsection}{\numberline {1.3.2}Persistenza dei dati, localizzazione e servizi esterni}{7}{subsection.1.3.2}%
-\contentsline {subsection}{\numberline {1.3.3}Infrastruttura e deploy}{7}{subsection.1.3.3}%
-\contentsline {section}{\numberline {1.4}Motivazioni}{7}{section.1.4}%
-\contentsline {paragraph}{Rilevanza del caso di studio e dimensione sociale:}{7}{paragraph*.3}%
-\contentsline {paragraph}{Criticità ambientali e prestazionali:}{7}{paragraph*.4}%
-\contentsline {paragraph}{Problemi di stabilità e compatibilità cross-browser:}{7}{paragraph*.5}%
-\contentsline {paragraph}{Allineamento con l'Agenda 2030 delle Nazioni Unite:}{7}{paragraph*.6}%
-\contentsline {paragraph}{Sintesi e validazione olistica della metodologia.}{8}{paragraph*.7}%
-\contentsline {section}{\numberline {1.5}Obiettivi}{8}{section.1.5}%
-\contentsline {chapter}{\numberline {2}Fasi di analisi ed enhancement}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Ambienti di analisi e metodologia operativa}{9}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Descrizione dei tools}{11}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Descrizione delle fasi}{13}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Analisi tecnico-ambientale}{13}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}Analisi sociale}{13}{subsection.2.3.2}%
-\contentsline {subsubsection}{\numberline {2.3.2.1}Misurazione}{14}{subsubsection.2.3.2.1}%
-\contentsline {paragraph}{Intensity Score $iscore(s)$:}{14}{paragraph*.8}%
-\contentsline {subsection}{\numberline {2.3.3}Analisi economica}{14}{subsection.2.3.3}%
-\contentsline {chapter}{\numberline {3}Risultati}{15}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Analisi tecnico-ambientale}{15}{section.3.1}%
-\contentsline {subsection}{\numberline {3.1.1}Analisi statica e debito tecnico-ambientale (Creedengo/SonarQube)}{15}{subsection.3.1.1}%
-\contentsline {subsubsection}{\numberline {3.1.1.1}Metodologia di scansione e metriche di qualità}{15}{subsubsection.3.1.1.1}%
-\contentsline {subsubsection}{\numberline {3.1.1.2}Rilevamento degli anti-pattern energetici su \textit {upstream (empty)}}{15}{subsubsection.3.1.1.2}%
-\contentsline {subsection}{\numberline {3.1.2}Interventi di ottimizzazione e refactoring sul ramo \textit {baseline}}{15}{subsection.3.1.2}%
-\contentsline {subsubsection}{\numberline {3.1.2.1}Risoluzione degli anti-pattern energetici lato backend}{15}{subsubsection.3.1.2.1}%
-\contentsline {subsubsection}{\numberline {3.1.2.2}Snellimento del peso delle event cards}{16}{subsubsection.3.1.2.2}%
-\contentsline {subsection}{\numberline {3.1.3}Valutazione dell'impronta ambientale lato client (EcoIndex)}{16}{subsection.3.1.3}%
-\contentsline {subsubsection}{\numberline {3.1.3.1}Configurazione sperimentale e metriche analizzate (DOM, peso, richieste)}{16}{subsubsection.3.1.3.1}%
-\contentsline {subsubsection}{\numberline {3.1.3.2}Analisi comparativa dei risultati su \textit {Home}}{17}{subsubsection.3.1.3.2}%
-\contentsline {subsubsection}{\numberline {3.1.3.3}Analisi comparativa dei risultati su \textit {Events}}{19}{subsubsection.3.1.3.3}%
-\contentsline {subsection}{\numberline {3.1.4}Analisi prestazionale ed energetica sotto carico di sistema (JMeter ed EnergiBridge)}{21}{subsection.3.1.4}%
-\contentsline {subsubsection}{\numberline {3.1.4.1}Definizione dei piani di test (\textit {workload}) e strumentazione energetica}{21}{subsubsection.3.1.4.1}%
-\contentsline {paragraph}{Piani di test (Apache JMeter):}{21}{paragraph*.9}%
-\contentsline {paragraph}{Strumentazione energetica (EnergiBridge v0.0.7):}{22}{paragraph*.10}%
-\contentsline {subsubsection}{\numberline {3.1.4.2}Risultati sperimentali in condizioni isolate: \textit {upstream (empty)} vs \textit {baseline (empty)}}{22}{subsubsection.3.1.4.2}%
-\contentsline {paragraph}{Prestazioni e stabilità (JMeter):}{22}{paragraph*.11}%
-\contentsline {paragraph}{Consumo energetico e ripetibilità (EnergiBridge):}{22}{paragraph*.14}%
-\contentsline {subsubsection}{\numberline {3.1.4.3}Risultati sperimentali sotto carico equiparato: \textit {upstream (populated)} vs \textit {baseline (populated)} vs \textit {thumbnail (populated)}}{25}{subsubsection.3.1.4.3}%
-\contentsline {paragraph}{Throughput, latenza e affidabilità (JMeter):}{25}{paragraph*.16}%
-\contentsline {paragraph}{Efficienza energetica e profilo temporale di potenza (EnergiBridge):}{25}{paragraph*.19}%
-\contentsline {subsection}{\numberline {3.1.5}Analisi energetica granulare a livello di codice (Microbenchmarking)}{28}{subsection.3.1.5}%
-\contentsline {subsubsection}{\numberline {3.1.5.1}Selezione delle componenti critiche e configurazione dei benchmark}{28}{subsubsection.3.1.5.1}%
-\contentsline {subsubsection}{\numberline {3.1.5.2}Confronto prestazionale ed energetico nelle configurazioni \textit {empty}}{28}{subsubsection.3.1.5.2}%
-\contentsline {subsubsection}{\numberline {3.1.5.3}Confronto prestazionale ed energetico nelle configurazioni \textit {populated}}{28}{subsubsection.3.1.5.3}%
-\contentsline {section}{\numberline {3.2}Analisi sociale}{29}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Panoramica del repository}{29}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Ranking degli smells rilevati}{29}{subsection.3.2.2}%
-\contentsline {paragraph}{1. Truck Factor $TF$:}{30}{paragraph*.23}%
-\contentsline {paragraph}{2. Radio Silence $RS$:}{30}{paragraph*.24}%
-\contentsline {paragraph}{3. Organizational Silo $OS$:}{31}{paragraph*.25}%
-\contentsline {paragraph}{4. Sharing Villainy $SV$:}{31}{paragraph*.26}%
-\contentsline {paragraph}{5. Prima Donna $PD$:}{31}{paragraph*.27}%
-\contentsline {paragraph}{6. Organizational Skirmish $OSK$:}{32}{paragraph*.28}%
-\contentsline {paragraph}{7. Toxic Communication $TC$:}{32}{paragraph*.29}%
-\contentsline {subsection}{\numberline {3.2.3}Riproducibilità}{33}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Conclusioni}{33}{subsection.3.2.4}%
-\contentsline {section}{\numberline {3.3}Analisi economica}{33}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Dettaglio sulla licenza BSD-3-Clause}{34}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Panoramica sulle issues sulle licenze rilevate da FOSSA}{35}{subsection.3.3.2}%
-\contentsline {subsubsection}{\numberline {3.3.2.1}Analisi del pacchetto \textit {Pygments} (v. 2.21.0)}{35}{subsubsection.3.3.2.1}%
-\contentsline {paragraph}{Giustificazione di audit registrata su FOSSA (originale):}{35}{paragraph*.30}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione di audit:}{35}{paragraph*.31}%
-\contentsline {subsubsection}{\numberline {3.3.2.2}Analisi del pacchetto \textit {easydict} (v. 1.10)}{36}{subsubsection.3.3.2.2}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-3.0-only} registrata su FOSSA (originale):}{36}{paragraph*.32}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-3.0-only}:}{36}{paragraph*.33}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {LGPL-3.0-only} registrata su FOSSA (originale):}{36}{paragraph*.34}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {LGPL-3.0-only}:}{36}{paragraph*.35}%
-\contentsline {subsubsection}{\numberline {3.3.2.3}Analisi del pacchetto \textit {virtualenv} (v. 21.7.13)}{37}{subsubsection.3.3.2.3}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {LGPL-3.0-or-later} e \textit {LGPL-3.0-only} registrata su FOSSA (originale):}{37}{paragraph*.36}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {LGPL-3.0-or-later} e \textit {LGPL-3.0-only}:}{37}{paragraph*.37}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {MPL-2.0} registrata su FOSSA (originale):}{37}{paragraph*.38}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {MPL-2.0}:}{38}{paragraph*.39}%
-\contentsline {subsubsection}{\numberline {3.3.2.4}Analisi del pacchetto \textit {lxml} (v. 6.1.3)}{38}{subsubsection.3.3.2.4}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-2.0-only} e \textit {GPL-2.0-or-later} registrata su FOSSA (originale):}{38}{paragraph*.40}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-2.0-only} e \textit {GPL-2.0-or-later}:}{38}{paragraph*.41}%
-\contentsline {subsubsection}{\numberline {3.3.2.5}Analisi del pacchetto \textit {pillow} (v. 13.0.0)}{38}{subsubsection.3.3.2.5}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {BitstreamVera} registrata su FOSSA (originale):}{39}{paragraph*.42}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {BitstreamVera}:}{39}{paragraph*.43}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-3.0-only} registrata su FOSSA (originale):}{39}{paragraph*.44}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-3.0-only}:}{39}{paragraph*.45}%
-\contentsline {subsubsection}{\numberline {3.3.2.6}Analisi del pacchetto \textit {botocore} (v. 1.29.85)}{39}{subsubsection.3.3.2.6}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {MPL-2.0} registrata su FOSSA (originale):}{40}{paragraph*.46}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {MPL-2.0}:}{40}{paragraph*.47}%
-\contentsline {subsubsection}{\numberline {3.3.2.7}Analisi del pacchetto \textit {certifi} (v. 2026.10.18)}{40}{subsubsection.3.3.2.7}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {MPL-2.0} registrata su FOSSA (originale):}{40}{paragraph*.48}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {MPL-2.0}:}{41}{paragraph*.49}%
-\contentsline {subsubsection}{\numberline {3.3.2.8}Analisi del pacchetto \textit {future} (v. 0.18.3)}{41}{subsubsection.3.3.2.8}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-2.0-only} registrata su FOSSA (originale):}{41}{paragraph*.50}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-2.0-only}:}{41}{paragraph*.51}%
-\contentsline {subsubsection}{\numberline {3.3.2.9}Analisi del pacchetto \textit {httplib2} (v. 0.32.0)}{41}{subsubsection.3.3.2.9}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-2.0-only} registrata su FOSSA (originale):}{42}{paragraph*.52}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-2.0-only}:}{42}{paragraph*.53}%
-\contentsline {subsubsection}{\numberline {3.3.2.10}Analisi del pacchetto \textit {psycopg2-binary} (v. 2.9.13)}{42}{subsubsection.3.3.2.10}%
-\contentsline {paragraph}{Giustificazione di audit per \textit {lgpl-3.0-plus WITH openssl-exception-lgpl-3.0-plus} registrata su FOSSA (originale):}{43}{paragraph*.54}%
-\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {lgpl-3.0-plus WITH openssl-exception-lgpl-3.0-plus}:}{43}{paragraph*.55}%
-\contentsline {chapter}{\numberline {4}Conclusioni}{44}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Bilancio della sostenibilità tecnico-ambientale}{44}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Architettura della soluzione proposta e sviluppi futuri}{44}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Quadro sinottico dei guadagni prestazionali ed ecologici}{44}{subsection.4.1.2}%
-\contentsline {subsection}{\numberline {4.1.3}Limitazioni sperimentali e minacce alla validità dei risultati}{44}{subsection.4.1.3}%
-\contentsline {section}{\numberline {4.2}Valutazione della sostenibilità sociale}{44}{section.4.2}%
-\contentsline {subsection}{\numberline {4.2.1}Dinamiche comunitarie, governance e mitigazione dei community smell}{44}{subsection.4.2.1}%
-\contentsline {section}{\numberline {4.3}Sostenibilità economica e conformità legale}{45}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Interoperabilità delle licenze open-source e gestione della supply chain}{45}{subsection.4.3.1}%
-\contentsline {section}{\numberline {4.4}Bilancio dell'esperienza e riflessioni critiche}{45}{section.4.4}%
-\contentsline {paragraph}{AMV:}{45}{paragraph*.56}%
-\contentsline {paragraph}{PADL:}{45}{paragraph*.57}%
-\contentsline {paragraph}{NH:}{46}{paragraph*.58}%
-\contentsline {subsection}{\numberline {4.4.1}Trade-offs}{46}{subsection.4.4.1}%
+\contentsline {chapter}{\numberline {1}Introduzione}{6}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Descrizione generale}{6}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Ambito e funzionalità}{6}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Funzionalità lato utente}{6}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Funzionalità lato amministratore}{7}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Panoramica tecnica}{7}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Architettura dell'applicazione e struttura del codice}{7}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Persistenza dei dati, localizzazione e servizi esterni}{8}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Infrastruttura e deploy}{8}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4}Motivazioni}{8}{section.1.4}%
+\contentsline {paragraph}{Rilevanza del caso di studio e dimensione sociale:}{8}{paragraph*.3}%
+\contentsline {paragraph}{Criticità ambientali e prestazionali:}{8}{paragraph*.4}%
+\contentsline {paragraph}{Problemi di stabilità e compatibilità cross-browser:}{8}{paragraph*.5}%
+\contentsline {paragraph}{Allineamento con l'Agenda 2030 delle Nazioni Unite:}{8}{paragraph*.6}%
+\contentsline {paragraph}{Sintesi e validazione olistica della metodologia.}{9}{paragraph*.7}%
+\contentsline {section}{\numberline {1.5}Obiettivi}{9}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Fasi di analisi ed enhancement}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Ambienti di analisi e metodologia operativa}{10}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Descrizione dei tools}{12}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Descrizione delle fasi}{14}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Analisi tecnico-ambientale}{14}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Analisi sociale}{14}{subsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.2.1}Misurazione}{15}{subsubsection.2.3.2.1}%
+\contentsline {paragraph}{Intensity Score $iscore(s)$:}{15}{paragraph*.8}%
+\contentsline {subsection}{\numberline {2.3.3}Analisi economica}{15}{subsection.2.3.3}%
+\contentsline {chapter}{\numberline {3}Risultati}{16}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Analisi tecnico-ambientale}{16}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Analisi statica e debito tecnico-ambientale (Creedengo/SonarQube)}{16}{subsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.1.1}Metodologia di scansione e metriche di qualità}{16}{subsubsection.3.1.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.1.2}Rilevamento degli anti-pattern energetici su \textit {upstream (empty)}}{16}{subsubsection.3.1.1.2}%
+\contentsline {subsection}{\numberline {3.1.2}Interventi di ottimizzazione e refactoring sul ramo \textit {baseline}}{16}{subsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.2.1}Risoluzione degli anti-pattern energetici lato backend}{16}{subsubsection.3.1.2.1}%
+\contentsline {subsubsection}{\numberline {3.1.2.2}Snellimento del peso delle event cards}{17}{subsubsection.3.1.2.2}%
+\contentsline {subsection}{\numberline {3.1.3}Valutazione dell'impronta ambientale lato client (EcoIndex)}{17}{subsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.3.1}Configurazione sperimentale e metriche analizzate (DOM, peso, richieste)}{17}{subsubsection.3.1.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.3.2}Analisi comparativa dei risultati su \textit {Home}}{18}{subsubsection.3.1.3.2}%
+\contentsline {subsubsection}{\numberline {3.1.3.3}Analisi comparativa dei risultati su \textit {Events}}{20}{subsubsection.3.1.3.3}%
+\contentsline {subsection}{\numberline {3.1.4}Analisi prestazionale ed energetica sotto carico di sistema (JMeter ed EnergiBridge)}{22}{subsection.3.1.4}%
+\contentsline {subsubsection}{\numberline {3.1.4.1}Definizione dei piani di test (\textit {workload}) e strumentazione energetica}{22}{subsubsection.3.1.4.1}%
+\contentsline {paragraph}{Piani di test (Apache JMeter):}{22}{paragraph*.9}%
+\contentsline {paragraph}{Strumentazione energetica (EnergiBridge v0.0.7):}{23}{paragraph*.10}%
+\contentsline {subsubsection}{\numberline {3.1.4.2}Risultati sperimentali in condizioni isolate: \textit {upstream (empty)} vs \textit {baseline (empty)}}{23}{subsubsection.3.1.4.2}%
+\contentsline {paragraph}{Prestazioni e stabilità (JMeter):}{23}{paragraph*.11}%
+\contentsline {paragraph}{Consumo energetico e ripetibilità (EnergiBridge):}{23}{paragraph*.14}%
+\contentsline {subsubsection}{\numberline {3.1.4.3}Risultati sperimentali sotto carico equiparato: \textit {upstream (populated)} vs \textit {baseline (populated)} vs \textit {thumbnail (populated)}}{26}{subsubsection.3.1.4.3}%
+\contentsline {paragraph}{Throughput, latenza e affidabilità (JMeter):}{26}{paragraph*.16}%
+\contentsline {paragraph}{Efficienza energetica e profilo temporale di potenza (EnergiBridge):}{26}{paragraph*.19}%
+\contentsline {subsection}{\numberline {3.1.5}Analisi energetica granulare a livello di codice (Microbenchmarking)}{29}{subsection.3.1.5}%
+\contentsline {subsubsection}{\numberline {3.1.5.1}Selezione delle componenti critiche e configurazione dei benchmark}{29}{subsubsection.3.1.5.1}%
+\contentsline {subsubsection}{\numberline {3.1.5.2}Confronto prestazionale ed energetico nelle configurazioni \textit {empty}}{29}{subsubsection.3.1.5.2}%
+\contentsline {subsubsection}{\numberline {3.1.5.3}Confronto prestazionale ed energetico nelle configurazioni \textit {populated}}{29}{subsubsection.3.1.5.3}%
+\contentsline {section}{\numberline {3.2}Analisi sociale}{30}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Panoramica del repository}{30}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Ranking degli smells rilevati}{30}{subsection.3.2.2}%
+\contentsline {paragraph}{1. Truck Factor $TF$:}{31}{paragraph*.23}%
+\contentsline {paragraph}{2. Radio Silence $RS$:}{31}{paragraph*.24}%
+\contentsline {paragraph}{3. Organizational Silo $OS$:}{32}{paragraph*.25}%
+\contentsline {paragraph}{4. Sharing Villainy $SV$:}{32}{paragraph*.26}%
+\contentsline {paragraph}{5. Prima Donna $PD$:}{32}{paragraph*.27}%
+\contentsline {paragraph}{6. Organizational Skirmish $OSK$:}{33}{paragraph*.28}%
+\contentsline {paragraph}{7. Toxic Communication $TC$:}{33}{paragraph*.29}%
+\contentsline {subsection}{\numberline {3.2.3}Riproducibilità}{34}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Conclusioni}{34}{subsection.3.2.4}%
+\contentsline {section}{\numberline {3.3}Analisi economica}{34}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Dettaglio sulla licenza BSD-3-Clause}{35}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Panoramica sulle issues sulle licenze rilevate da FOSSA}{36}{subsection.3.3.2}%
+\contentsline {subsubsection}{\numberline {3.3.2.1}Analisi del pacchetto \textit {Pygments} (v. 2.21.0)}{36}{subsubsection.3.3.2.1}%
+\contentsline {paragraph}{Giustificazione di audit registrata su FOSSA (originale):}{36}{paragraph*.30}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione di audit:}{36}{paragraph*.31}%
+\contentsline {subsubsection}{\numberline {3.3.2.2}Analisi del pacchetto \textit {easydict} (v. 1.10)}{37}{subsubsection.3.3.2.2}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-3.0-only} registrata su FOSSA (originale):}{37}{paragraph*.32}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-3.0-only}:}{37}{paragraph*.33}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {LGPL-3.0-only} registrata su FOSSA (originale):}{37}{paragraph*.34}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {LGPL-3.0-only}:}{37}{paragraph*.35}%
+\contentsline {subsubsection}{\numberline {3.3.2.3}Analisi del pacchetto \textit {virtualenv} (v. 21.7.13)}{38}{subsubsection.3.3.2.3}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {LGPL-3.0-or-later} e \textit {LGPL-3.0-only} registrata su FOSSA (originale):}{38}{paragraph*.36}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {LGPL-3.0-or-later} e \textit {LGPL-3.0-only}:}{38}{paragraph*.37}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {MPL-2.0} registrata su FOSSA (originale):}{38}{paragraph*.38}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {MPL-2.0}:}{39}{paragraph*.39}%
+\contentsline {subsubsection}{\numberline {3.3.2.4}Analisi del pacchetto \textit {lxml} (v. 6.1.3)}{39}{subsubsection.3.3.2.4}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-2.0-only} e \textit {GPL-2.0-or-later} registrata su FOSSA (originale):}{39}{paragraph*.40}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-2.0-only} e \textit {GPL-2.0-or-later}:}{39}{paragraph*.41}%
+\contentsline {subsubsection}{\numberline {3.3.2.5}Analisi del pacchetto \textit {pillow} (v. 13.0.0)}{39}{subsubsection.3.3.2.5}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {BitstreamVera} registrata su FOSSA (originale):}{40}{paragraph*.42}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {BitstreamVera}:}{40}{paragraph*.43}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-3.0-only} registrata su FOSSA (originale):}{40}{paragraph*.44}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-3.0-only}:}{40}{paragraph*.45}%
+\contentsline {subsubsection}{\numberline {3.3.2.6}Analisi del pacchetto \textit {botocore} (v. 1.29.85)}{40}{subsubsection.3.3.2.6}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {MPL-2.0} registrata su FOSSA (originale):}{41}{paragraph*.46}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {MPL-2.0}:}{41}{paragraph*.47}%
+\contentsline {subsubsection}{\numberline {3.3.2.7}Analisi del pacchetto \textit {certifi} (v. 2026.10.18)}{41}{subsubsection.3.3.2.7}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {MPL-2.0} registrata su FOSSA (originale):}{41}{paragraph*.48}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {MPL-2.0}:}{42}{paragraph*.49}%
+\contentsline {subsubsection}{\numberline {3.3.2.8}Analisi del pacchetto \textit {future} (v. 0.18.3)}{42}{subsubsection.3.3.2.8}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-2.0-only} registrata su FOSSA (originale):}{42}{paragraph*.50}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-2.0-only}:}{42}{paragraph*.51}%
+\contentsline {subsubsection}{\numberline {3.3.2.9}Analisi del pacchetto \textit {httplib2} (v. 0.32.0)}{42}{subsubsection.3.3.2.9}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {GPL-2.0-only} registrata su FOSSA (originale):}{43}{paragraph*.52}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {GPL-2.0-only}:}{43}{paragraph*.53}%
+\contentsline {subsubsection}{\numberline {3.3.2.10}Analisi del pacchetto \textit {psycopg2-binary} (v. 2.9.13)}{43}{subsubsection.3.3.2.10}%
+\contentsline {paragraph}{Giustificazione di audit per \textit {lgpl-3.0-plus WITH openssl-exception-lgpl-3.0-plus} registrata su FOSSA (originale):}{44}{paragraph*.54}%
+\contentsline {paragraph}{Traduzione in italiano della giustificazione per \textit {lgpl-3.0-plus WITH openssl-exception-lgpl-3.0-plus}:}{44}{paragraph*.55}%
+\contentsline {chapter}{\numberline {4}Conclusioni}{45}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Bilancio della sostenibilità tecnico-ambientale}{45}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Architettura della soluzione proposta e sviluppi futuri}{45}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Quadro sinottico dei guadagni prestazionali ed ecologici}{45}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Limitazioni sperimentali e minacce alla validità dei risultati}{45}{subsection.4.1.3}%
+\contentsline {section}{\numberline {4.2}Valutazione della sostenibilità sociale}{45}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Dinamiche comunitarie, governance e mitigazione dei community smell}{45}{subsection.4.2.1}%
+\contentsline {section}{\numberline {4.3}Sostenibilità economica e conformità legale}{46}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Interoperabilità delle licenze open-source e gestione della supply chain}{46}{subsection.4.3.1}%
+\contentsline {section}{\numberline {4.4}Bilancio dell'esperienza e riflessioni critiche}{46}{section.4.4}%
+\contentsline {paragraph}{AMV:}{46}{paragraph*.56}%
+\contentsline {paragraph}{PADL:}{46}{paragraph*.57}%
+\contentsline {paragraph}{NH:}{47}{paragraph*.58}%
+\contentsline {subsection}{\numberline {4.4.1}Trade-offs}{47}{subsection.4.4.1}%

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.8.30)  11 DEC 2026 01:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.8.30)  11 DEC 2026 01:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -789,7 +789,17 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 7--7
  []
 
 ) (./governance/revision-history.tex
-Overfull \hbox (30.0pt too wide) in paragraph at lines 13--13
+Underfull \hbox (badness 2837) in paragraph at lines 18--18
+[]|\T1/lmr/m/n/10.95 (+20) add(risultati/analisi-tecnico-ambientale/Analisi sta-ti-ca
+ []
+
+
+Underfull \hbox (badness 2012) in paragraph at lines 18--18
+\T1/lmr/m/n/10.95 (+20) e de-bi-to tecnico-ambientale (Cree-den-go/-So-nar-Qu-be),
+ []
+
+
+Overfull \hbox (30.0pt too wide) in paragraph at lines 18--18
 [] 
  []
 
@@ -799,6 +809,8 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 13--13
 
 
 ]
+
+[5]
 Capitolo 1.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <10> on input line 11.
@@ -806,30 +818,30 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <7> on input line 11.
 
 
-[5
+[6
 
 ]
 
-[6]
+[7]
 
-[7]) (./corpus/fasi-analisi.tex
+[8]) (./corpus/fasi-analisi.tex
 
-[8{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
+[9{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-rm.enc}]
 Capitolo 2.
 
 Overfull \hbox (3.29376pt too wide) in paragraph at lines 33--33
 []|\T1/lmr/bx/it/10 (-20) thumbnail|  
  []
 
-[9
+[10
 
 ]
 
-[10] [11] [12]
+[11] [12] [13]
 
-[13]) (./corpus/risultati/deliverable.tex
+[14]) (./corpus/risultati/deliverable.tex
 
-[14]
+[15]
 Capitolo 3.
 (./corpus/risultati/analisi-tecnico-ambientale.tex
 Underfull \hbox (badness 1629) in paragraph at lines 8--8
@@ -838,12 +850,12 @@ Underfull \hbox (badness 1629) in paragraph at lines 8--8
 
 
 
-[15
+[16
 
 ]
 
-[16]
-<graphs/home_ecoindex_cluster.png, id=444, 1112.958pt x 534.798pt>
+[17]
+<graphs/home_ecoindex_cluster.png, id=449, 1112.958pt x 534.798pt>
 File: graphs/home_ecoindex_cluster.png Graphic file (type png)
 <use graphs/home_ecoindex_cluster.png>
 Package pdftex.def Info: graphs/home_ecoindex_cluster.png  used on input line 56.
@@ -855,10 +867,10 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 56--57
 
 
 
-[17 <./graphs/home_ecoindex_cluster.png>]
+[18 <./graphs/home_ecoindex_cluster.png>]
 
-[18]
-<graphs/events_ecoindex_cluster.png, id=459, 1112.958pt x 534.798pt>
+[19]
+<graphs/events_ecoindex_cluster.png, id=464, 1112.958pt x 534.798pt>
 File: graphs/events_ecoindex_cluster.png Graphic file (type png)
 <use graphs/events_ecoindex_cluster.png>
 Package pdftex.def Info: graphs/events_ecoindex_cluster.png  used on input line 99.
@@ -870,53 +882,53 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 99--100
 
 
 
-[19 <./graphs/events_ecoindex_cluster.png>]
-
-[20]
+[20 <./graphs/events_ecoindex_cluster.png>]
 
 [21]
-<graphs/fig1_jmeter_throughput_empty.pdf, id=477, 606.8271pt x 295.8252pt>
+
+[22]
+<graphs/fig1_jmeter_throughput_empty.pdf, id=481, 606.8271pt x 295.8252pt>
 File: graphs/fig1_jmeter_throughput_empty.pdf Graphic file (type pdf)
 <use graphs/fig1_jmeter_throughput_empty.pdf>
 Package pdftex.def Info: graphs/fig1_jmeter_throughput_empty.pdf  used on input line 161.
 (pdftex.def)             Requested size: 424.05934pt x 206.72864pt.
-<graphs/fig2_jmeter_latency_empty.pdf, id=478, 606.58621pt x 295.8252pt>
+<graphs/fig2_jmeter_latency_empty.pdf, id=482, 606.58621pt x 295.8252pt>
 File: graphs/fig2_jmeter_latency_empty.pdf Graphic file (type pdf)
 <use graphs/fig2_jmeter_latency_empty.pdf>
 Package pdftex.def Info: graphs/fig2_jmeter_latency_empty.pdf  used on input line 167.
 (pdftex.def)             Requested size: 424.05934pt x 206.8144pt.
 
 
-[22]
+[23]
 
-[23 <./graphs/fig1_jmeter_throughput_empty.pdf> <./graphs/fig2_jmeter_latency_empty.pdf>]
-<graphs/fig3_energibridge_efficiency_empty.pdf, id=501, 823.6371pt x 315.09721pt>
+[24 <./graphs/fig1_jmeter_throughput_empty.pdf> <./graphs/fig2_jmeter_latency_empty.pdf>]
+<graphs/fig3_energibridge_efficiency_empty.pdf, id=505, 823.6371pt x 315.09721pt>
 File: graphs/fig3_energibridge_efficiency_empty.pdf Graphic file (type pdf)
 <use graphs/fig3_energibridge_efficiency_empty.pdf>
 Package pdftex.def Info: graphs/fig3_energibridge_efficiency_empty.pdf  used on input line 175.
 (pdftex.def)             Requested size: 424.05934pt x 162.23119pt.
 
 
-[24 <./graphs/fig3_energibridge_efficiency_empty.pdf>]
-<graphs/fig1_jmeter_throughput_populated.pdf, id=514, 606.8271pt x 295.8252pt>
+[25 <./graphs/fig3_energibridge_efficiency_empty.pdf>]
+<graphs/fig1_jmeter_throughput_populated.pdf, id=519, 606.8271pt x 295.8252pt>
 File: graphs/fig1_jmeter_throughput_populated.pdf Graphic file (type pdf)
 <use graphs/fig1_jmeter_throughput_populated.pdf>
 Package pdftex.def Info: graphs/fig1_jmeter_throughput_populated.pdf  used on input line 205.
 (pdftex.def)             Requested size: 424.05934pt x 206.72864pt.
-<graphs/fig2_jmeter_latency_populated.pdf, id=515, 606.58621pt x 295.8252pt>
+<graphs/fig2_jmeter_latency_populated.pdf, id=520, 606.58621pt x 295.8252pt>
 File: graphs/fig2_jmeter_latency_populated.pdf Graphic file (type pdf)
 <use graphs/fig2_jmeter_latency_populated.pdf>
 Package pdftex.def Info: graphs/fig2_jmeter_latency_populated.pdf  used on input line 211.
 (pdftex.def)             Requested size: 424.05934pt x 206.8144pt.
 
 
-[25 <./graphs/fig1_jmeter_throughput_populated.pdf>]
-<graphs/fig3_energibridge_efficiency_populated.pdf, id=529, 823.39621pt x 315.09721pt>
+[26 <./graphs/fig1_jmeter_throughput_populated.pdf>]
+<graphs/fig3_energibridge_efficiency_populated.pdf, id=533, 823.39621pt x 315.09721pt>
 File: graphs/fig3_energibridge_efficiency_populated.pdf Graphic file (type pdf)
 <use graphs/fig3_energibridge_efficiency_populated.pdf>
 Package pdftex.def Info: graphs/fig3_energibridge_efficiency_populated.pdf  used on input line 221.
 (pdftex.def)             Requested size: 424.05934pt x 162.27927pt.
-<graphs/fig4_energibridge_power_profile_baseline.pdf, id=530, 715.2321pt x 267.1581pt>
+<graphs/fig4_energibridge_power_profile_baseline.pdf, id=534, 715.2321pt x 267.1581pt>
 File: graphs/fig4_energibridge_power_profile_baseline.pdf Graphic file (type pdf)
 <use graphs/fig4_energibridge_power_profile_baseline.pdf>
 Package pdftex.def Info: graphs/fig4_energibridge_power_profile_baseline.pdf  used on input line 227.
@@ -930,23 +942,23 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `lmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-<graphs/fig4_energibridge_power_profile_thumbnail.pdf, id=531, 728.48161pt x 267.1581pt>
+<graphs/fig4_energibridge_power_profile_thumbnail.pdf, id=535, 728.48161pt x 267.1581pt>
 File: graphs/fig4_energibridge_power_profile_thumbnail.pdf Graphic file (type pdf)
 <use graphs/fig4_energibridge_power_profile_thumbnail.pdf>
 Package pdftex.def Info: graphs/fig4_energibridge_power_profile_thumbnail.pdf  used on input line 233.
 (pdftex.def)             Requested size: 424.05934pt x 155.51843pt.
 
 
-[26 <./graphs/fig2_jmeter_latency_populated.pdf> <./graphs/fig3_energibridge_efficiency_populated.pdf>]
+[27 <./graphs/fig2_jmeter_latency_populated.pdf> <./graphs/fig3_energibridge_efficiency_populated.pdf>]
 
-[27{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./graphs/fig4_energibridge_power_profile_baseline.pdf> <./graphs/fig4_energibridge_power_profile_thumbnail.pdf>]) (./corpus/risultati/analisi-sociale.tex
+[28{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-t1.enc} <./graphs/fig4_energibridge_power_profile_baseline.pdf> <./graphs/fig4_energibridge_power_profile_thumbnail.pdf>]) (./corpus/risultati/analisi-sociale.tex
 
-[28]
+[29]
 Underfull \hbox (badness 1910) in paragraph at lines 6--7
 []\T1/lmr/bx/n/10.95 (+20) output_default/DjangoGirls/djangogirls/results/metrics/*.csv\T1/lmr/m/n/10.95 (+20) : det-ta-glio del-le
  []
 
-<graphs/cs-ranking.png, id=569, 993.7125pt x 592.2125pt>
+<graphs/cs-ranking.png, id=573, 993.7125pt x 592.2125pt>
 File: graphs/cs-ranking.png Graphic file (type png)
 <use graphs/cs-ranking.png>
 Package pdftex.def Info: graphs/cs-ranking.png  used on input line 26.
@@ -958,7 +970,7 @@ Overfull \hbox (30.0pt too wide) in paragraph at lines 25--27
 
 
 
-[29]
+[30]
 Underfull \hbox (badness 1264) in paragraph at lines 28--29
 [] []\T1/lmr/bx/n/10.95 (+20) 1. Truck Fac-tor $\OML/lmm/m/it/10.95 TF$\T1/lmr/bx/n/10.95 (+20) :[] \T1/lmr/m/n/10.95 (+20) per la mi-su-ra-zio-ne è sta-to scel-to il va-lo-re \T1/lmr/m/it/10.95 (+20) Bu-sFac-tor-Num-
  []
@@ -975,7 +987,7 @@ Underfull \hbox (badness 1694) in paragraph at lines 35--36
 
 
 
-[30 <./graphs/cs-ranking.png (PNG copy)>]
+[31 <./graphs/cs-ranking.png (PNG copy)>]
 Underfull \hbox (badness 3312) in paragraph at lines 63--64
 [] []\T1/lmr/bx/n/10.95 (+20) 4. Sha-ring Vil-lai-ny $\OML/lmm/m/it/10.95 SV$\T1/lmr/bx/n/10.95 (+20) :[] \T1/lmr/m/n/10.95 (+20) co-me me-tri-ca di va-lu-ta-zio-ne è sta-ta scel-ta la \T1/lmr/m/it/10.95 (+20) cen-
  []
@@ -1002,14 +1014,14 @@ Underfull \hbox (badness 3758) in paragraph at lines 73--75
 
 
 
-[31]
+[32]
 Underfull \hbox (badness 10000) in paragraph at lines 89--90
 []$\OML/lmm/m/it/10.95 commitCentrality[]NumberHighCentralityAuthors \OT1/lmr/m/n/10.95 (+20) = 2$ \T1/lmr/m/n/10.95 (+20) (ri-ga 39) e
  []
 
 
 
-[32] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
+[33] (/usr/share/texlive/texmf-dist/tex/latex/listings/lstlang1.sty
 File: lstlang1.sty 2024/09/23 1.10c listings language file
 )
 
@@ -1034,9 +1046,7 @@ LaTeX Font Warning: Font shape `T1/lmtt/bx/n' undefined
 
 ) (./corpus/risultati/analisi-economica.tex
 
-[33{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
-
-[34]
+[34{/usr/share/texmf/fonts/enc/dvips/lm/lm-ts1.enc}]
 
 [35]
 
@@ -1052,19 +1062,21 @@ LaTeX Font Warning: Font shape `T1/lmtt/bx/n' undefined
 
 [41]
 
-[42])) (./corpus/conclusioni.tex
+[42]
 
-[43]
+[43])) (./corpus/conclusioni.tex
+
+[44]
 Capitolo 4.
 
 
-[44
+[45
 
 ]
 
-[45]))
+[46]))
 
-[46] (./main.aux)
+[47] (./main.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1077,18 +1089,18 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 71827C87AED82B18803ED1FD741D3A84;19198.
  ) 
 Here is how much of TeX's memory you used:
- 20324 strings out of 473197
- 327381 string characters out of 5718605
+ 20325 strings out of 473197
+ 327388 string characters out of 5718605
  1067922 words of memory out of 5000000
  42509 multiletter control sequences out of 15000+600000
  689677 words of font info for 329 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  84i,15n,93p,1888b,1653s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx12.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/public/lm/lmbxi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi10.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi8.pfb></usr/share/texmf/fonts/type1/public/lm/lmmi9.pfb></usr/share/texmf/fonts/type1/public/lm/lmr10.pfb></usr/share/texmf/fonts/type1/public/lm/lmr8.pfb></usr/share/texmf/fonts/type1/public/lm/lmr9.pfb></usr/share/texmf/fonts/type1/public/lm/lmri10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/zapfding/uzdr.pfb>
-Output written on main.pdf (46 pages, 3676175 bytes).
+Output written on main.pdf (47 pages, 3677619 bytes).
 PDF statistics:
- 893 PDF objects out of 1000 (max. 8388607)
- 764 compressed objects within 8 object streams
- 243 named destinations out of 1000 (max. 500000)
+ 897 PDF objects out of 1000 (max. 8388607)
+ 767 compressed objects within 8 object streams
+ 244 named destinations out of 1000 (max. 500000)
  62557 words of extra memory for PDF output out of 74296 (max. 10000000)
 
