@@ -11,28 +11,19 @@
             Ispezione dell'impatto ambientale lato client (\textit{EcoIndex}) e analisi dei \textit{community smell} nel repository GitHub (\textit{csDetector}). \\
             \midrule
 
-            \textit{upstream (empty)} & 
+            \textit{upstream} & 
             Repository originale GitHub (\textit{DjangoGirls/djangogirls}) eseguita in ambiente locale controllato con database PostgreSQL vuoto. Costituisce il riferimento sperimentale isolato, privo di dati e modifiche del team, per misurazioni riproducibili a carico minimo. & 
-            \textit{EcoIndex}, analisi statica e debito tecnico-ambientale (\textit{Creedengo/SonarQube}), misurazioni prestazionali ed energetiche in ambiente controllato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
+            \textit{EcoIndex}, analisi statica e debito tecnico-ambientale (\textit{Creedengo/SonarQube}), misurazioni prestazionali ed energetiche in ambiente controllato (\textit{JMeter}, \textit{EnergiBridge}, \textit{pyperf}). \\
             \midrule
 
-            \textit{upstream (deploy)} & 
-            Repository originale GitHub (\textit{DjangoGirls/djangogirls}) eseguita in ambiente locale con database popolato e numero di richieste equiparato all'istanza \textit{public}, così da riprodurre fedelmente il carico reale prima degli interventi di ottimizzazione. & 
-            \textit{EcoIndex}, misurazioni prestazionali ed energetiche sotto carico equiparato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
-            \midrule
-
-            \textit{baseline (empty)} & 
+            \textit{baseline} & 
             Branch di lavoro del team su cui vengono integrati refactoring, correzioni agli anti-pattern energetici, ottimizzazioni del codice e miglioramenti di accessibilità, eseguito in condizioni controllate con database vuoto. & 
-            \textit{EcoIndex}, analisi statica (\textit{Creedengo/SonarQube}), audit di conformità delle licenze (\textit{FOSSA}), misurazioni prestazionali ed energetiche (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
+            \textit{EcoIndex}, analisi statica (\textit{Creedengo/SonarQube}), audit di conformità delle licenze (\textit{FOSSA}), misurazioni prestazionali ed energetiche (\textit{JMeter}, \textit{EnergiBridge}, \textit{pyperf}). \\
             \midrule
 
-            \textit{baseline (deploy)} & 
-            Branch di lavoro del team con le ottimizzazioni integrate, eseguito in ambiente locale con database popolato e numero di richieste equiparato a \textit{public} e \textit{upstream (deploy)} per validare oggettivamente i miglioramenti in condizioni realistiche. & 
-            \textit{EcoIndex}, misurazioni prestazionali ed energetiche sotto carico equiparato (\textit{JMeter}, \textit{EnergiBridge}, \textit{JMH}). \\
-
-            \textit{thumbnail} & 
-            Da compilare & 
-            Da compilare. \\
+            \textit{deploy} & 
+            Branch  wrapper per il deploy e l'inserimento di dati sintetici nel database allo scopo di simulare il carico dell'istanza in produzione (generando un' istanza di baseline e upstream detta ``populated''). & 
+            \textit{EcoIndex}, misurazioni prestazionali ed energetiche sotto carico equiparato (\textit{JMeter}, \textit{EnergiBridge}, \textit{pyperf}). \\
         \end{branchsuite}
 
     \newpage
@@ -49,9 +40,9 @@
                 {È una metodologia e uno strumento di valutazione dell'impronta ambientale dei siti e delle applicazioni web sviluppato dal collettivo GreenIT.fr. Il tool analizza il comportamento lato client di una pagina web valutando tre parametri tecnici fondamentali che determinano l'impatto ecologico lato utente e rete: la complessità del DOM (numero totale di elementi HTML), il peso complessivo dei dati trasferiti (in kilobyte) e il numero di richieste HTTP effettuate verso il server o servizi esterni, sintetizzando tali metriche in un punteggio da 0 a 100 (accompagnato da una classe di merito da A a G) e in una stima delle emissioni di gas serra e del consumo d'acqua associati.}
                 {Viene utilizzato per ispezionare sia le pagine del sito reale \textit{public} raggiungibili online sia le corrispondenti viste servite dai rami locali \textit{upstream} e \textit{baseline}, al fine di individuare risorse pesanti, asset non ottimizzati o chiamate superflue a servizi di terze parti.}
 
-            \toolrow{JMH (Java Micro\-benchmark Harness)}
-                {È un framework avanzato progettato per la costruzione, l'esecuzione e l'analisi di micro-benchmark ad altissima precisione. Lo strumento gestisce in modo rigoroso le fasi di riscaldamento dell'ambiente di esecuzione (\textit{warm-up}), le iterazioni di misurazione e l'isolamento dei processi, neutralizzando le interferenze dovute alle ottimizzazioni dinamiche a runtime, alla gestione della memoria e al rumore di sistema per fornire metriche affidabili su tempi di esecuzione, latenza e throughput di singole porzioni di codice.}
-                {Viene utilizzato per isolare e sottoporre a stress computazionale specifici componenti algoritmici e routine critiche dell'ecosistema di test, consentendo di confrontare le prestazioni pure tra \textit{upstream} e \textit{baseline} senza le variabili introdotte dalla rete o dal database.}
+            \toolrow{pyperf}
+                {È un toolkit dell'ecosistema Python progettato per la scrittura, l'esecuzione e l'analisi di micro-benchmark affidabili. Lo strumento calibra automaticamente il numero di iterazioni per rispettare un tempo di misurazione prefissato, distribuisce il carico su più processi \textit{worker} indipendenti e gestisce esplicitamente le fasi di \textit{warm-up}, riducendo il rumore di sistema e le interferenze dovute a garbage collection, ottimizzazioni dinamiche e variabilità dell'ambiente di esecuzione. I risultati vengono persistiti in formato JSON insieme ai metadati della macchina e delle run, e l'analisi statistica integrata fornisce medie, deviazioni standard, mediane e percentili delle misurazioni.}
+                {Viene utilizzato per sottoporre a stress computazionale singole porzioni di codice e routine critiche, verificando la significatività statistica delle differenze di prestazioni tra baseline e le modifiche proposte, così da valutare in dettaglio i tradeoff computazionali.}
 
             \toolrow{Energi\-Bridge}
                 {È un tool di profilazione energetica a livello hardware e di sistema operativo progettato per misurare il consumo elettrico effettivo dei processi software. Agendo come un wrapper attorno all'esecuzione di programmi o suite di test, lo strumento interroga in tempo reale i contatori energetici integrati nei processori moderni e nei sensori di sistema, restituendo il consumo energetico complessivo espresso in Joule oltre ai dati granulari sull'utilizzo di CPU e memoria.}
@@ -78,7 +69,8 @@
             \begin{itemize}
                 \item Esecuzione dell'analisi statica tramite \textbf{Creedengo/SonarQube} sulle configurazioni \textit{upstream (empty)} e \textit{baseline (empty)} per quantificare il debito tecnico e gli anti-pattern energetici nel codice Django.
                 \item Valutazione dell'impatto ambientale delle pagine web lato client attraverso \textbf{EcoIndex} su tutte e cinque le configurazioni sperimentali (\textit{public}, \textit{upstream (empty)}, \textit{upstream (deploy)}, \textit{baseline (empty)} e \textit{baseline (deploy)}), analizzando complessità del DOM, peso dei trasferimenti e richieste HTTP.
-                \item La definizione ed esecuzione di workload simulati con \textbf{JMeter} e micro-benchmark con \textbf{JMH} sugli ambienti locali \textit{upstream} e \textit{baseline} in entrambe le varianti (\textit{empty} e \textit{deploy}), monitorando parallelamente il consumo energetico reale (in Joule) tramite \textbf{EnergiBridge}.
+                \item La definizione ed esecuzione di workload simulati con \textbf{JMeter} sugli ambienti locali \textit{upstream} e \textit{baseline} in entrambe le varianti (\textit{empty} e \textit{deploy}), monitorando parallelamente il consumo energetico reale (in Joule) tramite \textbf{EnergiBridge}.
+                \item L'analisi dei tradeoff prestazionali delle modifiche proposte tramite \textbf{pyperf} (micro-benchmark)
                 \item L'implementazione e il push sul branch \textit{baseline} degli interventi di ottimizzazione, seguiti dalla misurazione differenziale rispetto a \textit{upstream} sia in condizioni isolate (\textit{empty}) sia sotto carico equiparato a \textit{public} (\textit{deploy}).
             \end{itemize}
 

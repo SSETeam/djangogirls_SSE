@@ -1,0 +1,22 @@
+# Output di compilazione LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.idx
+*.nav
+*.snm
+*.vrb
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+/main.pdf
+
+# Cache Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/

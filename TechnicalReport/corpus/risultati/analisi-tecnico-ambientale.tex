@@ -258,7 +258,42 @@
                 thumbnail & 15.130,11 J & 11.371,21 J & 0,17183 J & 25,08 / 26,97 W & 66.178 (0,00\%) & 106,2 / 127,0 ms \\
             \end{metricstable7}
 
-    \subsection{Analisi energetica granulare a livello di codice (Microbenchmarking)}
-        \subsubsection{Selezione delle componenti critiche e configurazione dei benchmark}
-        \subsubsection{Confronto prestazionale ed energetico nelle configurazioni \textit{empty}}
-        \subsubsection{Confronto prestazionale ed energetico nelle configurazioni \textit{populated}}
+    \ \subsection{Analisi computazionale granulare delle modifiche proposte (pyperf)}
+        \subsubsection{Selezione delle componenti critiche}
+        Come già anticipato tra le ottimizzazioni, il collo di bottiglia principale nelle pagine analizzate è certamente creato dalle \textbf{event cards}: in totale assenza di limitazioni formali sulla risoluzione delle immagini di sfondo caricate o di meccanismi automatizzati di ridimensionamento, le immagini sono sempre memorizzate ed inviate ai client a dimensioni intere, per poi essere ridimensionate alle dimensioni della card in fase di rendering. Si sceglie quindi di confrontare il costo computazionale di invocare la libreria \textbf{easy-thumbnails} su ogni card, che ridimensiona e comprime l'immagine \textit{on-demand} alla prima richiesta e carica la versione ridimensionata ad ogni caricamento successivo, rispetto al caricare l'immagine a piena risoluzione. I risultati ottenuti sono stati comparati al peso dell'immagine compressa ottenuta, valore che influenza direttamente il peso della pagina computato da EcoIndex, allo scopo di valutare il trade-off progettuale ottenuto.
+
+        \subsubsection{Configurazione del benchmark}
+        Il test è stato eseguito tramite pyperf su una macchina di prova (con CPU \textit{Intel(R) Core(TM) i3-2328M @ 2.20GHz}), considerando come sfondo della card un'immagine sintetica in formato JPG con risoluzione e dimensioni comparabili ad immagini reali presenti nell'ambiente di produzione (859 KB, $3091\times2048$ pixels).
+        Dopo aver lanciato il comando di tuning del sistema, sono stati utilizzati 20 processi worker computando 5 letture per processo con un warmup di 2 letture. Date le basse capacità computazionali della macchina su cui il benchmark è stato lanciato, sono stati concessi 2 secondi come tempo minimo di esecuzione.
+
+        \subsubsection{Scenari analizzati}
+
+        Ogni scenario accumula 450 valori. Di seguito il significato di ciascuno scenario:
+
+        \begin{description}
+            \item[\textbf{raw\_url}] costo di \texttt{event.photo.url} nel template corrente: la proprietà \texttt{FieldFile.url} chiama \texttt{storage.url(name)} a ogni accesso, quindi questo è il costo che il template attuale addebita all'applicazione per ogni card.
+            \item[\textbf{raw\_read\_bytes}] lettura dell'intero JPEG originale dallo storage: è quanto paga il processo applicativo per ogni richiesta quando è l'app stessa a servire il file media (server di sviluppo con \texttt{DEBUG=True}, vista \texttt{static()} di \texttt{djangogirls/urls.py}).
+            Non conoscendo completamente il funzionamento dell'ambiente di produzione, è impossibile determinare come sia servito \texttt{/uploads/}, quindi questo processo potrebbe uscire dal processo applicativo e diventare puro traffico di rete.
+            \item[\textbf{card\_raw}] render del template \texttt{includes/\_event.html} per un evento con il template corrente: misura il costo reale per card nella pagina \texttt{/en/events} allo stato attuale.
+            \item[\textbf{thumb\_warm}] chiamata a \texttt{get\_thumbnailer(photo).get\_thumbnail(\{'size': (356, 210), 'crop': True\})} con la miniatura già generata, cioè il percorso di cache hit (lookup nel DB + \texttt{storage.exists} + url).
+            \item[\textbf{card\_thumb\_warm}] render della variante di card con il tag \texttt{thumbnail} (\texttt{\{\% thumbnail event.photo '356x210' crop as im \%\}}) a cache calda: è il costo per card nella pagina con il nuovo template dopo la prima generazione della miniatura.
+            \item[\textbf{thumb\_cold}] stessa chiamata a \texttt{get\_thumbnail}, ma con la cache delle miniature azzerata prima di ogni iterazione (pulizia non cronometrata, gestita con \texttt{bench\_time\_func} di pyperf): è il costo del primo accesso, cioè decodifica PIL dell'originale 3091x2048 + \texttt{scale\_and\_crop} + codifica JPEG + scrittura su storage + righe nel DB.
+        \end{description}
+
+        \setmetricswidthvii{0.18\textwidth}
+        \begin{metricstable7}{Scenario}{Media}{IC 95\%}{IC \% media}{Mediana}{Min}{Max}
+            \textbf{raw\_url}           & 24.47 $\mu$s  & $\pm$0.17 $\mu$s  & 0.69\% & 24.56 $\mu$s  & 22.82 $\mu$s  & 39.16 $\mu$s \\
+            \textbf{raw\_read\_bytes}   & 172.03 $\mu$s & $\pm$3.27 $\mu$s  & 1.90\% & 162.40 $\mu$s & 135.55 $\mu$s & 321.86 $\mu$s \\
+            \textbf{card\_raw}          & 219.32 $\mu$s & $\pm$2.90 $\mu$s  & 1.32\% & 213.16 $\mu$s & 191.17 $\mu$s & 335.28 $\mu$s \\
+            \textbf{thumb\_warm}        & 246.68 $\mu$s & $\pm$2.88 $\mu$s  & 1.17\% & 241.80 $\mu$s & 216.41 $\mu$s & 361.94 $\mu$s \\
+            \textbf{card\_thumb\_warm}  & 375.96 $\mu$s & $\pm$5.55 $\mu$s  & 1.48\% & 366.01 $\mu$s & 329.11 $\mu$s & 611.85 $\mu$s \\
+            \textbf{thumb\_cold}        & 205.10 ms     & $\pm$1.24 ms      & 0.60\% & 204.91 ms     & 183.76 ms     & 310.04 ms \\
+        \end{metricstable7}
+        
+        \subsubsection{Confronto prestazionale ed energetico tra stato attuale e soluzione proposta}
+        \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/pyperf_server-i3-20261209-161721.png}
+                \caption{Confronto tra \textit{baseline} e la soluzione proposta in merito all'influenza sulla page size e sul consumo della CPU.}
+            \end{figure}
+        La soluzione proposta introduce un overhead computazionale al render delle immagini pre-compresse di 156,64 $\mu$s, con un ulteriore costo di compressione una tantum di 205 ms. Tuttavia, Il peso dell'immagine si riduce da 879546 bytes a soli 11683, una riduzione di ben 99\%. Questo trade-off sarà poi deciso nel capitolo "Conclusioni", in cui sarà approfondita la soluzione proposta.

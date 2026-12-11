@@ -4,6 +4,22 @@
 
     \section{Bilancio della sostenibilità tecnico-ambientale}
         \subsection{Architettura della soluzione proposta e sviluppi futuri}
+        La soluzione proposta implementa l'uso di \textit{easy-thumbnails} nel template delle card degli eventi, \texttt{templates/includes/\_event.html}, renderizzato nella pagina \texttt{/en/events}: prima della modifica ogni card utilizzava come sfondo CSS direttamente l'immagine originale dell'evento (un file JPEG che può superare i 3000x2000 pixel), mentre dopo la modifica il template serve una miniatura ritagliata alle dimensioni effettive della card. La modifica interessa due righe del template: la riga di caricamento dei tag e la riga del \texttt{div} della card.
+
+        \begin{txtverbatim}[caption={Template \texttt{templates/includes/\_event.html} prima della modifica}]
+{% load i18n %}
+<div class="col-md-4 event"{% if event.photo %} style="background-image: url({{ event.photo.url }})"{% endif %}>
+        \end{txtverbatim}
+
+        \begin{txtverbatim}[caption={Template \texttt{templates/includes/\_event.html} dopo la modifica: il tag \texttt{thumbnail} serve la miniatura con alias \texttt{event\_card}}]
+{% load i18n thumbnail %}
+<div class="col-md-4 event"{% if event.photo %}{% thumbnail event.photo "event_card" as im %} style="background-image: url({{ im.url }})"{% endif %}>
+        \end{txtverbatim}
+
+        L'alias \texttt{event\_card} è configurato in \texttt{djangogirls/settings.py} dentro \texttt{THUMBNAIL\_ALIASES} come \texttt{"event\_card": \{"size": (356, 210), "crop": True\}}: una miniatura di 356x210 pixel con ritaglio, pari all'ingombro reale della card nella griglia della pagina eventi. Il tag \texttt{thumbnail} genera la miniatura \textit{on demand} alla prima richiesta (costo di decodifica e compressione pagato una sola volta per immagine); dalla richiesta successiva il file resta in cache sullo storage e nel database interno di \textit{easy-thumbnails}, e il template si limita a servirne l'URL.
+
+        Il ruolo generale dello script aggiunto nei \textit{management commands} (\texttt{core/management/commands/warm\_event\_thumbnails.py}, eseguibile con \texttt{python manage.py warm\_event\_thumbnails [--alias event\_card]}) è il \textbf{pre-warming delle miniature}: lo script scorre tutti gli eventi con una foto associata e invoca \texttt{get\_thumbnailer(event.photo)[alias]} per ciascuno, pre-generando la miniatura prima che arrivi qualsiasi richiesta utente. In questo modo la prima richiesta HTTP successiva all'inserimento di un nuovo evento trova di norma la cache già calda, eliminando il costo di compressione \textit{one-time} dall'esperienza dell'utente. Lo script è idempotente e concepito per essere eseguito sia on-demand che a intervalli regolari (es., via \textit{cron}): a ogni esecuzione ricontrolla l'intero insieme degli eventi, salta le immagini non valide (registrando un avviso su \texttt{stderr}) e riporta in output il numero di miniature scaldate e di quelle fallite, risultando \textit{safe to run repeatedly}. Come sviluppo futuro si potrebbe estendere il pre-warming agli altri alias definiti in \texttt{THUMBNAIL\_ALIASES} (\texttt{coach}, \texttt{sponsor}) e affiancare un \texttt{thumbnail\_cleanup} periodico per ripulire le miniature orfane.
+
         \subsection{Quadro sinottico dei guadagni prestazionali ed ecologici}
         \subsection{Limitazioni sperimentali e minacce alla validità dei risultati}
 
@@ -35,9 +51,5 @@
 
             L'audit conferma pertanto la piena conformità legale e l'elevata interoperabilità della \textit{supply chain} di \textit{Django Girls}: tutte le $28$ segnalazioni sono state documentate e chiuse con stato \textit{Ignored} mediante specifiche giustificazioni di audit, dimostrando l'assenza di contaminazioni \textit{strong copyleft}.
 
-    \section{Bilancio dell'esperienza e riflessioni critiche}
-        \paragraph{AMV:}
-        \paragraph{PADL:}
-        \paragraph{NH:}
-    
-        \subsection{Trade-offs}
+        \section{Bilancio dell'esperienza e riflessioni critiche}
+            Confrontarsi per la prima volta nel nostro percorso accademico con un progetto reale, maturo e disponibile pubblicamente come \textit{Django Girls} si è rivelata un'esperienza estremamente formativa. Intervenire su una \textit{codebase} esistente e complessa, di cui avevamo inizialmente una conoscenza limitata, ci ha permesso non solo di approfondire sul campo l'architettura di un'applicazione web sviluppata in Python con il framework \textit{Django}, ma soprattutto di esplorare requisiti non funzionali che nei progetti didattici tradizionali vengono spesso trascurati: l'efficienza energetica, la conformità legale delle licenze e le dinamiche collaborative di un team distribuito. Sotto il profilo della sostenibilità tecnico-ambientale, l'indagine sperimentale ci ha portato a comprendere come la \textit{green software engineering} non possa essere trattata come un'ottimizzazione tardiva, ma debba costituire un requisito strutturale \textit{by design}. Anche un progetto consolidato e ampiamente utilizzato in produzione come \textit{Django Girls} può infatti presentare metriche ambientali critiche e un elevato debito tecnico-ecologico se la progettazione originaria non integra fin da subito vincoli di efficienza computazionale ed energetica. Altrettanto significativa è stata l'analisi della \textit{software supply chain} e dell'interoperabilità tra licenze \textit{open-source}. Approfondire i rapporti di dipendenza e compatibilità tra diverse licenze ci ha resi consapevoli di quanto anche una singola libreria di terze parti o un frammento di codice apparentemente marginale possano celare vincoli giuridici rilevanti, richiedendo un'attività sistematica di \textit{audit} e governo delle dipendenze. Infine, lo studio della dimensione socio-tecnica ha evidenziato il ruolo centrale delle dinamiche comunitarie nella longevità di un software. Progetti ampi, longevi e geograficamente distribuiti non possono reggersi sull'iniziativa di singoli sviluppatori isolati, ma richiedono processi di \textit{teamworking} e \textit{governance} ben strutturati; osservare l'evoluzione e le criticità comunicative di una comunità attiva da oltre un decennio ha rappresentato un caso di studio di grande valore. Nel complesso, il bilancio del lavoro svolto è decisamente positivo, poiché ci ha fornito strumenti metodologici e sensibilità critica direttamente trasferibili nella pratica professionale dell'ingegneria del software.
