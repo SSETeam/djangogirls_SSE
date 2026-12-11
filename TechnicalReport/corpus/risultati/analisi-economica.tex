@@ -13,13 +13,33 @@ La \textbf{BSD-3-Clause} appartiene alla categoria delle licenze open-source \te
 
 Infine, la licenza include una clausola esplicita di esonero da garanzie e responsabilità (\textit{"AS IS"}), la quale tutela gli autori originari e la fondazione da qualsiasi richiesta di risarcimento per danni diretti o indiretti derivanti dall'utilizzo del software. Dal punto di vista della gestione delle dipendenze, la natura permissiva della \textbf{BSD-3-Clause} garantisce un'elevata interoperabilità legale: essa consente di integrare librerie rilasciate sotto altre licenze permissive (come \textit{MIT} o \textit{Apache-2.0}) e librerie soggette a \textit{weak copyleft} (\textit{LGPL-3.0}, \textit{MPL-2.0}) collegate dinamicamente a runtime, mentre vieta l'inclusione di componenti vincolati da licenze \textit{strong copyleft} (come la \textit{GPL}), che imporrebbero l'estensione del proprio regime di licenza all'intero applicativo.
 
-\begin{center}
-    \vspace{5pt}
-    \includegraphics[width=0.75\textwidth]{pictures/bsd3clause.png}
-\end{center}
+\begin{txtverbatim}[caption={Licenza BSD-3-Clause del repository \textit{djangogirls}}]
+Copyright (c) Django Girls Foundation and individual contributors.
+All rights reserved.
+Redistribution and use in source and binary forms, with or without modification,
+are permitted provided that the following conditions are met:
+    1. Redistributions of source code must retain the above copyright notice,
+       this list of conditions and the following disclaimer.
+    2. Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the distribution.
+    3. Neither the name of Django nor the names of its contributors may be used
+       to endorse or promote products derived from this software without
+       specific prior written permission.
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+\end{txtverbatim}
 
 \subsection{Panoramica sulle issues sulle licenze rilevate da FOSSA}
-La scansione automatizzata delle dipendenze eseguita tramite \textbf{FOSSA} sull'albero dei requisiti del ramo \textit{baseline} ha individuato complessivamente \textbf{28 segnalazioni} (\textit{licens ingissues}), tutte contrassegnate dallo stato \textit{Flagged} secondo le politiche di conformità predefinite dello strumento. Ciascuna segnalazione è stata sottoposta a una verifica manuale a livello di singolo file  al fine di distinguere i falsi positivi dalle reali restrizioni d'uso applicate al codice eseguito, verificando per ogni componente la piena compatibilità giuridica con la licenza \textbf{BSD-3-Clause} del repository principale.
+La scansione automatizzata delle dipendenze eseguita tramite \textbf{FOSSA} sull'albero dei requisiti del ramo \textit{baseline(empty)} ha individuato complessivamente \textbf{28 segnalazioni} (\textit{licensing issues}), tutte contrassegnate dallo stato \textit{Flagged} secondo le politiche di conformità predefinite dello strumento. Ciascuna segnalazione è stata sottoposta a una verifica manuale a livello di singolo file  al fine di distinguere i falsi positivi dalle reali restrizioni d'uso applicate al codice eseguito, verificando per ogni componente la piena compatibilità giuridica con la licenza \textbf{BSD-3-Clause} del repository principale.
 
 \subsubsection{Analisi del pacchetto \textit{Pygments} (v. 2.21.0)}
 Il pacchetto \textit{Pygments} (versione \textit{2.21.0}), libreria standard in Python dedicata all'evidenziazione della sintassi (\textit{syntax highlighting}) del codice sorgente in molteplici linguaggi di programmazione e markup, è integrato come dipendenza diretta tramite \textit{Pip} e concentra da solo \textbf{13 delle 28 segnalazioni} totali rilevate da FOSSA. Nello specifico, l'analisi automatizzata ha segnalato la presenza di diverse licenze \textit{strong} e \textit{weak copyleft}: \textit{LGPL-3.0-only}, \textit{MPL-1.1}, \textit{GPL-3.0-or-later}, \textit{GPL-2.0-only}, \textit{GPL-3.0-only}, \textit{CPL-1.0}, \textit{LGPL-2.1-or-later}, \textit{LGPL-2.1-only} e \textit{MPL-2.0} (alcune delle quali rilevate su più file distinti). L'ispezione manuale dei file sorgente interessati ha permesso di accertare che tutte e 13 le segnalazioni costituiscono \textbf{falsi positivi}:

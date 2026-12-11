@@ -1,25 +1,59 @@
-\section{Analisi tecnico-ambientale}
+\subsection{Analisi effettuata tramite JMeter ed EnergiBridge}
 
-    \subsection{Analisi statica e debito tecnico-ambientale (Creedengo/SonarQube)}
-        \subsubsection{Metodologia di scansione e metriche di qualità}
-        \subsubsection{Rilevamento degli anti-pattern energetici su \textit{upstream (empty)}}
+    \subsubsection{Panoramica generale}
 
-    \subsection{Interventi di ottimizzazione e refactoring sul ramo \textit{baseline}}
-        \subsubsection{Risoluzione degli anti-pattern energetici lato backend}
-        \subsubsection{Ottimizzazione delle risorse multimediali}
-        \subsubsection{Snellimento della struttura DOM e riduzione delle richieste HTTP}
+        \paragraph{Load ($10 \times 1{,}000$ reqs):} (\textit{baseline} riduce l'energia incrementale del carico di lavoro del 9,8\% a parità di latenza). Su 10 ripetizioni da 1.000 richieste (10 thread, 5s di ramp-up), entrambi i branch hanno registrato lo 0\% di errori HTTP (10.000 richieste completate con successo ciascuno), 0 B di utilizzo dello swap e una latenza media identica (12,0 ms, $\sim$176 req/s). Tuttavia, \textit{baseline} ha consumato significativamente meno energia, riducendo l'energia incrementale del carico di lavoro del 9,8\% (89,36 J contro 99,07 J, ovvero 0,08936 contro 0,09907 J/req; $U = 0,0$, $p = 0,0002$) e l'energia totale di sistema del 3,69\% (156,09 J contro 162,06 J; $U = 4,0$, $p = 0,0005$), mantenendo al contempo una stabilità molto più elevata tra un'esecuzione e l'altra (deviazione standard: 2,65 J contro 17,45 J).
 
-    \subsection{Valutazione dell'impronta ambientale lato client (EcoIndex)}
-        \subsubsection{Configurazione sperimentale e metriche analizzate (DOM, peso, richieste)}
-        \subsubsection{Analisi comparativa dell'istanza \textit{public} e degli ambienti \textit{upstream} (\textit{empty} vs \textit{populated})}
-        \subsubsection{Validazione dei miglioramenti ambientali sul ramo \textit{baseline} (\textit{empty} vs \textit{populated})}
+            \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                baseline & 156.09 J & 89.36 J & 0.08936 J & $\sim$15.6 / $\sim$22 W & 10,000 (0.00\%) & 12.0 / -- ms \\
+                upstream & 162.06 J & 99.07 J & 0.09907 J & $\sim$16.2 / $\sim$23 W & 10,000 (0.00\%) & 12.0 / -- ms
+            \end{metricstable7}
 
-    \subsection{Analisi prestazionale ed energetica sotto carico di sistema (JMeter ed EnergiBridge)}
-        \subsubsection{Definizione dei piani di test (\textit{workload}) e strumentazione energetica}
-        \subsubsection{Risultati sperimentali in condizioni isolate: \textit{upstream (empty)} vs \textit{baseline (empty)}}
-        \subsubsection{Risultati sperimentali sotto carico equiparato: \textit{upstream (populated)} vs \textit{baseline (populated)}}
+        \newpage L'analisi comparativa del test di Load (10 thread, 1.000 richieste $\times$ 10 ripetizioni) articola i risultati lungo tre dimensioni visive:
+        \begin{itemize}
+            \item \textbf{Panel A:} scompone l'energia totale mediana nella baseline in idle di 10s (66,7 J contro 63,0 J) e nell'energia incrementale del carico di lavoro (89,36 J contro 99,07 J), evidenziando la riduzione del 9,8\% dell'energia del carico di lavoro di \textit{baseline} (0,0894 contro 0,0991 J/req, $p = 0,0002$).
+            \item \textbf{Panel B:} mostra la mediana, lo scarto interquartile e tutte e 10 le singole esecuzioni, confermando visivamente la completa separazione dei ranghi ($U = 0,0$), in cui ogni singola esecuzione di \textit{baseline} ha consumato meno energia incrementale rispetto a ogni esecuzione di \textit{upstream}.
+            \item \textbf{Panel C:} traccia la potenza istantanea del sistema nella finestra di 10 s per l'esecuzione mediana di ciascun branch, illustrando il picco di richieste JMeter di $\sim$6 s seguito da un ritorno pulito al livello base in idle di $\sim$6-7 W.
+        \end{itemize}
 
-    \subsection{Analisi energetica granulare a livello di codice (Microbenchmarking)}
-        \subsubsection{Selezione delle componenti critiche e configurazione dei benchmark}
-        \subsubsection{Confronto prestazionale ed energetico nelle configurazioni \textit{empty}}
-        \subsubsection{Confronto prestazionale ed energetico nelle configurazioni \textit{populated}}
+        \paragraph{Stress ($3 \times 30$ s, $150^{th}$):} (\textit{baseline} offre un goodput più elevato e minore energia per richiesta completata con successo). Spingere il server WSGI a singolo processo fino a 150 thread concorrenti ha saturato entrambi i branch ($\sim$19-21\% di errori HTTP, latenza media di $\sim$770-780 ms). Sebbene \textit{upstream} abbia registrato un'energia totale grezza inferiore del 2,31\% (793,50 J contro 812,29 J), ciò si è verificato solo perché \textit{upstream} ha fallito più richieste prematuramente (tasso di errore del 21,36\% contro 19,17\%) e ha completato 607 richieste in meno. Normalizzando per richiesta completata, \textit{baseline} è risultato più efficiente dal punto di vista energetico del 2,83\% (0,15454 contro 0,15904 J/ok\_req), ha raggiunto un goodput superiore del 5,37\% e ha registrato un assorbimento di potenza di picco inferiore (29,13 W contro 31,03 W).
+
+            \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                baseline & 812.29 J & 613.94 J & 0.15454 J & 25.29 / 29.13 W & 11,918 (19.17\%) & 766.9 / 3658.0 ms \\
+                upstream & 793.50 J & 599.62 J & 0.15904 J & 24.60 / 31.03 W & 11,311 (21.36\%) & 781.0 / 3476.0 ms
+            \end{metricstable7}
+
+        L'analisi comparativa del test di Stress (150 thread concorrenti, 0 ms di think time) evidenzia i seguenti aspetti:
+        \begin{itemize}
+            \item \textbf{Panel A:} mostra che, sebbene \textit{upstream} abbia utilizzato leggermente meno energia totale grezza (793,5 J contro 812,3 J), \textit{baseline} ha ottenuto un'efficienza energetica migliore del 2,83\% per richiesta completata con successo (0,1545 contro 0,1590 J/ok\_req) e un tasso di fallimento inferiore (19,2\% contro 21,4\%).
+            \item \textbf{Panel B:} visualizza affiancate tutte e 3 le esecuzioni e le barre delle mediane.
+            \item \textbf{Panel C:} riporta il grafico della potenza istantanea lungo i 10 s di ramp-up (0-10 s) e i 20 s del plateau di saturazione di picco (10-30 s), mostrando i picchi di potenza più elevati di \textit{upstream} (31,03 W contro 29,13 W).
+        \end{itemize}
+
+        \newpage \paragraph{Spike ($3 \times 40$ s, $10 \rightarrow 160^{th}$):} (\textit{baseline} assorbe i picchi improvvisi con un numero inferiore di richieste perse). Quando il traffico è passato bruscamente da 10 a 160 thread a $t = 15$ s, l'energia dell'intero sistema (679,69 J contro 680,59 J) e la potenza di picco (27,27 W contro 27,48 W) sono risultate pressoché identiche tra i due branch. Tuttavia, \textit{baseline} ha gestito meglio il picco improvviso, completando 298 richieste in più con successo con un tasso di errore inferiore (8,22\% contro 9,05\%) e una latenza media leggermente più bassa (337,0 ms contro 342,8 ms).
+
+            \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                baseline & 679.69 J & 423.53 J & 0.09421 J & 16.15 / 27.27 W & 13,486 (8.22\%) & 337.0 / 3234.0 ms \\
+                upstream & 680.59 J & 395.6 J & 0.0900 J & 16.17 / 27.48 W & 13,188 (9.05\%) & 342.8 / 3161.0 ms
+            \end{metricstable7}
+
+        L'analisi comparativa del test di Spike ($10 \rightarrow 160 \rightarrow 10$ thread) si articola in tre viste principali:
+        \begin{itemize}
+            \item \textbf{Panel A:} confronta l'energia totale (679,69 J contro 680,59 J) insieme alle richieste completate (13.486 contro 13.188) e ai tassi di errore (8,22\% contro 9,05\%), mostrando che \textit{baseline} ha assorbito il picco con 298 risposte riuscite in più.
+            \item \textbf{Panel B:} mostra una stretta ripetibilità tra le esecuzioni in tutte e 3 le ripetizioni dello spike.
+            \item \textbf{Panel C:} evidenzia le tre fasi con aree ombreggiate -- Baseline (0-15 s), Picco improvviso / Sudden Spike (15-25 s) e Ripristino / Recovery (25-40 s) -- illustrando come la potenza aumenti bruscamente durante il picco e torni a stabilizzarsi una volta terminato.
+        \end{itemize}
+
+        \paragraph{Soak ($1 \times 600$ s, $15^{th}$):} (stabilità al 100\% su 10 minuti; \textit{baseline} assorbe meno potenza mentre \textit{upstream} raggiunge un throughput leggermente superiore). Nell'arco di 600 s di traffico continuo ($\sim$225-233 req/s), nessuno dei due branch ha registrato un singolo errore (0,00\%) né alcun utilizzo di swap di memoria (0 B), dimostrando una stabilità a lungo termine priva di \textit{memory leak} o cali prestazionali da surriscaldamento (\textit{thermal breakdown}). \textit{baseline} ha consumato l'1,48\% in meno di energia totale (15.942,91 J contro 16.182,30 J) e il 2,21\% in meno di energia incrementale (11.949,37 J contro 12.219,28 J), mantenendo una potenza media (26,42 W contro 26,82 W) e di picco (30,48 W contro 32,69 W) inferiori durante l'intera esecuzione di 10 minuti. Poiché \textit{upstream} ha completato il 3,48\% di richieste in più durante la finestra fissa di 600 s (139.586 contro 134.890, latenza media 38,6 ms contro 40,8 ms), la loro energia per richiesta completata con successo è conversata verso valori pressoché identici (0,08859 J/ok\_req per \textit{baseline} contro 0,08754 J/ok\_req per \textit{upstream}, una differenza dell'1,19\%), allineandosi strettamente all'efficienza di 0,08936 J/req osservata nel test di Load di \textit{baseline}.
+
+            \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                baseline & 15,942.91 J & 11,949.37 J & 0.08859 J & 26.42 / 30.48 W & 134,890 (0.00\%) & 40.8 / 59.0 ms \\
+                upstream & 16,182.30 J & 12,219.28 J & 0.08754 J & 26.82 / 32.69 W & 139,586 (0.00\%) & 38.6 / 54.0 ms
+            \end{metricstable7}
+
+        L'analisi comparativa del test di Soak (15 thread sostenuti per 600 s) riassume i risultati attraverso tre pannelli:
+        \begin{itemize}
+            \item \textbf{Panel A:} scompone l'impronta energetica sui 10 minuti (15.943 J contro 16.182 J totali; 0,0886 contro 0,0875 J/ok\_req).
+            \item \textbf{Panel B:} utilizza medie mobili a 15 s lungo l'intervallo 0-600 s per dimostrare che la potenza è rimasta costante ($\sim$26,4 W per \textit{baseline} contro $\sim$26,8 W per \textit{upstream}) senza derive verso l'alto né \textit{thermal throttling}.
+            \item \textbf{Panel C:} traccia la latenza HTTP media mobile a 15 s dai log di JMeter su tutti i 600 s, confermando una reattività estremamente solida ($\sim$40,8 ms contro $\sim$38,6 ms, 0,00\% di errori) su oltre 274.000 richieste complessive.
+        \end{itemize}

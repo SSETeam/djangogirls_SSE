@@ -17,15 +17,21 @@
 %---------------------------------------------------------------
 \newlength{\mt@metricwidth}
 \newlength{\mt@valwidth}
+\newlength{\mt@metricwidthvi}
 \newlength{\mt@metricwidthvii}
 
 \setlength{\mt@metricwidth}{0.26\textwidth}
 \setlength{\mt@valwidth}{0.13\textwidth}
+\setlength{\mt@metricwidthvi}{0.18\textwidth}
 \setlength{\mt@metricwidthvii}{0.13\textwidth}
 
 \newcommand{\setmetricswidths}[2]{%
     \setlength{\mt@metricwidth}{#1}%
     \setlength{\mt@valwidth}{#2}%
+}
+
+\newcommand{\setmetricswidthvi}[1]{%
+    \setlength{\mt@metricwidthvi}{#1}%
 }
 
 \newcommand{\setmetricswidthvii}[1]{%
@@ -106,6 +112,61 @@
     \endfoot
     \bottomrule
     \endlastfoot
+}{%
+    \crcr
+    \endxltabular
+    \par\vspace{12pt}
+}
+
+%---------------------------------------------------------------
+% Ambiente a 6 colonne (LongTable): \begin{metricstable6}{H1}{H2}{H3}{H4}{H5}{H6}
+%---------------------------------------------------------------
+\newcommand{\mt@hdrvi@a}[4]{%
+    \gdef\mt@h@i{#1}%
+    \gdef\mt@h@ii{#2}%
+    \gdef\mt@h@iii{#3}%
+    \gdef\mt@h@iv{#4}%
+    \mt@hdrvi@b
+}
+
+\newcommand{\mt@hdrvi@b}[2]{%
+    \xltabular{\textwidth}{>{\columncolor{lightbg}[\tabcolsep][\tabcolsep]\leavevmode\bfseries\color{secondarycolor}\raggedright\arraybackslash}p{\mt@metricwidthvi}
+                           *{5}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}\mt@h@i} &
+    \textbf{\color{secondarycolor}\mt@h@ii} &
+    \textbf{\color{secondarycolor}\mt@h@iii} &
+    \textbf{\color{secondarycolor}\mt@h@iv} &
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \rowcolor{lightbg}[\tabcolsep][\tabcolsep]
+    \textbf{\color{secondarycolor}\mt@h@i} &
+    \textbf{\color{secondarycolor}\mt@h@ii} &
+    \textbf{\color{secondarycolor}\mt@h@iii} &
+    \textbf{\color{secondarycolor}\mt@h@iv} &
+    \textbf{\color{secondarycolor}#1} &
+    \textbf{\color{secondarycolor}#2} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{6}{r}{\footnotesize\textit{Continua nella pagina successiva...}} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+}
+
+\newenvironment{metricstable6}{%
+    \par\vspace{6pt}
+    \setlength{\parskip}{0pt}
+    \footnotesize
+    \setlength{\tabcolsep}{4.5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \arrayrulecolor{rulegray}
+    \mt@hdrvi@a
 }{%
     \crcr
     \endxltabular

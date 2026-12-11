@@ -1,167 +1,264 @@
 \section{Analisi tecnico-ambientale}
-    \subsection{Applicazione delle regole di Creedengo}
-    \subsubsection{Sintesi esecutiva}
-    \begin{itemize}
-        \item \texttt{baseline} \textbf{VS} \texttt{upstream}: \textbf{l'effetto netto degli interventi (regole Creedengo + compressione immagini statiche) è marginale sui grandi numeri.} Nessuna classe EcoIndex cambia (C su Home, A su Events in entrambi) e nessuna best practice passa da fallita a superata (o viceversa). I delta misurati sono: \textbf{+1~KB} di page size su Home, \textbf{$-$5~KB} (non compressi) su Events, \textbf{+0,4~pp} di compressione su Events, \textbf{+0,2~KB} di cookie su Home. La compressione delle immagini statiche non produce effetti rilevabili: su Home resta in entrambi il warning per \textbf{1 bitmap da ottimizzare (617~KB)} e su Events non ci sono bitmap da ottimizzare in nessuno dei due.
-        \item \texttt{public} \textbf{è nettamente peggiore su entrambe le pagine}: EcoIndex \textbf{D} su Home (vs C) e \textbf{G} su Events (vs A). Su Events la pagina pesa \textbf{$\sim$275~MB} con \textbf{467 richieste} e un DOM di \textbf{10.357 elementi}, contro \textbf{489~KB / 19 richieste / DOM 210} di upstream/baseline.
-        \item Su Events, upstream/baseline superano 13/18 best practice; \texttt{public} solo 2/18.
-    \end{itemize}
 
-    \subsubsection{Pagina Home}
-    \paragraph{Matriche globali:} su Home public consuma meno acqua (52 vs 70 cl) ma emette più CO2 (+22\%) per via di peso e numero di richieste: il bilancio EcoIndex resta peggiore (D vs C).
-    \begin{metricstable5}{Metrica}{public}{upstream}{baseline}{$\Delta$ public vs upstream/baseline}
-        \textbf{EcoIndex} & \textbf{D} & C & C & $-1$ classe \\
-        Water Consumption (cl) & 52,09 & 69,70 & 69,70 & $-17,61$ cl \\
-        Greenhouse Gases (gCO2e) & 2,94 & 2,41 & 2,41 & +\textbf{22,0\%} \\
-        Request number & 61 & 39 & 39 & +\textbf{56,4\% (1,56x)} \\
-        Page Size (KB) & 14.179 (16.768) & 2.053 (4.627) & 2.054 (4.630) & \textbf{6,91x compresso / 3,62x non compresso} \\
-        DOM Size & 457 & 286 & 286 & +59,8\% \\
-    \end{metricstable5}
+    \subsection{Analisi statica e debito tecnico-ambientale (Creedengo/SonarQube)}
 
-    \paragraph{Best Practices:} Il confronto tra \textit{public} e \textit{upstream}/\textit{baseline} evidenzia diverse criticità nella pagina Home. Innanzitutto si registra un incremento di 22 richieste HTTP (passando da 39 a 61 e superando così la soglia consigliata di 40), accompagnato dalla comparsa di un errore HTTP. L'impatto maggiore sul peso della pagina deriva però dalla gestione delle immagini: risultano infatti 17 bitmap non ottimizzate contro una sola delle versioni di riferimento, con un margine di risparmio potenziale pari a 9.098~KB (rispetto a 617~KB, ovvero un fattore 14,75x). Si osserva infine un raddoppio delle risorse statiche che trasmettono cookie, il cui peso sale da 4,2-4,4~KB a 10,6~KB (2,4-2,5x), e un'espansione complessiva della dimensione del DOM pari al 60\%.
-    {\setmetricswidths{0.30\textwidth}{0.22\textwidth}
-    \begin{metricstable4}{Best practice}{public}{upstream}{baseline}
-        Cache headers (expires) & \ding{55} 44/48 cached & \ding{55} 25/29 cached & \ding{55} 25/29 cached \\
-        Compress resources ($\ge$95\%) & \ding{51} 98,2\% & \ding{51} 99\% & \ding{51} 99\% \\
-        Domini ($<$6) & \ding{55} 12 & \ding{55} 12 & \ding{55} 12 \\
-        Immagini ridimensionate nel browser & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
-        CSS/JS inline & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 \\
-        Errori HTTP & \ding{55} \textbf{1 errore} & \ding{51} 0 & \ding{51} 0 \\
-        Richieste HTTP ($\le$40) & \ding{55} \textbf{61} & \ding{51} 39 & \ding{51} 39 \\
-        Immagini inutili & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
-        CSS/JS minificati & \ding{55} 4/21 & \ding{55} 4/21 & \ding{55} 4/21 \\
-        Cookie su risorse statiche & \ding{55} \textbf{36 (10,6 KB)} & \ding{55} 17 (4,2 KB) & \ding{55} 17 (4,4 KB) \\
-        Redirect & \ding{51} 1 & \ding{51} 1 & \ding{51} 1 \\
-        Ottimizza bitmap & \ding{55} \textbf{17 immagini, guadagno $\sim$9.098 KB} & \ding{55} 1 immagine (617 KB) & \ding{55} 1 immagine (617 KB) \\
-        Ottimizza SVG & \ding{51} & \ding{51} & \ding{51} \\
-        Print stylesheet & \ding{55} & \ding{55} & \ding{55} \\
-        Social button standard & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 \\
-        Fogli di stile ($\le$10) & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 \\
-        HTTP/2 invece di HTTP/1 & \ding{55} 2/61 & \ding{55} 2/39 & \ding{55} 2/39 \\
-        Font standard & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom \\
-    \end{metricstable4}}
+        \subsubsection{Metodologia di scansione e metriche di qualità}
+            La valutazione della qualità strutturale del codice sorgente e dell'efficienza computazionale è stata condotta tramite analisi statica automatizzata integrando il plugin \textit{Creedengo} all'interno della piattaforma \textit{SonarQube}. Tale strumentazione consente di individuare i cosiddetti \textit{green code smell}: costrutti sintattici, allocazioni di memoria o scelte implementative che incrementano inutilmente i cicli di CPU, gli accessi I/O o il traffico di rete. In tale maniera, si quantifica il debito tecnico-ambientale complessivo del repository prima e dopo gli interventi di refactoring.
 
-    \subsubsection{Pagina Events}
-
-    \paragraph{Metriche globali:} su Events l'impatto di \texttt{public} è drammatico: CO2 più che raddoppiata (+119,5\%) e pagina $\sim$564x più pesante della versione ottimizzata.
-        \begin{metricstable5}{Metrica}{public}{upstream}{baseline}{$\Delta$ public vs upstream/baseline}
-        \textbf{EcoIndex} & \textbf{G} & A & A & $-6$ classi (peggiore possibile) \\
-        Water Consumption (cl) & 4,05 & 83,39 & 83,39 & $-79,34$ cl \\
-        Greenhouse Gases (gCO2e) & 2,92 & 1,33 & 1,33 & +\textbf{119,5\% (2,2x)} \\
-        Request number & \textbf{467} & 19 & 19 & \textbf{24,58x (+2.358\%)} \\
-        Page Size (KB) & \textbf{275.674\newline(277.056)} & 489\newline(1.331) & 489\newline(1.326) & \textbf{563,75x compresso / 208x non compresso} \\
-        DOM Size & \textbf{10.357} & 210 & 210 & \textbf{49,32x} \\
-    \end{metricstable5}
-
-    \paragraph{Best Practices:} Il confronto tra \textit{public} e \textit{upstream}/\textit{baseline} evidenzia un forte degrado delle prestazioni nella pagina Events, portando la valutazione complessiva a crollare fino alla classe G. Innanzitutto si registra un'esplosione delle richieste HTTP (che passano da 19 a 467) accompagnata da un drastico calo del tasso di compressione delle risorse, il quale scende dal 97,6-98\% al 56,4\% ($-$41~pp). L'impatto maggiore sul peso complessivo della pagina (che balza da 489~KB a 275~MB) deriva tuttavia dalla presenza di 347 immagini bitmap non ottimizzate (contro zero delle versioni di riferimento). Si osserva infine una crescita abnorme del DOM (da 210 a 10.357 elementi) e delle risorse con cookie, che salgono da 11 a 423 per un peso totale di 109,9~KB rispetto a 1,9~KB (un incremento pari a 57,8x).
-    {\setmetricswidths{0.26\textwidth}{0.26\textwidth}
-    \begin{metricstable4}{Best practice}{public}{upstream}{baseline}
-        Cache headers & \ding{55} 425/427 cached & \ding{55} 13/15 cached & \ding{55} 13/15 cached \\
-        Compress resources ($\ge$95\%) & \ding{55} \textbf{56,4\%} & \ding{51} 97,6\% & \ding{51} \textbf{98\%} \\
-        Domini ($<$6) & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 \\
-        Immagini ridimensionate & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
-        CSS/JS inline & \ding{55} \textbf{5} & \ding{55} 6 & \ding{55} 6 \\
-        Errori HTTP & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 \\
-        Richieste HTTP ($\le$40) & \ding{55} \textbf{467} & \ding{51} 19 & \ding{51} 19 \\
-        Immagini inutili & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
-        CSS/JS minificati & \ding{55} 4/10 & \ding{55} 4/10 & \ding{55} 4/10 \\
-        Cookie su risorse statiche & \ding{55} \textbf{423 (109,9~KB)} & {\color{orange}\ding{108}} 11 (1,9~KB) & {\color{orange}\ding{108}} 11 (1,9~KB) \\
-        Redirect & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
-        Ottimizza bitmap & \ding{55} \textbf{347 immagini, guadagno $\sim$125.191~KB} & \ding{51} nessuna & \ding{51} nessuna \\
-        Ottimizza SVG & \ding{51} & \ding{51} & \ding{51} \\
-        Print stylesheet & \ding{55} & \ding{55} & \ding{55} \\
-        Social button & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 \\
-        Fogli di stile ($\le$10) & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 \\
-        HTTP/2 & \ding{55} 2/467 & \ding{55} 2/19 & \ding{55} 2/19 \\
-        Font standard & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom \\
-    \end{metricstable4}}
-
-    \subsubsection{Effetti delle regole di Creedengo e della compressione delle immagini}
-    Gli interventi producono un effetto non misurabile a livello di classe EcoIndex e di best practice su queste due pagine:
-    \begin{itemize}
-        \item I delta sono nell'ordine di pochi byte/KB (+1 KB Home, -5 KB Events, +0,4 pp compressione);
-        \item Le immagini statiche compresse non generano differenze rilevabili da GreenIT (su Home resta 1 bitmap da 617 KB da ottimizzare in entrambi i branch e su Events non c'erano bitmap pesanti);
-        \item I punti falliti (domini >6, CSS/JS inline, file non minificati, print stylesheet, social button, HTTP/1, font custom) restano falliti anche in baseline: le regole Creedengo applicate non hanno toccato quelle aree.
-    \end{itemize}
-        \begin{metricstable4}{Metrica}{upstream}{baseline}{$\Delta$ (effetto interventi)}
-            Home - EcoIndex & C & C & \textbf{nessuna} \\
-            Home - Page size & 2.053 (4.627)~KB & 2.054 (4.630)~KB & \textbf{+1~KB compresso (+0,05\%), +3~KB non compresso (+0,06\%)} \\
-            Home - Compressione & 99\% & 99\% & nessuna \\
-            Home - Cookie statici & 17 (4,2~KB) & 17 (4,4~KB) & \textbf{+0,2~KB (+4,8\%)} \\
-            Home - Bitmap da ottimizzare & 1 (617~KB) & 1 (617~KB) & nessuna - la compressione delle statiche non ha eliminato questo warning \\
-            Events - EcoIndex & A & A & \textbf{nessuna} \\
-            Events - Page size & 489 (1.331)~KB & 489 (1.326)~KB & \textbf{$-$5~KB non compresso ($-$0,4\%)} \\
-            Events - Compressione & 97,6\% & 98\% & \textbf{+0,4~pp} \\
-            Events - Bitmap da ottimizzare & nessuna & nessuna & nessuna \\
-            Best practices (entrambe le pagine) & - & - & \textbf{identiche}: nessuna regola passa da \ding{55} a \ding{51} o viceversa \\
-        \end{metricstable4}
-
-    \subsubsection{Considerazioni finali}
-    I risultati ottenuti dall'analisi comparativa dei tre branch portano a quattro evidenze principali:
-
-    \begin{enumerate}
-        \item Il branch \textit{public} presenta l'impronta ambientale peggiore: su \textit{Events} raggiunge la classe EcoIndex \textbf{G} ($\sim$275~MB di peso, 467 richieste, 347 immagini non ottimizzate, compressione al 56,4\% ed emissioni di $\text{CO}_2$ a +119,5\%), mentre su \textit{Home} si attesta in classe \textbf{D} (61 richieste, un errore HTTP, 17 bitmap non ottimizzate e $\text{CO}_2$ a +22\%).
-        \item Gli interventi su baseline hanno un impatto trascurabile sulle metriche macroscopiche: l'applicazione delle regole Creedengo e della compressione delle immagini statiche non modifica le classi EcoIndex rispetto a \textit{upstream} (rimanendo invariate a \textbf{C} su \textit{Home} e \textbf{A} su \textit{Events}). I miglioramenti si limitano a pochi kilobyte e a un incremento di 0,4~pp nella compressione su \textit{Events}, senza risolvere le violazioni strutturali delle best practice (domini multipli, CSS/JS inline, file non minificati, assenza di print stylesheet, social button, uso di HTTP/1 e font custom).
-        \item \textit{upstream} e \textit{baseline} risultano funzionalmente equivalenti: dal punto di vista dell'impatto ambientale misurato, le due configurazioni producono risultati pressoché sovrapponibili.
-        \item Criticità condivise e specifiche: tutti e tre i branch falliscono sistematicamente le medesime best practice di base (più di 6 domini, presenza di CSS/JS inline, 4 file non minificati, assenza di print stylesheet, un social button standard, 2 risorse servite su HTTP/1 e 4 font custom). Mentre su \textit{Events} anche l'errore HTTP è comune a tutte le versioni, su \textit{Home} sia l'errore HTTP sia il superamento della soglia di richieste (61) restano esclusivi del branch \textit{public}.
-    \end{enumerate}
-
-    \subsection{Analisi effettuata tramite JMeter ed EnergiBridge}
-
-        \subsubsection{Panoramica generale}
-
-            \paragraph{Load ($10 \times 1{,}000$ reqs):} (\textit{baseline} riduce l'energia incrementale del carico di lavoro del 9,8\% a parità di latenza). Su 10 ripetizioni da 1.000 richieste (10 thread, 5s di ramp-up), entrambi i branch hanno registrato lo 0\% di errori HTTP (10.000 richieste completate con successo ciascuno), 0 B di utilizzo dello swap e una latenza media identica (12,0 ms, $\sim$176 req/s). Tuttavia, \textit{baseline} ha consumato significativamente meno energia, riducendo l'energia incrementale del carico di lavoro del 9,8\% (89,36 J contro 99,07 J, ovvero 0,08936 contro 0,09907 J/req; $U = 0,0$, $p = 0,0002$) e l'energia totale di sistema del 3,69\% (156,09 J contro 162,06 J; $U = 4,0$, $p = 0,0005$), mantenendo al contempo una stabilità molto più elevata tra un'esecuzione e l'altra (deviazione standard: 2,65 J contro 17,45 J).
-
-                \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                    baseline & 156.09 J & 89.36 J & 0.08936 J & $\sim$15.6 / $\sim$22 W & 10,000 (0.00\%) & 12.0 / -- ms \\
-                    upstream & 162.06 J & 99.07 J & 0.09907 J & $\sim$16.2 / $\sim$23 W & 10,000 (0.00\%) & 12.0 / -- ms
-                \end{metricstable7}
-
-            \newpage L'analisi comparativa del test di Load (10 thread, 1.000 richieste $\times$ 10 ripetizioni) articola i risultati lungo tre dimensioni visive:
+        \subsubsection{Rilevamento degli anti-pattern energetici su \textit{upstream (empty)}}
+            La scansione eseguita sul ramo \textit{upstream (empty)} ha permesso di isolare diverse categorie ricorrenti di anti-pattern energetici all'interno del codice Python e delle risorse statiche dell'applicazione:
             \begin{itemize}
-                \item \textbf{Panel A:} scompone l'energia totale mediana nella baseline in idle di 10s (66,7 J contro 63,0 J) e nell'energia incrementale del carico di lavoro (89,36 J contro 99,07 J), evidenziando la riduzione del 9,8\% dell'energia del carico di lavoro di \textit{baseline} (0,0894 contro 0,0991 J/req, $p = 0,0002$).
-                \item \textbf{Panel B:} mostra la mediana, lo scarto interquartile e tutte e 10 le singole esecuzioni, confermando visivamente la completa separazione dei ranghi ($U = 0,0$), in cui ogni singola esecuzione di \textit{baseline} ha consumato meno energia incrementale rispetto a ogni esecuzione di \textit{upstream}.
-                \item \textbf{Panel C:} traccia la potenza istantanea del sistema nella finestra di 10 s per l'esecuzione mediana di ciascun branch, illustrando il picco di richieste JMeter di $\sim$6 s seguito da un ritorno pulito al livello base in idle di $\sim$6-7 W.
+                \item \textbf{Elevamento a potenza quadratica (\textit{x**2}):} utilizzo ripetuto dell'operatore di esponenziazione generica (\textit{x**2}) al posto della moltiplicazione diretta (\textit{x*x}), che nell'interprete Python comporta un sovraccarico computazionale superiore rispetto al singolo prodotto aritmetico;
+                \item \textbf{Uso improprio di variabili globali:} dichiarazione e accesso a variabili nello scope globale anziché in variabili locali, con conseguente rallentamento nella risoluzione dei simboli (\textit{lookup} nel dizionario globale anziché accesso indicizzato nello stack locale della funzione);
+                \item \textbf{Risorse grafiche non compresse:} presenza di asset fotografici e immagini statiche non ottimizzate, per le quali l'analizzatore statico suggeriva la conversione verso il formato vettoriale \textit{SVG};
+                \item \textbf{Incapsulamento e accesso agli attributi (\textit{getter} e \textit{setter}):} pattern di accesso agli attributi tramite metodi espliciti o non ottimizzati rilevati dalle regole di qualità di Creedengo;
+                \item \textbf{Falsi positivi sui metodi speciali (\textit{\_\_str\_\_}):} segnalazioni relative alla ridefinizione o invocazione dei metodi di rappresentazione testuale (\textit{\_\_str\_\_}).All'analisi manuale si sono rivelati \textit{falsi positivi} derivanti dai vincoli strutturali e dalle convenzioni dei modelli del framework Django.
             \end{itemize}
 
-            \paragraph{Stress ($3 \times 30$ s, $150^{th}$):} (\textit{baseline} offre un goodput più elevato e minore energia per richiesta completata con successo). Spingere il server WSGI a singolo processo fino a 150 thread concorrenti ha saturato entrambi i branch ($\sim$19-21\% di errori HTTP, latenza media di $\sim$770-780 ms). Sebbene \textit{upstream} abbia registrato un'energia totale grezza inferiore del 2,31\% (793,50 J contro 812,29 J), ciò si è verificato solo perché \textit{upstream} ha fallito più richieste prematuramente (tasso di errore del 21,36\% contro 19,17\%) e ha completato 607 richieste in meno. Normalizzando per richiesta completata, \textit{baseline} è risultato più efficiente dal punto di vista energetico del 2,83\% (0,15454 contro 0,15904 J/ok\_req), ha raggiunto un goodput superiore del 5,37\% e ha registrato un assorbimento di potenza di picco inferiore (29,13 W contro 31,03 W).
+    \subsection{Interventi di ottimizzazione e refactoring sul ramo \textit{baseline}}
 
-                \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                    baseline & 812.29 J & 613.94 J & 0.15454 J & 25.29 / 29.13 W & 11,918 (19.17\%) & 766.9 / 3658.0 ms \\
-                    upstream & 793.50 J & 599.62 J & 0.15904 J & 24.60 / 31.03 W & 11,311 (21.36\%) & 781.0 / 3476.0 ms
-                \end{metricstable7}
-
-            L'analisi comparativa del test di Stress (150 thread concorrenti, 0 ms di think time) evidenzia i seguenti aspetti:
+        \subsubsection{Risoluzione degli anti-pattern energetici lato backend}
+            Sulla base delle evidenze raccolte durante la fase diagnostica, il team ha proceduto al refactoring mirato del codice sorgente sul ramo \textit{baseline}, applicando un approccio critico volto a preservare la piena integrità funzionale dell'applicazione web:
             \begin{itemize}
-                \item \textbf{Panel A:} mostra che, sebbene \textit{upstream} abbia utilizzato leggermente meno energia totale grezza (793,5 J contro 812,3 J), \textit{baseline} ha ottenuto un'efficienza energetica migliore del 2,83\% per richiesta completata con successo (0,1545 contro 0,1590 J/ok\_req) e un tasso di fallimento inferiore (19,2\% contro 21,4\%).
-                \item \textbf{Panel B:} visualizza affiancate tutte e 3 le esecuzioni e le barre delle mediane.
-                \item \textbf{Panel C:} riporta il grafico della potenza istantanea lungo i 10 s di ramp-up (0-10 s) e i 20 s del plateau di saturazione di picco (10-30 s), mostrando i picchi di potenza più elevati di \textit{upstream} (31,03 W contro 29,13 W).
+                \item \textbf{Ottimizzazione delle espressioni aritmetiche e dello scope:} tutte le occorrenze di elevamento al quadrato sono state sostituite con la moltiplicazione diretta (\textit{x*x}) e le variabili non strettamente necessarie a livello di modulo sono state ricondotte allo scope locale delle rispettive funzioni;
+                \item \textbf{Revisione dei metodi \textit{getter} e \textit{setter}:} sono stati rifattorizzati i pattern di accesso agli attributi segnalati dallo strumento statico al fine di snellire le chiamate a runtime;
+                \item \textbf{Triage dei falsi positivi (\textit{\_\_str\_\_}):} le segnalazioni inerenti ai metodi \textit{\_\_str\_\_} non sono state alterate perché costituivano falsi positivi indispensabili alla serializzazione dei modelli Django;
+                \item \textbf{Compressione mirata delle immagini in alternativa al formato SVG:} contrariamente al suggerimento automatico di Creedengo di convertire le immagini in formato vettoriale \textit{SVG}, si è optato per una ricompressione ad alta efficienza mantenendo i formati raster originali. Questa scelta è dovuta al fatto che, trattandosi prevalentemente di fotografie e grafiche raster complesse, la conversione in \textit{SVG} avrebbe prodotto l'effetto opposto, incrementando sensibilmente il peso dei file e il carico di rendering. Fa eccezione la risorsa \textit{coach\_empty}: trattandosi di una grafica in \textit{pixel art}, è stata ricreata manualmente da zero passando dall'originale immagine \textit{JPG} a risoluzione $500 \times 500$ pixel a una matrice nativa in formato \textit{.png} di appena $9 \times 9$ pixel, renderizzata poi lato client tramite interpolazione \textit{nearest-neighbor} con un abbattimento drastico del peso trasferito.
             \end{itemize}
 
-            \newpage \paragraph{Spike ($3 \times 40$ s, $10 \rightarrow 160^{th}$):} (\textit{baseline} assorbe i picchi improvvisi con un numero inferiore di richieste perse). Quando il traffico è passato bruscamente da 10 a 160 thread a $t = 15$ s, l'energia dell'intero sistema (679,69 J contro 680,59 J) e la potenza di picco (27,27 W contro 27,48 W) sono risultate pressoché identiche tra i due branch. Tuttavia, \textit{baseline} ha gestito meglio il picco improvviso, completando 298 richieste in più con successo con un tasso di errore inferiore (8,22\% contro 9,05\%) e una latenza media leggermente più bassa (337,0 ms contro 342,8 ms).
+        \subsubsection{Snellimento del peso delle event cards}
+            Nell'istanza public, la pagina \textit{/events/} (e parzialmente anche l'index page) risultano avere page size spropositate per il loro contenuto: ciò accade perché ad ogni evento è associata una card interagibile, il cui sfondo spesso risulta essere un'immagine ad alta risoluzione. Si è intervenuto aggiungendo un sistema di caching degli sfondi ridimensionati (\textit{thumbnailing}). Tale modifica, particolarmente impattante sulle performance, sarà analizzata approfonditamente tramite micro-benchmarking.
 
-                \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                    baseline & 679.69 J & 423.53 J & 0.09421 J & 16.15 / 27.27 W & 13,486 (8.22\%) & 337.0 / 3234.0 ms \\
-                    upstream & 680.59 J & 395.6 J & 0.0900 J & 16.17 / 27.48 W & 13,188 (9.05\%) & 342.8 / 3161.0 ms
-                \end{metricstable7}
+    \subsection{Valutazione dell'impronta ambientale lato client (EcoIndex)}
+        Per quantificare l'impatto lato client generato, durante il caricamento e il rendering delle pagine, dalle risorse richieste al dispositivo dell'utente finale e all'infrastruttura di rete, è stata condotta un'indagine sistematica mediante l'estensione ufficiale \textit{GreenIT-Analysis} (sviluppata dal collettivo \textit{GreenIT.fr}), strumento basato sul modello standard \textit{EcoIndex} per valutare l'impronta ecologica delle viste web a partire dal loro comportamento reale nel browser.
 
-            L'analisi comparativa del test di Spike ($10 \rightarrow 160 \rightarrow 10$ thread) si articola in tre viste principali:
+        \subsubsection{Configurazione sperimentale e metriche analizzate (DOM, peso, richieste)}
+            Al fine di garantire un confronto rigoroso e simmetrico tra l'istanza reale in esercizio e gli ambienti locali di sviluppo, le rilevazioni sono state eseguite a cache svuotata (\textit{cold load}) su tutte le configurazioni definite nel piano sperimentale: l'istanza di produzione \textit{public}, i rami \textit{upstream} e \textit{baseline} eseguiti in condizioni isolate con database PostgreSQL vuoto, nonché le corrispondenti istanze \textit{populated} generate tramite il branch wrapper \textit{deploy} (mediante l'inserimento di dati sintetici volti a simulare il carico di produzione). L'analisi si è concentrata sulle due viste principali e maggiormente rappresentative dei flussi di navigazione e di interrogazione del database del portale Django Girls: la pagina iniziale (\textit{Home}) e la sezione dedicata agli eventi (\textit{Events}). Il modello \textit{EcoIndex} stima l'efficienza ambientale di ciascuna vista combinando tre metriche tecniche fondamentali, direttamente correlate al consumo energetico del client e della rete:
+        
             \begin{itemize}
-                \item \textbf{Panel A:} confronta l'energia totale (679,69 J contro 680,59 J) insieme alle richieste completate (13.486 contro 13.188) e ai tassi di errore (8,22\% contro 9,05\%), mostrando che \textit{baseline} ha assorbito il picco con 298 risposte riuscite in più.
-                \item \textbf{Panel B:} mostra una stretta ripetibilità tra le esecuzioni in tutte e 3 le ripetizioni dello spike.
-                \item \textbf{Panel C:} evidenzia le tre fasi con aree ombreggiate -- Baseline (0-15 s), Picco improvviso / Sudden Spike (15-25 s) e Ripristino / Recovery (25-40 s) -- illustrando come la potenza aumenti bruscamente durante il picco e torni a stabilizzarsi una volta terminato.
+                \item \textbf{Complessità del DOM (\textit{Document Object Model}):} numero totale di nodi HTML generati e renderizzati dal browser, indicatore diretto del carico computazionale richiesto al motore di layout e alla CPU del dispositivo utente;
+                \item \textbf{Peso totale dei dati trasferiti (\textit{Page Weight}):} volume complessivo (espresso in kilobyte) di tutte le risorse scaricate per il caricamento completo della pagina (documenti HTML, fogli di stile CSS, script JavaScript, font e risorse multimediali), proporzionale all'energia spesa nella trasmissione di rete;
+                \item \textbf{Numero di richieste HTTP:} quantità totale di transazioni client-server effettuate per recuperare gli asset della pagina, parametro che incide sulla latenza complessiva e sull'attivazione prolungata delle interfacce di rete e dei server.
             \end{itemize}
 
-            \paragraph{Soak ($1 \times 600$ s, $15^{th}$):} (stabilità al 100\% su 10 minuti; \textit{baseline} assorbe meno potenza mentre \textit{upstream} raggiunge un throughput leggermente superiore). Nell'arco di 600 s di traffico continuo ($\sim$225-233 req/s), nessuno dei due branch ha registrato un singolo errore (0,00\%) né alcun utilizzo di swap di memoria (0 B), dimostrando una stabilità a lungo termine priva di \textit{memory leak} o cali prestazionali da surriscaldamento (\textit{thermal breakdown}). \textit{baseline} ha consumato l'1,48\% in meno di energia totale (15.942,91 J contro 16.182,30 J) e il 2,21\% in meno di energia incrementale (11.949,37 J contro 12.219,28 J), mantenendo una potenza media (26,42 W contro 26,82 W) e di picco (30,48 W contro 32,69 W) inferiori durante l'intera esecuzione di 10 minuti. Poiché \textit{upstream} ha completato il 3,48\% di richieste in più durante la finestra fissa di 600 s (139.586 contro 134.890, latenza media 38,6 ms contro 40,8 ms), la loro energia per richiesta completata con successo è conversata verso valori pressoché identici (0,08859 J/ok\_req per \textit{baseline} contro 0,08754 J/ok\_req per \textit{upstream}, una differenza dell'1,19\%), allineandosi strettamente all'efficienza di 0,08936 J/req osservata nel test di Load di \textit{baseline}.
+            A partire da questi tre parametri tecnici, \textit{GreenIT-Analysis} calcola un punteggio normalizzato compreso tra $0$ e $100$ (dove valori più elevati corrispondono a una maggiore efficienza), traducendolo in una classe di merito ambientale da \textbf{A} (impatto minimo) a \textbf{G} (impatto critico) e stimando le relative emissioni di gas serra (espresse in grammi di $\text{CO}_2$ equivalente) e il consumo d'acqua (in centilitri) per singola visita.
 
-                \begin{metricstable7}{Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                    baseline & 15,942.91 J & 11,949.37 J & 0.08859 J & 26.42 / 30.48 W & 134,890 (0.00\%) & 40.8 / 59.0 ms \\
-                    upstream & 16,182.30 J & 12,219.28 J & 0.08754 J & 26.82 / 32.69 W & 139,586 (0.00\%) & 38.6 / 54.0 ms
-                \end{metricstable7}
+        \subsubsection{Analisi comparativa dei risultati su \textit{Home}}
+            \begin{metricstable6}{Metrica}{public}{upstream (empty)}{upstream (populated)}{baseline (empty)}{baseline (populated)}
+                \textbf{EcoIndex} & \textbf{D} (53,29) & \textbf{C} (69,70) & \textbf{D} (52,46) & \textbf{C} (69,70) & \textbf{D} (52,46) \\
+                Water Consumption (cl) & 2,90 & 2,41 & 2,93 & 2,41 & 2,93 \\
+                Greenhouse Gases (gCO2e) & 1,93 & 1,61 & 1,95 & 1,61 & 1,95 \\
+                Request number & 59 & 39 & 60 & 39 & 60 \\
+                Page Size (KB) & 12.231 (14.824) & 2.053 (4.627) & 11.986 (14.566) & 2.054 (4.630) & 11.988 (14.567) \\
+                DOM Size & 440 & 286 & 454 & 286 & 454 \\
+            \end{metricstable6}
 
-            L'analisi comparativa del test di Soak (15 thread sostenuti per 600 s) riassume i risultati attraverso tre pannelli:
+            \includegraphics[width=\textwidth]{graphs/home_ecoindex_cluster.png}
+
+            \begin{metricstable6}{Best practice}{public}{upstream (empty)}{upstream (populated)}{baseline (empty)}{baseline (populated)}
+                Cache headers (expires) & \ding{55} 43/47 cached & \ding{55} 25/29 cached & \ding{55} 45/49 cached & \ding{55} 25/29 cached & \ding{55} 45/49 cached \\
+                Compress resources ($\ge$95\%) & \ding{51} 98,3\% & \ding{51} 99\% & \ding{51} 98,6\% & \ding{51} 99\% & \ding{51} 98,6\% \\
+                Domini ($<$6) & \ding{55} 12 & \ding{55} 12 & \ding{55} 12 & \ding{55} 12 & \ding{55} 12 \\
+                Immagini ridimensionate nel browser & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
+                CSS/JS inline & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 \\
+                Errori HTTP & \ding{55} \textbf{1 errore} & \ding{51} 0 & \ding{55} \textbf{1 errore} & \ding{51} 0 & \ding{55} \textbf{1 errore} \\
+                Richieste HTTP ($\le$40) & \ding{55} \textbf{59} & \ding{51} 39 & \ding{55} \textbf{60} & \ding{51} 39 & \ding{55} \textbf{60} \\
+                Immagini inutili & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
+                CSS/JS minificati & \ding{55} 4/21 & \ding{55} 4/21 & \ding{55} 4/21 & \ding{55} 4/21 & \ding{55} 4/21 \\
+                Cookie su risorse statiche & \ding{55} \textbf{35 (11 KB)} & \ding{55} 17 (4,2 KB) & \ding{55} \textbf{37 (8,3 KB)} & \ding{55} 17 (4,4 KB) & \ding{55} \textbf{37 (8,3 KB)} \\
+                Redirect & \ding{51} 1 & \ding{51} 1 & \ding{51} 1 & \ding{51} 1 & \ding{51} 1 \\
+                Ottimizza bitmap & \ding{55} \textbf{16 immagini, guadagno $\sim$8.715 KB} & \ding{55} 1 immagine (617 KB) & \ding{55} \textbf{13 immagini, guadagno $\sim$3.197 KB} & \ding{55} 1 immagine (617 KB) & \ding{55} \textbf{13 immagini, guadagno $\sim$3.197 KB} \\
+                Ottimizza SVG & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+                Print stylesheet & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} \\
+                Social button standard & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 \\
+                Fogli di stile ($\le$10) & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 \\
+                HTTP/2 invece di HTTP/1 & \ding{55} 2/59 & \ding{55} 2/39 & \ding{55} 2/60 & \ding{55} 2/39 & \ding{55} 2/60 \\
+                Font standard & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom \\
+            \end{metricstable6}
+
+            L'analisi evidenzia una dicotomia comportamentale determinata dal livello di popolamento del database. In primo luogo, il confronto tra gli ambienti mette in luce l'impatto dei contenuti dinamici e degli asset multimediali sull'impronta ecologica lato client:
+        \begin{itemize}
+            \item \textbf{Degrado della classe ambientale e degli indicatori di consumo:} entrambi i rami locali \textit{empty} raggiungono la classe \textbf{C} con un \textit{EcoIndex} pari a $69,70$, un consumo idrico di $2,41\text{ cl}$ ed emissioni contenute a $1,61\text{ gCO}_2\text{e}$ per visita. L'introduzione dei contenuti sintetici nelle versioni \textit{populated} determina una flessione di $17,24$ punti ($-24,7\%$), portando il punteggio a $52,46$ (classe \textbf{D}) e incrementando i consumi. Tali valori risultano pressoché sovrapponibili a quelli misurati sull'istanza reale \textit{public} , validando la fedeltà dello scenario di carico sintetico rispetto all'ambiente di produzione;
+            \item \textbf{Esplosione del peso trasferito (\textit{Page Size}):} il fattore maggiormente responsabile del peggioramento dell'indice è l'aumento del volume di dati scaricati. Si verifica, infatti, un incremento di quasi sei volte del peso nel passaggio da \textit{empty} a \textit{populated} dovuto principalmente al caricamento delle fotografie degli eventi, delle storie e dei loghi degli sponsor memorizzati nel database;
+            \item \textbf{Espansione del DOM e delle richieste HTTP:} il popolamento dei template dinamicamente renderizzati da Django comporta un incremento del $+58,7\%$ della complessità strutturale della pagina e del $+53,8\%$ del numero di richieste HTTP, superando la soglia critica delle $40$ richieste raccomandata dalle \textit{best practice} GreenIT e allineandosi alle $59$ richieste di \textit{public}.
+        \end{itemize}
+
+        Il confronto diretto tra \textit{upstream} e \textit{baseline} (sia in configurazione \textit{empty} che \textit{populated}) evidenzia come gli interventi di ottimizzazione abbiano mantenuto invariati i parametri strutturali della vista: \textit{Request number} e punteggio \textit{EcoIndex}. Le lievissime variazioni riscontrate nel \textit{Page Size} rientrano nella normale variabilità fisiologica delle intestazioni HTTP e dei cookie di sessione. Tale invarianza lato client mostra come le modifiche introdotte sul ramo \textit{baseline} sono state progettate per agire sull'efficienza esecutiva del backend e sulla qualità statica del sorgente senza alterare la resa visiva né la struttura informativa della homepage. Allo stesso tempo, l'analisi delle \textit{best practice} di \textit{GreenIT-Analysis} rivela che i principali margini di miglioramento lato client sulla vista \textit{Home} risiedono ancora nella gestione degli asset multimediali caricati dagli utenti e nell'eliminazione dei cookie dalle risorse statiche.
+
+
+        \subsubsection{Analisi comparativa dei risultati su \textit{Events}}
+            \begin{metricstable6}{Metrica}{public}{upstream (empty)}{upstream (populated)}{baseline (empty)}{baseline (populated)}
+                \textbf{EcoIndex} & \textbf{G} (4,05) & \textbf{A} (83,39) & \textbf{G} (4,05) & \textbf{A} (83,39) & \textbf{G} (4,00) \\
+                Water Consumption (cl) & 4,38 & 2,00 & 4,38 & 2,00 & 4,38 \\
+                Greenhouse Gases (gCO2e) & 2,92 & 1,33 & 2,92 & 1,33 & 2,92 \\
+                Request number & 469 & 19 & 469 & 19 & 469 \\
+                Page Size (KB) & 443.430 (444.740) & 489 (1.331) & 286.517 (287.840) & 489 (1.326) & 286.511 (287.840) \\
+                DOM Size & 10.351 & 210 & 10.486 & 210 & 20.972 \\
+            \end{metricstable6}
+
+            \includegraphics[width=\textwidth]{graphs/events_ecoindex_cluster.png}
+
+            \begin{metricstable6}{Best practice}{public}{upstream (empty)}{upstream (populated)}{baseline (empty)}{baseline (populated)}
+                Cache headers (expires) & \ding{55} 427/429 cached & \ding{55} 13/15 cached & \ding{55} 463/465 cached & \ding{55} 13/15 cached & \ding{55} 463/465 cached \\
+                Compress resources ($\ge$95\%) & \ding{55} 56,3\% & \ding{51} 97,6\% & \ding{55} 57,6\% & \ding{51} 98\% & \ding{55} 57,6\% \\
+                Domini ($<$6) & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 \\
+                Immagini ridimensionate nel browser & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
+                CSS/JS inline & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 & \ding{55} 6 \\
+                Errori HTTP & \ding{55} \textbf{1 errore} & \ding{55} \textbf{1 errore} & \ding{55} \textbf{1 errore} & \ding{55} \textbf{1 errore} & \ding{55} \textbf{1 errore} \\
+                Richieste HTTP ($\le$40) & \ding{55} \textbf{469} & \ding{51} 19 & \ding{55} \textbf{469} & \ding{51} 19 & \ding{55} \textbf{469} \\
+                Immagini inutili & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
+                CSS/JS minificati & \ding{55} 7/19 & \ding{55} 4/10 & \ding{55} 4/10 & \ding{55} 4/10 & \ding{55} 8/20 \\
+                Cookie su risorse statiche & \ding{55} \textbf{425 (110,5 KB)} & \ding{55} 11 (1,9 KB) & \ding{55} \textbf{461 (77 KB)} & \ding{55} 11 (1,9 KB) & \ding{55} \textbf{461 (77 KB)} \\
+                Redirect & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 & \ding{51} 0 \\
+                Ottimizza bitmap & \ding{55} \textbf{348 immagini, guadagno $\sim$257.708 KB} & \ding{51} 0 & \ding{55} \textbf{141 immagini, guadagno $\sim$25.440 KB} & \ding{51} 0 & \ding{55} \textbf{651 immagini, guadagno $\sim$122.322 KB} \\
+                Ottimizza SVG & \ding{51} & \ding{51} & \ding{51} & \ding{51} & \ding{51} \\
+                Print stylesheet & \ding{55} & \ding{55} & \ding{55} & \ding{55} & \ding{55} \\
+                Social button standard & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 & \ding{55} 1 \\
+                Fogli di stile ($\le$10) & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 & \ding{51} 7 \\
+                HTTP/2 invece di HTTP/1 & \ding{55} 2/469 & \ding{55} 2/19 & \ding{55} 2/469 & \ding{55} 2/19 & \ding{55} 2/469 \\
+                Font standard & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom & \ding{55} 4 custom \\
+            \end{metricstable6}
+
+            L'analisi dei risultati relativi alla vista degli eventi (\textit{Events}) evidenzia in modo ancora più marcato rispetto alla homepage come la scalabilità ambientale dell'applicazione sia strettamente condizionata dalla gestione dei contenuti dinamici e dall'assenza di meccanismi di paginazione o caricamento differito (\textit{lazy loading}). Osservando il comportamento lungo l'asse del popolamento del database, si registra una transizione estrema tra gli ambienti isolati a database vuoto e quelli sottoposti a carico equiparato:
+
             \begin{itemize}
-                \item \textbf{Panel A:} scompone l'impronta energetica sui 10 minuti (15.943 J contro 16.182 J totali; 0,0886 contro 0,0875 J/ok\_req).
-                \item \textbf{Panel B:} utilizza medie mobili a 15 s lungo l'intervallo 0-600 s per dimostrare che la potenza è rimasta costante ($\sim$26,4 W per \textit{baseline} contro $\sim$26,8 W per \textit{upstream}) senza derive verso l'alto né \textit{thermal throttling}.
-                \item \textbf{Panel C:} traccia la latenza HTTP media mobile a 15 s dai log di JMeter su tutti i 600 s, confermando una reattività estremamente solida ($\sim$40,8 ms contro $\sim$38,6 ms, 0,00\% di errori) su oltre 274.000 richieste complessive.
+                \item \textbf{Passaggio dall'eccellenza ambientale al livello critico:} in assenza di eventi registrati, sia \textit{upstream (empty)} che \textit{baseline (empty)} raggiungono la classe \textbf{A} con un punteggio \textit{EcoIndex} pari a $83,39$, un consumo idrico minimo di $2,00\text{ cl}$ ed emissioni di appena $1,33\text{ gCO}_2\text{e}$ per visita. Al contrario, nelle configurazioni \textit{populated} e \textit{public} l'indice crolla di quasi $80$ punti ($-95,1\%$), precipitando nella peggiore fascia di merito ambientale (\textbf{G}, con punteggio $4,05$ su \textit{public}, \textit{upstream (populated)} e $4,00$ su \textit{baseline (populated)}), con un incremento del $+119\%$ sia del consumo idrico sia delle emissioni di gas serra;
+                \item \textbf{Moltiplicazione delle richieste HTTP e del peso trasferito:} il rendering simultaneo dell'intero elenco degli eventi e delle relative locandine fa lievitare le transazioni HTTP da $19$ a $469$ ($24,7\times$, oltre undici volte sopra la soglia massima di $40$ richieste raccomandata da GreenIT) in tutte e tre le istanze popolate. Parallelamente, il peso compresso della pagina passa dai $489\text{ KB}$ degli ambienti \textit{empty} a $286.517\text{ KB}$ ($\sim 280\text{ MB}$) su \textit{upstream (populated)} e $286.511\text{ KB}$ su \textit{baseline (populated)}, fino a toccare i $443.430\text{ KB}$ ($\sim 433\text{ MB}$) sull'istanza di produzione \textit{public}. Tale divario di circa $157\text{ MB}$ tra l'ambiente reale e le simulazioni locali è imputabile alla presenza in produzione di immagini caricate dagli organizzatori a risoluzione originale e prive di compressione ottimizzata.
             \end{itemize}
+
+            Dal confronto tra \textit{upstream} e \textit{baseline} emergono, infine, due indicazioni progettuali fondamentali. Da un lato, a database vuoto le due architetture mostrano prestazioni ecologiche sovrapponibil: classe \textbf{A}, $83,39$, con una lieve riduzione del peso non compresso su \textit{baseline (empty)} grazie all'ottimizzazione degli asset statici di base. Dall'altro, sotto simulazione del carico reale, le ottimizzazioni applicate sul codice sorgente e sulle risorse statiche del repository non sono sufficienti da sole a compensare il peso dei contenuti generati dagli utenti. Le \textit{best practice} di \textit{GreenIT-Analysis} confermano infatti che il collo di bottiglia principale della vista \textit{Events} risiede nella mancanza di una pipeline automatica di ridimensionamento e compressione delle immagini caricate nel database, nella compressione HTTP complessiva ferma al $57,6\%$ (sotto la soglia del $95\%$) e nell'invio di cookie su $461$ risorse statiche con overhead di $77\text{ KB}$.
+
+    \subsection{Analisi prestazionale ed energetica sotto carico di sistema (JMeter ed EnergiBridge)}
+
+        \subsubsection{Definizione dei piani di test (\textit{workload}) e strumentazione energetica}
+
+            L'analisi sperimentale è stata strutturata seguendo un approccio comparativo \textit{before/after}, volto a valutare l'impatto prestazionale ed energetico delle modifiche introdotte rispetto allo stato iniziale del progetto \textit{Django Girls} (Django 4.2.30, Python 3.12.16). A tal fine, sono state messe a confronto tre configurazioni applicative:
+            \begin{itemize}
+                \item \textbf{\textit{upstream}:} corrispondente al progetto originale di riferimento;
+                \item \textbf{\textit{baseline}:} rappresentativa della versione di partenza rifattorizzata e predisposta per l'analisi;
+                \item \textbf{\textit{thumbnail}:} includente l'estensione funzionale sviluppata dal team per la gestione e la generazione automatica delle miniature.
+            \end{itemize}
+
+            Per isolare l'incidenza dell'accesso ai dati e dei contenuti multimediali, gli esperimenti sono stati eseguiti sia in ambiente isolato con database vuoto (\textit{empty}) sia in ambiente popolato (\textit{populated}). Tutte le sessioni di misura sono state condotte in locale in condizioni strettamente controllate su una postazione MacBook Pro (chip Apple M5 Pro, $48\text{ GB}$ di RAM, macOS), riducendo al minimo i processi in background (connettività Wi-Fi e Bluetooth disattivate, luminosità dello schermo fissata al $65\%$, assenza di altri programmi o finestre attive) al fine di garantire la piena riproducibilità delle rilevazioni.
+
+            \paragraph{Piani di test (Apache JMeter):} Apache JMeter è stato impiegato per generare \textit{workload} HTTP concorrenti verso gli endpoint dell'applicazione e rilevare il \textit{throughput}, il tasso di errore e la distribuzione dei tempi di risposta (latenza media e novantacinquesimo percentile, $p95$). In coerenza con la metodologia di riferimento, sono stati definiti quattro profili di carico distinti tramite piani \textit{.jmx} dedicati:
+            \begin{itemize}
+                \item \textbf{Load test (\textit{load.jmx}):} valuta il comportamento del sistema sotto un carico sostenuto e realistico su finestre di circa $10\text{ s}$;
+                \item \textbf{Stress test (\textit{stress.jmx}):} osserva la tenuta del backend in condizioni di concorrenza elevata su finestre di circa $32\text{ s}$;
+                \item \textbf{Spike test (\textit{spike.jmx}):} analizza la reattività e la capacità di recupero a fronte di picchi improvvisi di traffico su finestre di circa $42\text{ s}$;
+                \item \textbf{Soak test (\textit{soak.jmx}):} verifica la stabilità operativa e l'assenza di degrado progressivo sotto carico prolungato per $10$ minuti ($600\text{ s}$).
+            \end{itemize}
+            I log grezzi di esecuzione (\textit{.jtl}) e i riepiloghi aggregati (\textit{jmeterResults.txt}) sono stati elaborati automaticamente tramite script Python per produrre i grafici comparativi e le tabelle sinottiche discusse nei paragrafi seguenti.
+
+            \paragraph{Strumentazione energetica (EnergiBridge v0.0.7):} EnergiBridge (\textit{v0.0.7}) è stato utilizzato per campionare in tempo reale l'assorbimento energetico complessivo di sistema (\textit{SYSTEM\_POWER}), unitamente alla telemetria hardware (frequenza e utilizzo dei core CPU, temperatura e memoria allocata), durante l'esecuzione del backend sotto carico. Per ciascuna configurazione è stata registrata preliminarmente una misurazione a riposo (\textit{idle\_baseline.csv}) per stimare la potenza statica di riferimento e ricavare l'energia incrementale imputabile esclusivamente al \textit{workload}. Le misurazioni sono state ripetute su più esecuzioni indipendenti (\textit{run\_1.csv}--\textit{run\_n.csv}), fissando $n = 10$ per i \textit{Load test}, $n = 3$ per gli \textit{Stress} e gli \textit{Spike test}, e $n = 1$ per i \textit{Soak test}, aggregando infine i dati tramite la mediana per mitigare eventuali fluttuazioni transitorie del sistema operativo.
+
+        \subsubsection{Risultati sperimentali in condizioni isolate: \textit{upstream (empty)} vs \textit{baseline (empty)}}
+
+            \paragraph{Prestazioni e stabilità (JMeter):} negli scenari di carico nominale e prolungato (\textit{Load} e \textit{Soak}) con database vuoto (\textit{empty}), le configurazioni \textit{upstream (empty)} e \textit{baseline (empty)} mantengono un \textit{throughput} elevato e regolare, con latenze medie e di coda ($p95$) particolarmente contenute ($3,8\text{ ms}$ / $5,0\text{ ms}$ nel \textit{Load}; $38,6\text{--}40,8\text{ ms}$ / $54,0\text{--}59,0\text{ ms}$ nel \textit{Soak}) e nessun errore HTTP registrato ($0,00\%$). Negli scenari di saturazione (\textit{Stress} e \textit{Spike}) sul medesimo ambiente \textit{empty}, entrambe le versioni manifestano invece una flessione del \textit{throughput} accompagnata da errori HTTP ($8,22\%\text{--}9,05\%$ nello \textit{Spike}; $19,17\%\text{--}21,35\%$ nello \textit{Stress}) e da un marcato innalzamento delle latenze medie e al $95^\circ$ percentile (oltre $3.100\text{ ms}$), imputabile alla saturazione delle connessioni in ingresso e all'accodamento delle richieste sul server WSGI. Nel complesso, il confronto diretto tra \textit{upstream (empty)} e \textit{baseline (empty)} evidenzia un comportamento prestazionale pressoché equivalente in tutti e quattro i profili di carico, con una leggera superiorità di \textit{baseline (empty)} nella gestione dei picchi e della saturazione (dove completa rispettivamente $298$ e $607$ richieste valide in più rispetto a \textit{upstream (empty)}).
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig1_jmeter_throughput_empty.pdf}
+                \caption{Confronto del \textit{throughput} (JMeter) tra \textit{upstream (empty)} e \textit{baseline (empty)} sui quattro profili di carico.}
+            \end{figure}
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig2_jmeter_latency_empty.pdf}
+                \caption{Confronto della latenza media e $p95$ (JMeter) tra \textit{upstream (empty)} e \textit{baseline (empty)} sui quattro profili di carico.}
+            \end{figure}
+
+            \paragraph{Consumo energetico e ripetibilità (EnergiBridge):} in ambiente \textit{empty}, \textit{upstream} e \textit{baseline} presentano un fabbisogno energetico totale e incrementale per singola richiesta completata con successo ($\text{J/ok\_req}$) sensibilmente inferiore rispetto alle corrispondenti istanze popolate (\textit{deploy}), mantenendo valori molto vicini tra loro. Nel \textit{Load test} ($n = 10$), l'energia totale di sistema mostra distribuzioni compatte attorno alla mediana per entrambe le versioni ($123,98\text{ J}$ per \textit{upstream (empty)} contro $124,26\text{ J}$ per \textit{baseline (empty)}, con un'energia incrementale unitaria di $0,06562\text{ J/ok\_req}$ contro $0,06613\text{ J/ok\_req}$), caratterizzate solo da rari valori anomali isolati verso l'alto legati a processi transitori del sistema operativo. Negli scenari \textit{Stress} e \textit{Soak}, \textit{baseline (empty)} contiene maggiormente la potenza di picco ($29,13\text{ W}$ contro $31,03\text{ W}$ nello \textit{Stress}; $30,48\text{ W}$ contro $32,69\text{ W}$ nel \textit{Soak}) e migliora del $2,83\%$ l'efficienza energetica per richiesta valida sotto stress ($0,15454\text{ J/ok\_req}$ contro $0,15904\text{ J/ok\_req}$).
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig3_energibridge_efficiency_empty.pdf}
+                \caption{Confronto dell'efficienza energetica e della distribuzione dei consumi (EnergiBridge) tra \textit{upstream (empty)} e \textit{baseline (empty)}.}
+            \end{figure}
+
+            \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 123,98 J & 65,62 J & 0,06562 J & 12,16 / 28,84 W & 10.000 (0,00\%) & 3,8 / 5,0 ms \\
+                baseline & 124,26 J & 66,13 J & 0,06613 J & 12,20 / 23,60 W & 10.000 (0,00\%) & 3,8 / 5,0 ms \\
+            \end{metricstable7}
+
+            \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 793,50 J & 599,62 J & 0,15904 J & 24,60 / 31,03 W & 11.311 (21,35\%) & 781,0 / 3476,0 ms \\
+                baseline & 812,29 J & 613,94 J & 0,15454 J & 25,29 / 29,13 W & 11.918 (19,17\%) & 766,9 / 3658,0 ms \\
+            \end{metricstable7}
+
+            \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 680,59 J & 395,98 J & 0,09008 J & 16,17 / 27,48 W & 13.188 (9,05\%) & 342,8 / 3161,0 ms \\
+                baseline & 679,69 J & 423,53 J & 0,09421 J & 16,15 / 27,27 W & 13.486 (8,22\%) & 337,0 / 3234,0 ms \\
+            \end{metricstable7}
+
+            \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 16.182,30 J & 12.219,28 J & 0,08754 J & 26,82 / 32,69 W & 139.586 (0,00\%) & 38,6 / 54,0 ms \\
+                baseline & 15.942,91 J & 11.949,37 J & 0,08859 J & 26,42 / 30,48 W & 134.890 (0,00\%) & 40,8 / 59,0 ms \\
+            \end{metricstable7}
+
+        \subsubsection{Risultati sperimentali sotto carico equiparato: \textit{upstream (populated)} vs \textit{baseline (populated)} vs \textit{thumbnail (populated)}}
+
+            \paragraph{Throughput, latenza e affidabilità (JMeter):} nell'ambiente popolato (\textit{populated} / \textit{deploy}), l'elaborazione legata alle interrogazioni sul database e al rendering dei contenuti dinamici modera il \textit{throughput} nominale rispetto al caso \textit{empty}, ma introduce una regolazione naturale del flusso che consente al sistema di assorbire i carichi senza generare alcun errore HTTP in nessuno dei quattro scenari ($0,00\%$ di errori in \textit{Load}, \textit{Stress}, \textit{Spike} e \textit{Soak}). Le configurazioni \textit{upstream (populated)} e \textit{baseline (populated)} mantengono prestazioni e latenze pressoché identiche tra loro (ad esempio $8,5\text{ ms}$ / $11,0\text{ ms}$ nel \textit{Load}; $92,9\text{ ms}$ / $114,0\text{ ms}$ contro $92,8\text{ ms}$ / $113,0\text{ ms}$ nel \textit{Soak}), mentre l'amplificazione delle latenze di coda ($p95$) negli scenari \textit{Stress} e \textit{Spike} risulta significativamente meno marcata rispetto all'ambiente \textit{empty} (scendendo da oltre $3.100\text{ ms}$ a circa $1.477\text{--}1.501\text{ ms}$). Al contrario, l'introduzione della funzionalità \textit{thumbnail} riduce il \textit{throughput} in modo evidente nei test \textit{Load} e \textit{Soak} (dove le richieste completate nei $600\text{ s}$ passano da $73.480$ a $66.178$, pari a $-9,9\%$) e determina latenze medie e $p95$ sensibilmente superiori ($17,2\text{ ms}$ / $27,0\text{ ms}$ nel \textit{Load}, più che raddoppiate rispetto a \textit{baseline}), per effetto del costo computazionale aggiuntivo legato alla gestione e generazione delle miniature.
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig1_jmeter_throughput_populated.pdf}
+                \caption{Confronto del \textit{throughput} (JMeter) tra \textit{upstream (populated)}, \textit{baseline (populated)} e \textit{thumbnail (populated)} sui quattro profili di carico.}
+            \end{figure}
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig2_jmeter_latency_populated.pdf}
+                \caption{Confronto della latenza media e $p95$ (JMeter) tra \textit{upstream (populated)}, \textit{baseline (populated)} e \textit{thumbnail (populated)} sui quattro profili di carico.}
+            \end{figure}
+
+            \paragraph{Efficienza energetica e profilo temporale di potenza (EnergiBridge):} il popolamento del database incrementa sia l'energia totale consumata sia l'energia incrementale per richiesta valida rispetto all'ambiente \textit{empty}, con un impatto particolarmente evidente nei carichi sostenuti e prolungati: nel \textit{Soak test}, l'energia incrementale unitaria passa da circa $0,088\text{ J/ok\_req}$ a $0,15711\text{ J/ok\_req}$ su \textit{baseline (populated)} ($+77,3\%$). Tra le istanze popolate, \textit{upstream (populated)} e \textit{baseline (populated)} mostrano consumi allineati, con \textit{baseline} leggermente più parsimoniosa in termini di energia totale di sistema in tutti gli scenari ($155,91\text{ J}$ contro $158,93\text{ J}$ nel \textit{Load}; $807,65\text{ J}$ contro $814,81\text{ J}$ nello \textit{Stress}; $828,05\text{ J}$ contro $838,14\text{ J}$ nello \textit{Spike}; $15.564,48\text{ J}$ contro $15.584,72\text{ J}$ nel \textit{Soak}). La variante \textit{thumbnail (populated)}, invece, incrementa costantemente l'energia incrementale per richiesta valida ($0,11123\text{ J/ok\_req}$ nel \textit{Load}, $+17,4\%$ rispetto a \textit{baseline}; $0,17183\text{ J/ok\_req}$ nel \textit{Soak}, $+9,4\%$) e registra un consumo complessivo leggermente superiore a regime (\textit{warmed}) rispetto all'esecuzione a freddo (\textit{unwarmed}).
+
+            L'osservazione del profilo temporale della potenza istantanea (\textit{SYSTEM\_POWER}) durante il \textit{Load test} consente di distinguere nettamente la fase a riposo (\textit{idle}) dal plateau attivo di elaborazione. Confrontando \textit{baseline} e \textit{thumbnail} (\textit{warmed}, \textit{deploy}), si osserva che la variante \textit{thumbnail} non innalza il picco massimo di potenza istantanea ($24,56\text{ W}$ contro $26,37\text{ W}$), bensì estende la durata del plateau ad alto assorbimento e ritarda il rientro verso la baseline a riposo, confermando la dinamica energetica nota come \textit{race-to-idle}.
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig3_energibridge_efficiency_populated.pdf}
+                \caption{Confronto dell'efficienza energetica e della distribuzione dei consumi (EnergiBridge) tra \textit{upstream (populated)}, \textit{baseline (populated)} e \textit{thumbnail (populated)}.}
+            \end{figure}
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig4_energibridge_power_profile_baseline.pdf}
+                \caption{Profilo temporale della potenza istantanea (\texttt{SYSTEM\_POWER}) su \textit{baseline (populated)} durante il \textit{Load test} a regime (\textit{warmed}).}
+            \end{figure}
+
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/fig4_energibridge_power_profile_thumbnail.pdf}
+                \caption{Profilo temporale della potenza istantanea (\texttt{SYSTEM\_POWER}) su \textit{thumbnail (populated)} durante il \textit{Load test} a regime (\textit{warmed}).}
+            \end{figure}
+
+            \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 158,93 J & 92,98 J & 0,09298 J & 15,44 / 26,58 W & 10.000 (0,00\%) & 8,5 / 11,0 ms \\
+                baseline & 155,91 J & 94,77 J & 0,09477 J & 15,20 / 26,37 W & 10.000 (0,00\%) & 8,5 / 11,0 ms \\
+                thumbnail & 174,04 J & 111,23 J & 0,11123 J & 16,84 / 24,56 W & 10.000 (0,00\%) & 17,2 / 27,0 ms \\
+            \end{metricstable7}
+
+            \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 814,81 J & 599,19 J & 0,17259 J & 25,42 / 28,75 W & 10.415 (0,00\%) & 1099,9 / 1477,0 ms \\
+                baseline & 807,65 J & 608,22 J & 0,17514 J & 25,20 / 27,28 W & 10.418 (0,00\%) & 1101,7 / 1477,0 ms \\
+                thumbnail & 771,45 J & 578,66 J & 0,17647 J & 23,99 / 26,61 W & 9.837 (0,00\%) & 1210,9 / 1627,0 ms \\
+            \end{metricstable7}
+
+            \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 838,14 J & 555,57 J & 0,12414 J & 19,87 / 28,12 W & 13.426 (0,00\%) & 378,2 / 1501,0 ms \\
+                baseline & 828,05 J & 567,68 J & 0,12686 J & 19,64 / 27,84 W & 13.425 (0,00\%) & 378,9 / 1500,0 ms \\
+                thumbnail & 854,10 J & 607,35 J & 0,13184 J & 20,26 / 27,10 W & 13.820 (0,00\%) & 367,6 / 1644,0 ms \\
+            \end{metricstable7}
+
+            \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+                upstream & 15.584,72 J & 11.551,92 J & 0,15725 J & 25,84 / 28,73 W & 73.464 (0,00\%) & 92,9 / 114,0 ms \\
+                baseline & 15.564,48 J & 11.544,58 J & 0,15711 J & 25,80 / 29,17 W & 73.480 (0,00\%) & 92,8 / 113,0 ms \\
+                thumbnail & 15.130,11 J & 11.371,21 J & 0,17183 J & 25,08 / 26,97 W & 66.178 (0,00\%) & 106,2 / 127,0 ms \\
+            \end{metricstable7}
+
+    \subsection{Analisi energetica granulare a livello di codice (Microbenchmarking)}
+        \subsubsection{Selezione delle componenti critiche e configurazione dei benchmark}
+        \subsubsection{Confronto prestazionale ed energetico nelle configurazioni \textit{empty}}
+        \subsubsection{Confronto prestazionale ed energetico nelle configurazioni \textit{populated}}
