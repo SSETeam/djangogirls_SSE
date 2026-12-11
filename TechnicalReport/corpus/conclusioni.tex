@@ -1,26 +1,89 @@
 \chapter{Conclusioni}
 
-% Corpo introduttivo delle conclusioni: sintesi olistica dell'indagine condotta sulle tre dimensioni della sostenibilità (tecnico-ambientale, sociale ed economica) e bilancio complessivo sul progetto Django Girls.
-
     \section{Bilancio della sostenibilità tecnico-ambientale}
-        \subsection{Architettura della soluzione proposta e sviluppi futuri}
-        La soluzione proposta implementa l'uso di \textit{easy-thumbnails} nel template delle card degli eventi, \texttt{templates/includes/\_event.html}, renderizzato nella pagina \texttt{/en/events}: prima della modifica ogni card utilizzava come sfondo CSS direttamente l'immagine originale dell'evento (un file JPEG che può superare i 3000x2000 pixel), mentre dopo la modifica il template serve una miniatura ritagliata alle dimensioni effettive della card. La modifica interessa due righe del template: la riga di caricamento dei tag e la riga del \texttt{div} della card.
+        Sulla base dei risultati ottenuti, si propone la soluzione al bottleneck causato dalle card evento analizzata in fase di micro-benchmarking, che sarà ora discussa nei suoi dettagli implementativi e soggetta ad un ciclo di analisi con il nome di ``thumbnail''.
+        \subsection{Architettura della soluzione proposta}
+        La soluzione proposta implementa l'uso di \textit{easy-thumbnails} nel template delle card degli eventi, \textit{templates/includes/\_event.html}, renderizzato nella pagina \textit{/en/events}: prima della modifica ogni card utilizzava come sfondo CSS direttamente l'immagine originale dell'evento (un file JPEG che può superare i 3000x2000 pixel), mentre dopo la modifica il template serve una miniatura ritagliata alle dimensioni effettive della card. La modifica interessa due righe del template: la riga di caricamento dei tag e la riga del \textit{div} della card.
 
-        \begin{txtverbatim}[caption={Template \texttt{templates/includes/\_event.html} prima della modifica}]
+        \begin{txtverbatim}[caption={Template \textit{templates/includes/\_event.html} prima della modifica}]
 {% load i18n %}
 <div class="col-md-4 event"{% if event.photo %} style="background-image: url({{ event.photo.url }})"{% endif %}>
         \end{txtverbatim}
 
-        \begin{txtverbatim}[caption={Template \texttt{templates/includes/\_event.html} dopo la modifica: il tag \texttt{thumbnail} serve la miniatura con alias \texttt{event\_card}}]
+        \begin{txtverbatim}[caption={Template \textit{templates/includes/\_event.html} dopo la modifica: il tag \textit{thumbnail} serve la miniatura con alias \textit{event\_card}}]
 {% load i18n thumbnail %}
 <div class="col-md-4 event"{% if event.photo %}{% thumbnail event.photo "event_card" as im %} style="background-image: url({{ im.url }})"{% endif %}>
         \end{txtverbatim}
 
-        L'alias \texttt{event\_card} è configurato in \texttt{djangogirls/settings.py} dentro \texttt{THUMBNAIL\_ALIASES} come \texttt{"event\_card": \{"size": (356, 210), "crop": True\}}: una miniatura di 356x210 pixel con ritaglio, pari all'ingombro reale della card nella griglia della pagina eventi. Il tag \texttt{thumbnail} genera la miniatura \textit{on demand} alla prima richiesta (costo di decodifica e compressione pagato una sola volta per immagine); dalla richiesta successiva il file resta in cache sullo storage e nel database interno di \textit{easy-thumbnails}, e il template si limita a servirne l'URL.
+        L'alias \textit{event\_card} è configurato in \textit{djangogirls/settings.py} dentro \textit{THUMBNAIL\_ALIASES} come \textit{"event\_card": \{"size": (356, 210), "crop": True\}}: una miniatura di 356x210 pixel con ritaglio, pari all'ingombro reale della card nella griglia della pagina eventi. Il tag \textit{thumbnail} genera la miniatura \textit{on demand} alla prima richiesta (costo di decodifica e compressione pagato una sola volta per immagine); dalla richiesta successiva il file resta in cache sullo storage e nel database interno di \textit{easy-thumbnails}, e il template si limita a servirne l'URL.
 
-        Il ruolo generale dello script aggiunto nei \textit{management commands} (\texttt{core/management/commands/warm\_event\_thumbnails.py}, eseguibile con \texttt{python manage.py warm\_event\_thumbnails [--alias event\_card]}) è il \textbf{pre-warming delle miniature}: lo script scorre tutti gli eventi con una foto associata e invoca \texttt{get\_thumbnailer(event.photo)[alias]} per ciascuno, pre-generando la miniatura prima che arrivi qualsiasi richiesta utente. In questo modo la prima richiesta HTTP successiva all'inserimento di un nuovo evento trova di norma la cache già calda, eliminando il costo di compressione \textit{one-time} dall'esperienza dell'utente. Lo script è idempotente e concepito per essere eseguito sia on-demand che a intervalli regolari (es., via \textit{cron}): a ogni esecuzione ricontrolla l'intero insieme degli eventi, salta le immagini non valide (registrando un avviso su \texttt{stderr}) e riporta in output il numero di miniature scaldate e di quelle fallite, risultando \textit{safe to run repeatedly}. Come sviluppo futuro si potrebbe estendere il pre-warming agli altri alias definiti in \texttt{THUMBNAIL\_ALIASES} (\texttt{coach}, \texttt{sponsor}) e affiancare un \texttt{thumbnail\_cleanup} periodico per ripulire le miniature orfane.
+        Il ruolo generale dello script aggiunto nei \textit{management commands} (\textit{core/management/commands/warm\_event\_thumbnails.py}, eseguibile con \textit{python manage.py warm\_event\_thumbnails [--alias event\_card]}) è il \textbf{pre-warming delle miniature}: lo script scorre tutti gli eventi con una foto associata e invoca \textit{get\_thumbnailer(event.photo)[alias]} per ciascuno, pre-generando la miniatura prima che arrivi qualsiasi richiesta utente. In questo modo la prima richiesta HTTP successiva all'inserimento di un nuovo evento trova di norma la cache già calda, eliminando il costo di compressione \textit{one-time} dall'esperienza dell'utente. Lo script è idempotente e concepito per essere eseguito sia on-demand che a intervalli regolari (es., via \textit{cron}): a ogni esecuzione ricontrolla l'intero insieme degli eventi, salta le immagini non valide (registrando un avviso su \textit{stderr}) e riporta in output il numero di miniature scaldate e di quelle fallite, risultando \textit{safe to run repeatedly}. Come sviluppo futuro si potrebbe estendere il pre-warming agli altri alias definiti in \textit{THUMBNAIL\_ALIASES} (\textit{coach}, \textit{sponsor}) e affiancare un \textit{thumbnail\_cleanup} periodico per ripulire le miniature orfane.
+
+        \subsubsection{Analisi tecnico-ambientale di thumbnail server-side}
+        Per valutare l'impatto dell'introduzione dei meccanismi di caching e ridimensionamento dinamico delle immagini implementati sul ramo \textit{thumbnail}, i quattro piani di carico di JMeter (\textit{load.jmx}, \textit{stress.jmx}, \textit{spike.jmx}, \textit{soak.jmx}) sono stati eseguiti sull'ambiente \textit{thumbnail} con database PostgreSQL popolato. Poiché in presenza di database popolato le configurazioni \textit{baseline} e \textit{upstream} mostrano un comportamento prestazionale ed energetico sostanzialmente convergente, questa sezione confronta direttamente \textit{thumbnail} con \textit{baseline} (\textit{populated}) per una maggiore leggibilità (le tabelle e i grafici riportano i dati di tutti e tre i branches per completezza). In tutti gli scenari il sistema completa le esecuzioni senza errori HTTP né ricorso allo swap (0~B), registrando un incremento medio dell'occupazione massima di memoria pari al $+5{,}66\%$, dovuto alle strutture di caching in memoria e ai buffer di elaborazione grafica.
+        \begin{itemize}
+            \item \textbf{Load test:} tutte le 10.000 richieste vengono completate senza errori, ma l'elaborazione delle miniature raddoppia la latenza media (da 8,5~ms a 16,7~ms, $+96{,}47\%$) e riduce il throughput del $-14{,}62\%$. Di conseguenza, l'energia totale mediana cresce del $+6{,}41\%$ e il picco di potenza sale del $+13{,}69\%$.
+            \item \textbf{Stress test:} sotto saturazione continua (150 thread), \textit{thumbnail} completa 9.837 richieste ($-5{,}58\%$ rispetto alle 10.418 di \textit{baseline}), con un calo del throughput del $-9{,}14\%$ e un aumento della latenza media del $+9{,}91\%$. Il minor volume di traffico smaltito riduce l'energia totale mediana del $-4{,}48\%$ e il picco di potenza del $-2{,}46\%$, mantenendo il costo energetico unitario sostanzialmente invariato ($+1{,}16\%$).
+            \item \textbf{Spike test:} a fronte di picchi improvvisi, la cache permette a \textit{thumbnail} di assorbire meglio il transitorio completando 13.820 richieste ($+2{,}94\%$), incrementando il throughput del $+2{,}39\%$ e riducendo la latenza media del $-2{,}98\%$ (con $p_{95}$ a $+9{,}60\%$ per i \emph{cache miss}). L'energia totale aumenta del $+3{,}15\%$ per il maggior lavoro svolto, ma il costo unitario per richiesta resta pressoché identico ($+0{,}20\%$) con picchi di potenza inferiori del $-2{,}66\%$.
+            \item \textbf{Soak test:} nei 10 minuti continuativi il sistema mantiene piena stabilità senza errori, registrando una flessione del throughput ($-9{,}94\%$) e un aumento della latenza media ($+14{,}44\%$). L'energia totale scende del $-2{,}79\%$ e il picco di potenza del $-7{,}54\%$, mentre il costo energetico per richiesta completata aumenta del $+7{,}94\%$ rispetto a \textit{baseline}.
+        \end{itemize}
+
+        In sintesi, rispetto a \textit{baseline}, il ridimensionamento delle immagini introduce lato server un sovraccarico computazionale e di memoria ($+5{,}66\%$) che nei carichi continuativi riduce il throughput fino al $-14{,}62\%$ e alza il costo energetico unitario fino al $+7{,}94\%$, pur migliorando la risposta ai picchi improvvisi nello spike test ($+2{,}94\%$ di richieste servite). Tale costo aggiuntivo sul backend rappresenta tuttavia un investimento architetturale volto a ridurre la dimensione dei payload trasmessi, ammortizzabile tramite il risparmio energetico sulla rete e sui dispositivi client in presenza di un adeguato \emph{cache hit ratio}.
+
+        \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/thumbnail_key_findings.pdf}
+        \end{figure}
+        
+        \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 158,93 J & 92,98 J & 0,09298 J & 15,44 / 26,58 W & 10.000 (0,00\%) & 8,5 / 11,0 ms \\
+            baseline & 155,91 J & 94,77 J & 0,09477 J & 15,20 / 26,37 W & 10.000 (0,00\%) & 8,5 / 11,0 ms \\
+            thumbnail & 174,04 J & 111,23 J & 0,11123 J & 16,84 / 24,56 W & 10.000 (0,00\%) & 17,2 / 27,0 ms \\
+        \end{metricstable7}
+
+        \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 814,81 J & 599,19 J & 0,17259 J & 25,42 / 28,75 W & 10.415 (0,00\%) & 1099,9 / 1477,0 ms \\
+            baseline & 807,65 J & 608,22 J & 0,17514 J & 25,20 / 27,28 W & 10.418 (0,00\%) & 1101,7 / 1477,0 ms \\
+            thumbnail & 771,45 J & 578,66 J & 0,17647 J & 23,99 / 26,61 W & 9.837 (0,00\%) & 1210,9 / 1627,0 ms \\
+        \end{metricstable7}
+
+        \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 838,14 J & 555,57 J & 0,12414 J & 19,87 / 28,12 W & 13.426 (0,00\%) & 378,2 / 1501,0 ms \\
+            baseline & 828,05 J & 567,68 J & 0,12686 J & 19,64 / 27,84 W & 13.425 (0,00\%) & 378,9 / 1500,0 ms \\
+            thumbnail & 854,10 J & 607,35 J & 0,13184 J & 20,26 / 27,10 W & 13.820 (0,00\%) & 367,6 / 1644,0 ms \\
+        \end{metricstable7}
+
+        \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 15.584,72 J & 11.551,92 J & 0,15725 J & 25,84 / 28,73 W & 73.464 (0,00\%) & 92,9 / 114,0 ms \\
+            baseline & 15.564,48 J & 11.544,58 J & 0,15711 J & 25,80 / 29,17 W & 73.480 (0,00\%) & 92,8 / 113,0 ms \\
+            thumbnail & 15.130,11 J & 11.371,21 J & 0,17183 J & 25,08 / 26,97 W & 66.178 (0,00\%) & 106,2 / 127,0 ms \\
+        \end{metricstable7}
+        
+        \subsubsection{Analisi tecnico-ambientale di thumbnail client-side}
+        Ripetendo le rilevazioni EcoIndex sulle pagine home ed events di \textit{thumbnail}. La prima tabella espone i confronti dei dati EcoIndex sulla pagina \textit{home}, la seconda sulla pagina \textit{events}. Si escludono le ``Best practices'' per brevità, a causa delle scarse differenze.
+
+        \begin{metricstable7}{Metrica}{public}{upstream (empty)}{upstream (populated)}{baseline (empty)}{baseline (populated)}{thumbnail}
+                \textbf{EcoIndex} & \textbf{D} (53,29) & \textbf{C} (69,70) & \textbf{D} (52,46) & \textbf{C} (69,70) & \textbf{D} (52,46) & \textbf{C} (57,29) \\
+                Water Consumption (cl) & 2,90 & 2,41 & 2,93 & 2,41 & 2,93 & 2,78 \\
+                Greenhouse Gases (gCO2e) & 1,93 & 1,61 & 1,95 & 1,61 & 1,95 &1,85 \\
+                Request number & 59 & 39 & 60 & 39 & 60 & 60\\
+                Page Size (KB) & 12.231 (14.824) & 2.053 (4.627) & 11.986 (14.566) & 2.054 (4.630) & 11.988 (14.567) & 2214 (4797)\\
+                DOM Size & 440 & 286 & 454 & 286 & 454 & 454\\
+        \end{metricstable7}
+
+        \begin{metricstable7}{Metrica}{public}{upstream (empty)}{upstream (populated)}{baseline (empty)}{baseline (populated)}{thumbnail}
+                \textbf{EcoIndex} & \textbf{G} (4,05) & \textbf{A} (83,39) & \textbf{G} (4,05) & \textbf{A} (83,39) & \textbf{G} (4,00) & \textbf{G} (8,13) \\
+                Water Consumption (cl) & 4,38 & 2,00 & 4,38 & 2,00 & 4,38 & 4,26 \\
+                Greenhouse Gases (gCO2e) & 2,92 & 1,33 & 2,92 & 1,33 & 2,92 & 2,84 \\
+                Request number & 469 & 19 & 469 & 19 & 469 & 469 \\
+                Page Size (KB) & 443.430 (444.740) & 489 (1.331) & 286.517 (287.840) & 489 (1.326) & 286.511 (287.840) & 2919 (4338) \\
+                DOM Size & 10.351 & 210 & 10.486 & 210 & 20.972 & 10486 \\
+        \end{metricstable7}
+
+        In sintesi, thumbnail presenta un miglioramento di tutte le metriche ad eccezione del numero di request e della dimensione del DOM, che non sono aspetti influenzati dalle modifiche in analisi. Risultati notevoli si hanno in particolare sulle page size di entrambe le pagine (con una diminuizione di circa l'82\% delle dimensioni della pagina del menù e del 99\% della pagina events), cosa che ha portato il punteggio EcoIndex di events ad un incremento di circa il 103\%.
 
         \subsection{Quadro sinottico dei guadagni prestazionali ed ecologici}
+        
         \subsection{Limitazioni sperimentali e minacce alla validità dei risultati}
 
     \section{Valutazione della sostenibilità sociale}

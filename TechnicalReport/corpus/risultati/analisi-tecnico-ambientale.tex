@@ -129,136 +129,141 @@
             Dal confronto tra \textit{upstream} e \textit{baseline} emergono, infine, due indicazioni progettuali fondamentali. Da un lato, a database vuoto le due architetture mostrano prestazioni ecologiche sovrapponibil: classe \textbf{A}, $83,39$, con una lieve riduzione del peso non compresso su \textit{baseline (empty)} grazie all'ottimizzazione degli asset statici di base. Dall'altro, sotto simulazione del carico reale, le ottimizzazioni applicate sul codice sorgente e sulle risorse statiche del repository non sono sufficienti da sole a compensare il peso dei contenuti generati dagli utenti. Le \textit{best practice} di \textit{GreenIT-Analysis} confermano infatti che il collo di bottiglia principale della vista \textit{Events} risiede nella mancanza di una pipeline automatica di ridimensionamento e compressione delle immagini caricate nel database, nella compressione HTTP complessiva ferma al $57,6\%$ (sotto la soglia del $95\%$) e nell'invio di cookie su $461$ risorse statiche con overhead di $77\text{ KB}$.
 
     \subsection{Analisi prestazionale ed energetica sotto carico di sistema (JMeter ed EnergiBridge)}
+        \label{sec:analisi-jmeter-energibridge}
 
-        \subsubsection{Definizione dei piani di test (\textit{workload}) e strumentazione energetica}
+        \subsubsection{Definizione dei piani di test (workload) e strumentazione energetica}
+        \label{subsec:piani-test-strumentazione}
 
-            L'analisi sperimentale è stata strutturata seguendo un approccio comparativo \textit{before/after}, volto a valutare l'impatto prestazionale ed energetico delle modifiche introdotte rispetto allo stato iniziale del progetto \textit{Django Girls} (Django 4.2.30, Python 3.12.16). A tal fine, sono state messe a confronto tre configurazioni applicative:
-            \begin{itemize}
-                \item \textbf{\textit{upstream}:} corrispondente al progetto originale di riferimento;
-                \item \textbf{\textit{baseline}:} rappresentativa della versione di partenza rifattorizzata e predisposta per l'analisi;
-                \item \textbf{\textit{thumbnail}:} includente l'estensione funzionale sviluppata dal team per la gestione e la generazione automatica delle miniature.
-            \end{itemize}
+        L'analisi sperimentale è stata strutturata seguendo un approccio comparativo \emph{before/after}, volto a valutare l'impatto prestazionale ed energetico delle modifiche introdotte rispetto allo stato iniziale del progetto Django Girls (Django 4.2.30, Python 3.12.16). A tal fine, sono state messe a confronto le seguenti due configurazioni di sistema:
+        \begin{itemize}
+            \item \textbf{upstream}, corrispondente al progetto originale di riferimento;
+            \item \textbf{baseline}, la versione ottimizzata del codice.
+        \end{itemize}
 
-            Per isolare l'incidenza dell'accesso ai dati e dei contenuti multimediali, gli esperimenti sono stati eseguiti sia in ambiente isolato con database vuoto (\textit{empty}) sia in ambiente popolato (\textit{populated}). Tutte le sessioni di misura sono state condotte in locale in condizioni strettamente controllate su una postazione MacBook Pro (chip Apple M5 Pro, $48\text{ GB}$ di RAM, macOS), riducendo al minimo i processi in background (connettività Wi-Fi e Bluetooth disattivate, luminosità dello schermo fissata al $65\%$, assenza di altri programmi o finestre attive) al fine di garantire la piena riproducibilità delle rilevazioni.
+        Per isolare l'incidenza dell'accesso ai dati, gli esperimenti sono stati eseguiti sia in ambiente con database vuoto (\texttt{empty}) sia in ambiente popolato (\texttt{deploy}).
 
-            \paragraph{Piani di test (Apache JMeter):} Apache JMeter è stato impiegato per generare \textit{workload} HTTP concorrenti verso gli endpoint dell'applicazione e rilevare il \textit{throughput}, il tasso di errore e la distribuzione dei tempi di risposta (latenza media e novantacinquesimo percentile, $p95$). In coerenza con la metodologia di riferimento, sono stati definiti quattro profili di carico distinti tramite piani \textit{.jmx} dedicati:
-            \begin{itemize}
-                \item \textbf{Load test (\textit{load.jmx}):} valuta il comportamento del sistema sotto un carico sostenuto e realistico su finestre di circa $10\text{ s}$;
-                \item \textbf{Stress test (\textit{stress.jmx}):} osserva la tenuta del backend in condizioni di concorrenza elevata su finestre di circa $32\text{ s}$;
-                \item \textbf{Spike test (\textit{spike.jmx}):} analizza la reattività e la capacità di recupero a fronte di picchi improvvisi di traffico su finestre di circa $42\text{ s}$;
-                \item \textbf{Soak test (\textit{soak.jmx}):} verifica la stabilità operativa e l'assenza di degrado progressivo sotto carico prolungato per $10$ minuti ($600\text{ s}$).
-            \end{itemize}
-            I log grezzi di esecuzione (\textit{.jtl}) e i riepiloghi aggregati (\textit{jmeterResults.txt}) sono stati elaborati automaticamente tramite script Python per produrre i grafici comparativi e le tabelle sinottiche discusse nei paragrafi seguenti.
+        Tutti i test sono stati condotti in locale in condizioni controllate su una postazione MacBook Pro (chip Apple M5 Pro, 48~GB di RAM, macOS), riducendo i processi in background (Wi-Fi, Bluetooth off, luminosità dello schermo fissata al 65\%, nessun programma in esecuzione né finestre aperte) per garantire la riproducibilità delle misurazioni.
 
-            \paragraph{Strumentazione energetica (EnergiBridge v0.0.7):} EnergiBridge (\textit{v0.0.7}) è stato utilizzato per campionare in tempo reale l'assorbimento energetico complessivo di sistema (\textit{SYSTEM\_POWER}), unitamente alla telemetria hardware (frequenza e utilizzo dei core CPU, temperatura e memoria allocata), durante l'esecuzione del backend sotto carico. Per ciascuna configurazione è stata registrata preliminarmente una misurazione a riposo (\textit{idle\_baseline.csv}) per stimare la potenza statica di riferimento e ricavare l'energia incrementale imputabile esclusivamente al \textit{workload}. Le misurazioni sono state ripetute su più esecuzioni indipendenti (\textit{run\_1.csv}--\textit{run\_n.csv}), fissando $n = 10$ per i \textit{Load test}, $n = 3$ per gli \textit{Stress} e gli \textit{Spike test}, e $n = 1$ per i \textit{Soak test}, aggregando infine i dati tramite la mediana per mitigare eventuali fluttuazioni transitorie del sistema operativo.
+        \paragraph{Piani di test (Apache JMeter):}
+        Apache JMeter è stato utilizzato per generare workload HTTP concorrenti verso gli endpoint dell'applicazione e misurare throughput, tasso di errore e distribuzione dei tempi di risposta (latenza media e novantacinquesimo percentile). In linea con la metodologia di riferimento, sono stati definiti quattro profili di carico distinti tramite file \texttt{.jmx} dedicati:
+        \begin{itemize}
+            \item \textbf{Load test (\texttt{load.jmx}):} valuta il comportamento del sistema sotto un carico sostenuto e realistico (10 ripetizioni da 1.000 richieste, 10 thread, 5~s di \emph{ramp-up}) su finestre di circa 10~s;
+            \item \textbf{Stress test (\texttt{stress.jmx}):} osserva la tenuta del backend in condizioni di concorrenza elevata (150 thread concorrenti, 0~ms di \emph{think time}) su finestre di circa 32~s;
+            \item \textbf{Spike test (\texttt{spike.jmx}):} analizza la reattività e la capacità di recupero a fronte di picchi improvvisi di traffico ($10 \rightarrow 160 \rightarrow 10$ thread) su finestre di circa 42~s;
+            \item \textbf{Soak test (\texttt{soak.jmx}):} verifica la stabilità operativa e l'assenza di degrado progressivo sotto carico prolungato (15 thread sostenuti per 600~s).
+        \end{itemize}
+        I log grezzi di esecuzione (\texttt{.jtl}) e i riepiloghi aggregati (\texttt{jmeterResults.txt}) sono stati elaborati automaticamente mediante script Python per produrre i grafici comparativi presentati nelle Sezioni dei risultati (add ref). % TODO: sostituire con \ref{...}
 
-        \subsubsection{Risultati sperimentali in condizioni isolate: \textit{upstream (empty)} vs \textit{baseline (empty)}}
+        \paragraph{Strumentazione energetica (EnergiBridge v0.0.7):}
+        EnergiBridge (v0.0.7) è stato impiegato per rilevare in tempo reale il consumo energetico complessivo di sistema (\texttt{SYSTEM\_POWER}), unitamente alla telemetria hardware (frequenza e utilizzo dei core CPU, temperatura e memoria utilizzata), durante l'esecuzione del backend sotto carico. Per ciascuna configurazione è stata registrata preliminarmente una misurazione a riposo (\texttt{idle\_baseline.csv}) al fine di stimare la potenza statica di riferimento e calcolare l'energia incrementale imputabile al solo workload. Le misurazioni sono state ripetute su più esecuzioni indipendenti (\texttt{run\_1.csv}--\texttt{run\_n.csv}), con $n=10$ per i load test, $n=3$ per stress e spike, e $n=1$ per i soak test, aggregando i risultati tramite mediana per mitigare eventuali fluttuazioni transitorie del sistema operativo.
 
-            \paragraph{Prestazioni e stabilità (JMeter):} negli scenari di carico nominale e prolungato (\textit{Load} e \textit{Soak}) con database vuoto (\textit{empty}), le configurazioni \textit{upstream (empty)} e \textit{baseline (empty)} mantengono un \textit{throughput} elevato e regolare, con latenze medie e di coda ($p95$) particolarmente contenute ($3,8\text{ ms}$ / $5,0\text{ ms}$ nel \textit{Load}; $38,6\text{--}40,8\text{ ms}$ / $54,0\text{--}59,0\text{ ms}$ nel \textit{Soak}) e nessun errore HTTP registrato ($0,00\%$). Negli scenari di saturazione (\textit{Stress} e \textit{Spike}) sul medesimo ambiente \textit{empty}, entrambe le versioni manifestano invece una flessione del \textit{throughput} accompagnata da errori HTTP ($8,22\%\text{--}9,05\%$ nello \textit{Spike}; $19,17\%\text{--}21,35\%$ nello \textit{Stress}) e da un marcato innalzamento delle latenze medie e al $95^\circ$ percentile (oltre $3.100\text{ ms}$), imputabile alla saturazione delle connessioni in ingresso e all'accodamento delle richieste sul server WSGI. Nel complesso, il confronto diretto tra \textit{upstream (empty)} e \textit{baseline (empty)} evidenzia un comportamento prestazionale pressoché equivalente in tutti e quattro i profili di carico, con una leggera superiorità di \textit{baseline (empty)} nella gestione dei picchi e della saturazione (dove completa rispettivamente $298$ e $607$ richieste valide in più rispetto a \textit{upstream (empty)}).
+        \subsubsection{Risultati sperimentali in condizioni isolate: \texttt{upstream} (empty) vs \texttt{baseline} (empty)}
+        \label{subsec:risultati-empty}
 
+        I test prestazionali ed energetici in condizioni isolate sono stati condotti confrontando la configurazione originale \texttt{upstream} (\texttt{empty}) con la versione ottimizzata \texttt{baseline} (\texttt{empty}) a database vuoto, mantenendo invariati i quattro profili di carico (\texttt{load.jmx}, \texttt{stress.jmx}, \texttt{spike.jmx}, \texttt{soak.jmx}) e aggregando le ripetizioni tramite mediana.
+        \begin{itemize}
+            \item \textbf{Load test:} sotto carico sostenuto e realistico, entrambe le configurazioni completano tutte le 10.000 richieste senza alcun errore, mantenendo prestazioni identiche in termini di throughput e tempi di risposta. Sul piano energetico, l'energia mediana totale e incrementale risultano sostanzialmente sovrapponibili e ben all'interno della variabilità fisiologica tra le esecuzioni, mentre \texttt{baseline} riduce il picco massimo di potenza istantanea del $-18{,}17\%$.
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig1_jmeter_throughput_empty.pdf}
-                \caption{Confronto del \textit{throughput} (JMeter) tra \textit{upstream (empty)} e \textit{baseline (empty)} sui quattro profili di carico.}
+                \includegraphics[width=0.92\textwidth]{graphs/empty_load_comparison.pdf}
+                \caption{Confronto energetico tra \textit{upstream (empty)} e \textit{baseline (empty)} durante il \textit{Load test} (10.000 richieste): energia mediana totale e incrementale, dispersione run-to-run ($n=10$) e profilo temporale della potenza istantanea (\texttt{SYSTEM\_POWER}).}
             \end{figure}
-
+            \item \textbf{Stress test:} in condizioni di concorrenza elevata emergono i benefici più evidenti degli interventi di refactoring. La versione \texttt{baseline} elabora con successo il $+5{,}37\%$ di richieste in più, riducendo il numero di errori HTTP del $-7{,}98\%$, incrementando il throughput medio del $1{,}85\%$ e abbassando la latenza media del $1{,}81\%$. Pur registrando un lieve incremento dell'energia mediana complessiva legato al maggior volume di richieste servite, l'efficienza energetica unitaria migliora: il costo per richiesta completata scende del $-2{,}85\%$, il picco di potenza cala del $-6{,}12\%$ e l'occupazione massima di memoria si riduce del $-46{,}28\%$.
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig2_jmeter_latency_empty.pdf}
-                \caption{Confronto della latenza media e $p95$ (JMeter) tra \textit{upstream (empty)} e \textit{baseline (empty)} sui quattro profili di carico.}
+                \includegraphics[width=0.92\textwidth]{graphs/empty_stress_comparison.pdf}
+                \caption{Confronto energetico e di efficienza per richiesta completata tra \textit{upstream (empty)} e \textit{baseline (empty)} durante lo \textit{Stress test} (150 thread concorrenti, 0~ms di \textit{think time}): energia per richiesta, dispersione run-to-run ($n=3$) e profilo di potenza (\texttt{SYSTEM\_POWER}) su finestra di 32~s.}
             \end{figure}
-
-            \paragraph{Consumo energetico e ripetibilità (EnergiBridge):} in ambiente \textit{empty}, \textit{upstream} e \textit{baseline} presentano un fabbisogno energetico totale e incrementale per singola richiesta completata con successo ($\text{J/ok\_req}$) sensibilmente inferiore rispetto alle corrispondenti istanze popolate (\textit{deploy}), mantenendo valori molto vicini tra loro. Nel \textit{Load test} ($n = 10$), l'energia totale di sistema mostra distribuzioni compatte attorno alla mediana per entrambe le versioni ($123,98\text{ J}$ per \textit{upstream (empty)} contro $124,26\text{ J}$ per \textit{baseline (empty)}, con un'energia incrementale unitaria di $0,06562\text{ J/ok\_req}$ contro $0,06613\text{ J/ok\_req}$), caratterizzate solo da rari valori anomali isolati verso l'alto legati a processi transitori del sistema operativo. Negli scenari \textit{Stress} e \textit{Soak}, \textit{baseline (empty)} contiene maggiormente la potenza di picco ($29,13\text{ W}$ contro $31,03\text{ W}$ nello \textit{Stress}; $30,48\text{ W}$ contro $32,69\text{ W}$ nel \textit{Soak}) e migliora del $2,83\%$ l'efficienza energetica per richiesta valida sotto stress ($0,15454\text{ J/ok\_req}$ contro $0,15904\text{ J/ok\_req}$).
-
+            \item \textbf{Spike test:} a fronte di picchi improvvisi di traffico, \texttt{baseline} evidenzia una maggiore reattività e capacità di assorbimento del carico. Il sistema completa $2{,}26\%$ di richieste valide in più, abbatte gli errori del $-7{,}93\%$, innalza il throughput del $1{,}67\%$ e riduce la latenza media del $-1{,}69\%$. L'energia totale mediana resta pressoché invariata, migliorando l'energia totale per richiesta completata del $-2{,}34\%$ e riducendo la memoria massima utilizzata del $-40{,}08\%$, mentre l'energia incrementale risulta leggermente superiore ($+6{,}96\%$) per effetto di una potenza statica idle più bassa rilevata prima del test.
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig3_energibridge_efficiency_empty.pdf}
-                \caption{Confronto dell'efficienza energetica e della distribuzione dei consumi (EnergiBridge) tra \textit{upstream (empty)} e \textit{baseline (empty)}.}
+                \includegraphics[width=0.92\textwidth]{graphs/empty_spike_comparison.pdf}
+                \caption{Confronto energetico tra \textit{upstream (empty)} e \textit{baseline (empty)} durante lo \textit{Spike test}: energia totale mediana e richieste completate in sovratensione, dispersione run-to-run ($n=3$) e profilo di potenza e recupero (\texttt{SYSTEM\_POWER}) con picco improvviso a $t = 15$--$25$~s.}
             \end{figure}
+            \item \textbf{Soak test:} sotto carico prolungato per 10 minuti, entrambe le configurazioni mantengono piena stabilità operativa senza errori né ricorso allo swap (0 errori su oltre 134.800 richieste, 0~B di swap). La versione \texttt{upstream} mostra un throughput lievemente superiore e latenze leggermente inferiori. Sul fronte energetico, tuttavia, \texttt{baseline} riduce l'energia totale assorbita sull'intera finestra del $-1{,}48\%$ e quella incrementale del $-2{,}21\%$, abbassando sia la potenza media ($-1{,}49\%$) sia il picco di potenza ($-6{,}76\%$), con un costo energetico per singola richiesta sostanzialmente allineato ($+1{,}20\%$).
+            \begin{figure}[htbp]
+                \centering
+                \includegraphics[width=0.92\textwidth]{graphs/empty_soak_comparison.pdf}
+                \caption{Confronto su 10 minuti tra \textit{upstream (empty)} e \textit{baseline (empty)} durante il \textit{Soak test}: energia totale su 600~s, stabilità della potenza rolling a 15~s (\texttt{SYSTEM\_POWER}) e latenza media rolling, con 0\% di errori HTTP.}
+            \end{figure}
+        \end{itemize}
 
-            \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+        Nel complesso, come mostrato nei grafici comparativi generati a partire dai log di esecuzione, in condizioni isolate gli interventi di ottimizzazione su \texttt{baseline} incrementano la resilienza del backend sotto saturazione (riducendo di circa l'8\% gli errori nei test di stress e spike), contengono i picchi di potenza assorbita e dimezzano l'impronta massima di memoria nei carichi intensivi.
+
+        \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
                 upstream & 123,98 J & 65,62 J & 0,06562 J & 12,16 / 28,84 W & 10.000 (0,00\%) & 3,8 / 5,0 ms \\
                 baseline & 124,26 J & 66,13 J & 0,06613 J & 12,20 / 23,60 W & 10.000 (0,00\%) & 3,8 / 5,0 ms \\
-            \end{metricstable7}
+        \end{metricstable7}
 
-            \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                upstream & 793,50 J & 599,62 J & 0,15904 J & 24,60 / 31,03 W & 11.311 (21,35\%) & 781,0 / 3476,0 ms \\
-                baseline & 812,29 J & 613,94 J & 0,15454 J & 25,29 / 29,13 W & 11.918 (19,17\%) & 766,9 / 3658,0 ms \\
-            \end{metricstable7}
+        \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 793,50 J & 599,62 J & 0,15904 J & 24,60 / 31,03 W & 11.311 (21,35\%) & 781,0 / 3476,0 ms \\
+            baseline & 812,29 J & 613,94 J & 0,15454 J & 25,29 / 29,13 W & 11.918 (19,17\%) & 766,9 / 3658,0 ms \\
+        \end{metricstable7}
 
-            \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                upstream & 680,59 J & 395,98 J & 0,09008 J & 16,17 / 27,48 W & 13.188 (9,05\%) & 342,8 / 3161,0 ms \\
-                baseline & 679,69 J & 423,53 J & 0,09421 J & 16,15 / 27,27 W & 13.486 (8,22\%) & 337,0 / 3234,0 ms \\
-            \end{metricstable7}
+        \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 680,59 J & 395,98 J & 0,09008 J & 16,17 / 27,48 W & 13.188 (9,05\%) & 342,8 / 3161,0 ms \\
+            baseline & 679,69 J & 423,53 J & 0,09421 J & 16,15 / 27,27 W & 13.486 (8,22\%) & 337,0 / 3234,0 ms \\
+        \end{metricstable7}
 
-            \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                upstream & 16.182,30 J & 12.219,28 J & 0,08754 J & 26,82 / 32,69 W & 139.586 (0,00\%) & 38,6 / 54,0 ms \\
-                baseline & 15.942,91 J & 11.949,37 J & 0,08859 J & 26,42 / 30,48 W & 134.890 (0,00\%) & 40,8 / 59,0 ms \\
-            \end{metricstable7}
+        \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 16.182,30 J & 12.219,28 J & 0,08754 J & 26,82 / 32,69 W & 139.586 (0,00\%) & 38,6 / 54,0 ms \\
+            baseline & 15.942,91 J & 11.949,37 J & 0,08859 J & 26,42 / 30,48 W & 134.890 (0,00\%) & 40,8 / 59,0 ms \\
+        \end{metricstable7}
 
-        \subsubsection{Risultati sperimentali sotto carico equiparato: \textit{upstream (populated)} vs \textit{baseline (populated)} vs \textit{thumbnail (populated)}}
+        \subsubsection{Risultati sperimentali sotto carico equiparato: \texttt{upstream} (populated) vs \texttt{baseline} (populated)}
+        \label{subsec:risultati-populated}
 
-            \paragraph{Throughput, latenza e affidabilità (JMeter):} nell'ambiente popolato (\textit{populated} / \textit{deploy}), l'elaborazione legata alle interrogazioni sul database e al rendering dei contenuti dinamici modera il \textit{throughput} nominale rispetto al caso \textit{empty}, ma introduce una regolazione naturale del flusso che consente al sistema di assorbire i carichi senza generare alcun errore HTTP in nessuno dei quattro scenari ($0,00\%$ di errori in \textit{Load}, \textit{Stress}, \textit{Spike} e \textit{Soak}). Le configurazioni \textit{upstream (populated)} e \textit{baseline (populated)} mantengono prestazioni e latenze pressoché identiche tra loro (ad esempio $8,5\text{ ms}$ / $11,0\text{ ms}$ nel \textit{Load}; $92,9\text{ ms}$ / $114,0\text{ ms}$ contro $92,8\text{ ms}$ / $113,0\text{ ms}$ nel \textit{Soak}), mentre l'amplificazione delle latenze di coda ($p95$) negli scenari \textit{Stress} e \textit{Spike} risulta significativamente meno marcata rispetto all'ambiente \textit{empty} (scendendo da oltre $3.100\text{ ms}$ a circa $1.477\text{--}1.501\text{ ms}$). Al contrario, l'introduzione della funzionalità \textit{thumbnail} riduce il \textit{throughput} in modo evidente nei test \textit{Load} e \textit{Soak} (dove le richieste completate nei $600\text{ s}$ passano da $73.480$ a $66.178$, pari a $-9,9\%$) e determina latenze medie e $p95$ sensibilmente superiori ($17,2\text{ ms}$ / $27,0\text{ ms}$ nel \textit{Load}, più che raddoppiate rispetto a \textit{baseline}), per effetto del costo computazionale aggiuntivo legato alla gestione e generazione delle miniature.
-
+        Per valutare l'impatto delle ottimizzazioni in condizioni realistiche di esercizio, gli stessi quattro piani di carico sono stati rieseguiti sugli ambienti \texttt{upstream} (\texttt{populated}) e \texttt{baseline} (\texttt{populated}), caratterizzati da database PostgreSQL popolato con dati sintetici e frequenza di richieste equiparata all'istanza di produzione \texttt{public}. Rispetto allo scenario \texttt{empty}, il popolamento del database comporta un fisiologico incremento delle latenze dovuto all'interrogazione e al rendering dei record dinamici, ma l'equiparazione del carico consente a entrambe le configurazioni di completare tutti i test con zero errori HTTP.
+        \begin{itemize}
+            \item \textbf{Load test:} entrambe le versioni completano tutte le 10.000 richieste con 0 errori e le metriche prestazionali (throughput, latenza media e $p_{95}$) risultano sostanzialmente equivalenti. Sul piano energetico, \texttt{baseline} riduce l'energia totale mediana del $-1{,}90\%$, la potenza media del $-1{,}55\%$ e la dispersione tra le ripetizioni, mentre l'energia incrementale mediana si attesta su valori quasi coincidenti per effetto della diversa potenza statica idle registrata prima delle run.
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig1_jmeter_throughput_populated.pdf}
-                \caption{Confronto del \textit{throughput} (JMeter) tra \textit{upstream (populated)}, \textit{baseline (populated)} e \textit{thumbnail (populated)} sui quattro profili di carico.}
+                \includegraphics[width=0.92\textwidth]{graphs/pop_load_comparison.pdf}
+                \caption{Confronto energetico tra \textit{upstream (populated)} e \textit{baseline (populated)} durante il \textit{Load test} (10.000 richieste): energia mediana totale e incrementale, dispersione run-to-run ($n=10$) e profilo temporale della potenza istantanea (\texttt{SYSTEM\_POWER}).}
             \end{figure}
-
+            \item \textbf{Stress test:} sotto carico elevato e continuativo, entrambe le configurazioni sostengono il traffico senza alcun errore. Le metriche prestazionali (throughput, latenza media e $p_{95}$) risultano sostanzialmente equivalenti. Dal punto di vista energetico, \texttt{baseline} consegue una lieve riduzione dell'energia totale mediana ($-0{,}88\%$), della potenza media ($-0{,}87\%$) e del picco di potenza ($-5{,}11\%$), mantenendo un'energia incrementale comparabile ($+1{,}51\%$).
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig2_jmeter_latency_populated.pdf}
-                \caption{Confronto della latenza media e $p95$ (JMeter) tra \textit{upstream (populated)}, \textit{baseline (populated)} e \textit{thumbnail (populated)} sui quattro profili di carico.}
+                \includegraphics[width=0.92\textwidth]{graphs/pop_stress_comparison.pdf}
+                \caption{Confronto energetico e di efficienza per richiesta completata tra \textit{upstream (populated)} e \textit{baseline (populated)} durante lo \textit{Stress test} (150 thread concorrenti, 0~ms di \textit{think time}): energia per richiesta, dispersione run-to-run ($n=3$) e profilo di potenza (\texttt{SYSTEM\_POWER}) su finestra di 32~s.}
             \end{figure}
-
-            \paragraph{Efficienza energetica e profilo temporale di potenza (EnergiBridge):} il popolamento del database incrementa sia l'energia totale consumata sia l'energia incrementale per richiesta valida rispetto all'ambiente \textit{empty}, con un impatto particolarmente evidente nei carichi sostenuti e prolungati: nel \textit{Soak test}, l'energia incrementale unitaria passa da circa $0,088\text{ J/ok\_req}$ a $0,15711\text{ J/ok\_req}$ su \textit{baseline (populated)} ($+77,3\%$). Tra le istanze popolate, \textit{upstream (populated)} e \textit{baseline (populated)} mostrano consumi allineati, con \textit{baseline} leggermente più parsimoniosa in termini di energia totale di sistema in tutti gli scenari ($155,91\text{ J}$ contro $158,93\text{ J}$ nel \textit{Load}; $807,65\text{ J}$ contro $814,81\text{ J}$ nello \textit{Stress}; $828,05\text{ J}$ contro $838,14\text{ J}$ nello \textit{Spike}; $15.564,48\text{ J}$ contro $15.584,72\text{ J}$ nel \textit{Soak}). La variante \textit{thumbnail (populated)}, invece, incrementa costantemente l'energia incrementale per richiesta valida ($0,11123\text{ J/ok\_req}$ nel \textit{Load}, $+17,4\%$ rispetto a \textit{baseline}; $0,17183\text{ J/ok\_req}$ nel \textit{Soak}, $+9,4\%$) e registra un consumo complessivo leggermente superiore a regime (\textit{warmed}) rispetto all'esecuzione a freddo (\textit{unwarmed}).
-
-            L'osservazione del profilo temporale della potenza istantanea (\textit{SYSTEM\_POWER}) durante il \textit{Load test} consente di distinguere nettamente la fase a riposo (\textit{idle}) dal plateau attivo di elaborazione. Confrontando \textit{baseline} e \textit{thumbnail} (\textit{warmed}, \textit{deploy}), si osserva che la variante \textit{thumbnail} non innalza il picco massimo di potenza istantanea ($24,56\text{ W}$ contro $26,37\text{ W}$), bensì estende la durata del plateau ad alto assorbimento e ritarda il rientro verso la baseline a riposo, confermando la dinamica energetica nota come \textit{race-to-idle}.
-
+            \item \textbf{Spike test:} in presenza di variazioni improvvise del traffico, \texttt{upstream} e \texttt{baseline} mostrano tempi di risposta e capacità di recupero quasi sovrapponibili con 13.426 vs 13.425 richieste completate senza errori e throughput, latenza media e $p_{95}$ quasi equivalenti. L'energia totale mediana diminuisce del $-1{,}20\%$, con potenza media più bassa del $-1{,}16\%$ per \texttt{baseline} rispetto a \texttt{upstream}, mentre l'energia incrementale risulta $+2{,}18\%$ per via del diverso riferimento idle.
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig3_energibridge_efficiency_populated.pdf}
-                \caption{Confronto dell'efficienza energetica e della distribuzione dei consumi (EnergiBridge) tra \textit{upstream (populated)}, \textit{baseline (populated)} e \textit{thumbnail (populated)}.}
+                \includegraphics[width=0.92\textwidth]{graphs/pop_spike_comparison.pdf}
+                \caption{Confronto energetico tra \textit{upstream (populated)} e \textit{baseline (populated)} durante lo \textit{Spike test}: energia totale mediana, dispersione run-to-run ($n=3$) e profilo di potenza e recupero (\texttt{SYSTEM\_POWER}) con picco improvviso a $t = 15$--$25$~s.}
             \end{figure}
-
+            \item \textbf{Soak test:} nel test di durata prolungata, entrambe le configurazioni confermano piena stabilità operativa senza degrado progressivo né errori. Throughput ($+0{,}02\%$), latenza media ($-0{,}11\%$) e $p_{95}$ ($-0{,}88\%$) risultano praticamente identici. Anche i consumi energetici mostrano un allineamento quasi completo con un marginale vantaggio per \texttt{baseline}: energia totale diminuisce del $-0{,}13\%$, energia incrementale del $-0{,}06\%$, costo unitario per richiesta del $-0{,}09\%$ e potenza media del $-0{,}15\%$.
             \begin{figure}[htbp]
                 \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig4_energibridge_power_profile_baseline.pdf}
-                \caption{Profilo temporale della potenza istantanea (\texttt{SYSTEM\_POWER}) su \textit{baseline (populated)} durante il \textit{Load test} a regime (\textit{warmed}).}
+                \includegraphics[width=0.92\textwidth]{graphs/pop_soak_comparison.pdf}
+                \caption{Confronto su 10 minuti tra \textit{upstream (populated)} e \textit{baseline (populated)} durante il \textit{Soak test}: energia totale su 600~s, stabilità della potenza rolling a 15~s (\texttt{SYSTEM\_POWER}) e latenza media rolling, con 0\% di errori HTTP.}
             \end{figure}
+        \end{itemize}
 
-            \begin{figure}[htbp]
-                \centering
-                \includegraphics[width=0.92\textwidth]{graphs/fig4_energibridge_power_profile_thumbnail.pdf}
-                \caption{Profilo temporale della potenza istantanea (\texttt{SYSTEM\_POWER}) su \textit{thumbnail (populated)} durante il \textit{Load test} a regime (\textit{warmed}).}
-            \end{figure}
+        In sintesi, sotto carico equiparato e con database popolato, i profili prestazionali ed energetici di \texttt{upstream} e \texttt{baseline} risultano sostanzialmente convergenti (con lievi riduzioni dell'energia totale mediana comprese tra il $-0{,}13\%$ e il $-1{,}90\%$ e dei picchi di potenza fino al $-5{,}11\%$ su \texttt{baseline}). Questo risultato conferma che, in presenza di molti record dinamici, il costo computazionale ed energetico lato server è dominato dall'interrogazione del database e dal rendering dei template piuttosto che dai singoli anti-pattern sintattici risolti sul ramo \texttt{baseline}, giustificando l'introduzione di meccanismi mirati di caching e ridimensionamento degli asset (branch \texttt{thumbnail}) e l'analisi granulare tramite microbenchmarking illustrata nella Sezione 3.1.5 (add ref). % TODO: sostituire con \ref{...}
 
-            \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+        \begin{metricstable7}{Load — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
                 upstream & 158,93 J & 92,98 J & 0,09298 J & 15,44 / 26,58 W & 10.000 (0,00\%) & 8,5 / 11,0 ms \\
                 baseline & 155,91 J & 94,77 J & 0,09477 J & 15,20 / 26,37 W & 10.000 (0,00\%) & 8,5 / 11,0 ms \\
-                thumbnail & 174,04 J & 111,23 J & 0,11123 J & 16,84 / 24,56 W & 10.000 (0,00\%) & 17,2 / 27,0 ms \\
-            \end{metricstable7}
+        \end{metricstable7}
 
-            \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                upstream & 814,81 J & 599,19 J & 0,17259 J & 25,42 / 28,75 W & 10.415 (0,00\%) & 1099,9 / 1477,0 ms \\
-                baseline & 807,65 J & 608,22 J & 0,17514 J & 25,20 / 27,28 W & 10.418 (0,00\%) & 1101,7 / 1477,0 ms \\
-                thumbnail & 771,45 J & 578,66 J & 0,17647 J & 23,99 / 26,61 W & 9.837 (0,00\%) & 1210,9 / 1627,0 ms \\
-            \end{metricstable7}
+        \begin{metricstable7}{Stress — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 814,81 J & 599,19 J & 0,17259 J & 25,42 / 28,75 W & 10.415 (0,00\%) & 1099,9 / 1477,0 ms \\
+            baseline & 807,65 J & 608,22 J & 0,17514 J & 25,20 / 27,28 W & 10.418 (0,00\%) & 1101,7 / 1477,0 ms \\
+        \end{metricstable7}
 
-            \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                upstream & 838,14 J & 555,57 J & 0,12414 J & 19,87 / 28,12 W & 13.426 (0,00\%) & 378,2 / 1501,0 ms \\
-                baseline & 828,05 J & 567,68 J & 0,12686 J & 19,64 / 27,84 W & 13.425 (0,00\%) & 378,9 / 1500,0 ms \\
-                thumbnail & 854,10 J & 607,35 J & 0,13184 J & 20,26 / 27,10 W & 13.820 (0,00\%) & 367,6 / 1644,0 ms \\
-            \end{metricstable7}
+        \begin{metricstable7}{Spike — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 838,14 J & 555,57 J & 0,12414 J & 19,87 / 28,12 W & 13.426 (0,00\%) & 378,2 / 1501,0 ms \\
+            baseline & 828,05 J & 567,68 J & 0,12686 J & 19,64 / 27,84 W & 13.425 (0,00\%) & 378,9 / 1500,0 ms \\
+        \end{metricstable7}
 
-            \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
-                upstream & 15.584,72 J & 11.551,92 J & 0,15725 J & 25,84 / 28,73 W & 73.464 (0,00\%) & 92,9 / 114,0 ms \\
-                baseline & 15.564,48 J & 11.544,58 J & 0,15711 J & 25,80 / 29,17 W & 73.480 (0,00\%) & 92,8 / 113,0 ms \\
-                thumbnail & 15.130,11 J & 11.371,21 J & 0,17183 J & 25,08 / 26,97 W & 66.178 (0,00\%) & 106,2 / 127,0 ms \\
-            \end{metricstable7}
+        \begin{metricstable7}{Soak — Branch}{Total Energy}{Incremental Energy}{Energy / OK Req}{Avg / Peak Power}{OK Reqs (Error \%)}{Avg / p95 Latency}
+            upstream & 15.584,72 J & 11.551,92 J & 0,15725 J & 25,84 / 28,73 W & 73.464 (0,00\%) & 92,9 / 114,0 ms \\
+            baseline & 15.564,48 J & 11.544,58 J & 0,15711 J & 25,80 / 29,17 W & 73.480 (0,00\%) & 92,8 / 113,0 ms \\
+        \end{metricstable7}
 
-    \ \subsection{Analisi computazionale granulare delle modifiche proposte (pyperf)}
+        \subsection{Analisi computazionale granulare delle modifiche proposte (pyperf)}
         \subsubsection{Selezione delle componenti critiche}
         Come già anticipato tra le ottimizzazioni, il collo di bottiglia principale nelle pagine analizzate è certamente creato dalle \textbf{event cards}: in totale assenza di limitazioni formali sulla risoluzione delle immagini di sfondo caricate o di meccanismi automatizzati di ridimensionamento, le immagini sono sempre memorizzate ed inviate ai client a dimensioni intere, per poi essere ridimensionate alle dimensioni della card in fase di rendering. Si sceglie quindi di confrontare il costo computazionale di invocare la libreria \textbf{easy-thumbnails} su ogni card, che ridimensiona e comprime l'immagine \textit{on-demand} alla prima richiesta e carica la versione ridimensionata ad ogni caricamento successivo, rispetto al caricare l'immagine a piena risoluzione. I risultati ottenuti sono stati comparati al peso dell'immagine compressa ottenuta, valore che influenza direttamente il peso della pagina computato da EcoIndex, allo scopo di valutare il trade-off progettuale ottenuto.
 
